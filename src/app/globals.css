@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --ml-purple: #4A1D6E;
+  --ml-purple-dark: #351252;
+  --ml-lilac: #7A49A5;
+  --ml-soft: #F7F4FA;
+  --ml-ink: #171321;
+}
+
+@theme inline {
+  --font-sans: var(--font-heebo), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-rubik), var(--font-heebo), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--ml-ink);
+  font-family: var(--font-heebo), system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-rubik), var(--font-heebo), system-ui, sans-serif;
+}
+
+*:focus-visible {
+  outline: 3px solid var(--ml-lilac);
+  outline-offset: 2px;
+}
+
+/* Echoes the two-tone diagonal split of the official ML logo */
+.ml-brand-bar {
+  background: linear-gradient(112deg, var(--ml-purple) 0%, var(--ml-purple) 72%, var(--ml-lilac) 72.1%, var(--ml-lilac) 100%);
+}
+
+/* Desktop-only diagonal photo frame for Option 1 Signature Hero */
+@media (min-width: 1024px) {
+  .ml-diagonal-frame {
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+}
+
+/* Accessibility preference overrides */
+html[data-a11y-contrast="high"] {
+  filter: contrast(1.25);
+}
+
+html[data-a11y-contrast="monochrome"] {
+  filter: grayscale(100%);
+}
+
+html[data-a11y-contrast="dark"] body {
+  background-color: #12101a;
+  color: #f3f0f8;
+}
+
+html[data-a11y-links="true"] a,
+html[data-a11y-links="true"] button {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+html[data-a11y-readable="true"] * {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+html[data-a11y-stop-animations="true"] *,
+html[data-a11y-stop-animations="true"] *::before,
+html[data-a11y-stop-animations="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-a11y-big-cursor="true"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpath fill='%234A1D6E' stroke='%23FFFFFF' stroke-width='1.5' d='M4 2l16 10-7 2-3 7z'/%3E%3C/svg%3E") 4 2, auto !important;
+}

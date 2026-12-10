@@ -1,0 +1,85 @@
+import { Resend } from "resend";
+import { SITE_CONFIG } from "@/data/site-config";
+
+interface LeadEmailPayload {
+  type: "contact" | "quote";
+  fullName: string;
+  companyName?: string;
+  phone: string;
+  email?: string;
+  message?: string;
+  items?: Array<{ sku: string; nameHe: string; quantity: number }>;
+  sourceUrl?: string;
+}
+
+export async function dispatchLeadNotifications(payload: LeadEmailPayload) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const toEmail = process.env.LEADS_TO_EMAIL || SITE_CONFIG.email;
+  const webhookUrl = process.env.CRM_WEBHOOK_URL;
+
+  const subject =
+    payload.type === "quote"
+      ? `בקשת הצעת מחיר חדשה מהאתר — ${payload.fullName}`
+      : `פנייה חדשה מטופס צור קשר — ${payload.fullName}`;
+
+  const itemsHtml =
+    payload.items && payload.items.length > 0
+      ? `<h3>מוצרים מבוקשים:</h3><ul>${payload.items
+          .map((i) => `<li><strong>${i.sku}</strong> — ${i.nameHe} (כמות: ${i.quantity})</li>`)
+          .join("")}</ul>`
+      : "";
+
+  const html = `
+    <div dir="rtl" style="font-family: Arial, sans-serif; color: #171321; line-height: 1.6;">
+      <h2 style="color: #4A1D6E;">${subject}</h2>
+      <p><strong>שם מלא:</strong> ${payload.fullName}</p>
+      ${payload.companyName ? `<p><strong>חברה / ארגון:</strong> ${payload.companyName}</p>` : ""}
+      <p><strong>טלפון:</strong> ${payload.phone}</p>
+      ${payload.email ? `<p><strong>דוא״ל:</strong> ${payload.email}</p>` : ""}
+      ${payload.message ? `<p><strong>הודעה:</strong> ${payload.message}</p>` : ""}
+      ${itemsHtml}
+      ${payload.sourceUrl ? `<p style="font-size:12px;color:#64748b;">מקור: ${payload.sourceUrl}</p>` : ""}
+    </div>
+  `;
+
+  if (apiKey) {
+    try {
+      const resend = new Resend(apiKey);
+      await resend.emails.send({
+        from: "מלכה לוי אתר <leads@malka-levi.co.il>",
+        to: [toEmail],
+        subject,
+        html,
+      });
+
+      if (payload.email) {
+        await resend.emails.send({
+          from: "מלכה לוי מוצרי פרסום <leads@malka-levi.co.il>",
+          to: [payload.email],
+          subject: "פנייתך התקבלה — מלכה לוי מוצרי פרסום ומיתוג",
+          html: `
+            <div dir="rtl" style="font-family: Arial, sans-serif; color: #171321; line-height: 1.6;">
+              <h2 style="color: #4A1D6E;">שלום ${payload.fullName},</h2>
+              <p>תודה שפנית אל מלכה לוי מוצרי פרסום ומיתוג. פנייתך התקבלה בהצלחה ונחזור אליך בהקדם.</p>
+              <p>למענה מהיר ניתן ליצור קשר גם בטלפון/וואטסאפ: ${SITE_CONFIG.phoneDisplay}</p>
+            </div>
+          `,
+        });
+      }
+    } catch {
+      // Fail gracefully if Resend is not yet verified in dev
+    }
+  }
+
+  if (webhookUrl) {
+    try {
+      await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch {
+      // Non-blocking webhook
+    }
+  }
+}

@@ -1,0 +1,463 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { Plus, Search, Pencil, Trash2, Upload, X, Star } from "lucide-react";
+import { FEATURED_PRODUCTS } from "@/data/featured-catalog";
+import { LEGACY_CATEGORIES } from "@/data/site-config";
+
+interface CategoryRow {
+  id: string;
+  slug: string;
+  name_he: string;
+}
+
+interface ProductRow {
+  id: string;
+  sku: string;
+  slug: string;
+  name_he: string;
+  category_id: string;
+  short_desc_he: string;
+  min_order_qty: number;
+  lead_time_he: string;
+  branding_methods: string[];
+  images_json: Array<{ url: string; altHe: string; isPrimary?: boolean }>;
+  is_featured: boolean;
+  is_active: boolean;
+}
+
+export default function AdminProductsPage() {
+  const [products, setProducts] = useState<ProductRow[]>([]);
+  const [categories, setCategories] = useState<CategoryRow[]>([]);
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [loading, setLoading] = useState(true);
+  const [editing, setEditing] = useState<Partial<ProductRow> | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const loadData = async () => {
+    setLoading(true);
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+      setCategories(
+        LEGACY_CATEGORIES.map((c) => ({ id: c.slug, slug: c.slug, name_he: c.nameHe }))
+      );
+      setProducts(
+        FEATURED_PRODUCTS.map((p) => ({
+          id: p.id,
+          sku: p.sku,
+          slug: p.slug,
+          name_he: p.nameHe,
+          category_id: p.categorySlug,
+          short_desc_he: p.shortDescriptionHe,
+          min_order_qty: p.minOrderQty,
+          lead_time_he: p.leadTimeDaysHe,
+          branding_methods: p.brandingMethods,
+          images_json: p.images,
+          is_featured: Boolean(p.isFeatured),
+          is_active: p.isActive,
+        }))
+      );
+      setLoading(false);
+      return;
+    }
+    const supabase = createClient();
+    const [prodRes, catRes] = await Promise.all([
+      supabase.from("products").select("*").order("created_at", { ascending: false }),
+      supabase.from("categories").select("id, slug, name_he").order("display_order"),
+    ]);
+    if (prodRes.data) setProducts(prodRes.data as ProductRow[]);
+    if (catRes.data) setCategories(catRes.data as CategoryRow[]);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const triggerRevalidate = async () => {
+    await fetch("/api/admin/revalidate", { method: "POST" });
+  };
+
+  const toggleField = async (id: string, field: "is_active" | "is_featured", current: boolean) => {
+    const supabase = createClient();
+    await supabase.from("products").update({ [field]: !current }).eq("id", id);
+    setProducts((prev) =>
+      prev.map((p) => (p.id === id ? { ...p, [field]: !current } : p))
+    );
+    await triggerRevalidate();
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm("האם למחוק את המוצר מהקטלוג?")) return;
+    const supabase = createClient();
+    await supabase.from("products").delete().eq("id", id);
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+    await triggerRevalidate();
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !editing) return;
+    setUploading(true);
+    try {
+      const supabase = createClient();
+      const ext = file.name.split(".").pop() || "jpg";
+      const filePath = `products/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      const { error } = await supabase.storage
+        .from("catalog-images")
+        .upload(filePath, file, { upsert: false });
+
+      if (error) {
+        alert("שגיאה בהעלאת התמונה: " + error.message);
+        return;
+      }
+
+      const { data: urlData } = supabase.storage
+        .from("catalog-images")
+        .getPublicUrl(filePath);
+
+      const currentImages = editing.images_json || [];
+      setEditing({
+        ...editing,
+        images_json: [
+          ...currentImages,
+          { url: urlData.publicUrl, altHe: editing.name_he || "תמונת מוצר", isPrimary: currentImages.length === 0 },
+        ],
+      });
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editing || !editing.sku || !editing.name_he || !editing.category_id) {
+      alert("נא למלא מק״ט, שם מוצר וקטגוריה.");
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const supabase = createClient();
+      const slug =
+        editing.slug?.trim() ||
+        `${editing.sku.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+      const payload = {
+        sku: editing.sku.trim(),
+        slug,
+        name_he: editing.name_he.trim(),
+        category_id: editing.category_id,
+        short_desc_he: editing.short_desc_he || "",
+        min_order_qty: Number(editing.min_order_qty) || 50,
+        lead_time_he: editing.lead_time_he || "7-10 ימי עסקים",
+        branding_methods: editing.branding_methods || [],
+        images_json: editing.images_json || [],
+        is_featured: Boolean(editing.is_featured),
+        is_active: editing.is_active !== false,
+      };
+
+      if (editing.id) {
+        await supabase.from("products").update(payload).eq("id", editing.id);
+      } else {
+        await supabase.from("products").insert(payload);
+      }
+
+      setEditing(null);
+      await loadData();
+      await triggerRevalidate();
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const filtered = products.filter((p) => {
+    const matchesCat = selectedCategory === "all" || p.category_id === selectedCategory;
+    const q = search.trim().toLowerCase();
+    const matchesSearch =
+      !q || p.name_he.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
+    return matchesCat && matchesSearch;
+  });
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-purple-100 bg-white p-6 shadow-xs">
+        <div>
+          <h1 className="text-2xl font-bold text-[#171321]">ניהול מוצרים</h1>
+          <p className="text-sm text-slate-600">סה״כ {filtered.length} מוצרים מוצגים</p>
+        </div>
+        <button
+          type="button"
+          onClick={() =>
+            setEditing({
+              sku: "",
+              name_he: "",
+              category_id: categories[0]?.id || "",
+              short_desc_he: "",
+              min_order_qty: 50,
+              lead_time_he: "7-10 ימי עסקים",
+              branding_methods: [],
+              images_json: [],
+              is_featured: false,
+              is_active: true,
+            })
+          }
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#4A1D6E] px-4 py-2 text-sm font-bold text-white hover:bg-[#351252]"
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          <span>הוסף מוצר חדש</span>
+        </button>
+      </div>
+
+      {/* Filters */}
+      <div className="flex flex-wrap gap-3 rounded-2xl border border-purple-100 bg-white p-4 shadow-xs">
+        <div className="relative min-w-[220px] flex-1">
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="חיפוש לפי שם מוצר או מק״ט..."
+            className="h-11 w-full rounded-lg border border-purple-200 ps-10 pe-3 text-sm focus:border-[#4A1D6E] focus:outline-none"
+          />
+          <Search className="absolute start-3 top-3 h-5 w-5 text-slate-400" aria-hidden="true" />
+        </div>
+        <select
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+          aria-label="סינון לפי קטגוריה"
+          className="h-11 rounded-lg border border-purple-200 bg-white px-3 text-sm focus:border-[#4A1D6E] focus:outline-none"
+        >
+          <option value="all">כל הקטגוריות</option>
+          {categories.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name_he}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Table */}
+      <div className="overflow-x-auto rounded-2xl border border-purple-100 bg-white shadow-xs">
+        <table className="w-full text-start text-sm">
+          <thead className="border-b border-purple-100 bg-[#F7F4FA] text-xs font-bold text-[#4A1D6E]">
+            <tr>
+              <th className="px-4 py-3 text-start">מק״ט</th>
+              <th className="px-4 py-3 text-start">שם מוצר</th>
+              <th className="px-4 py-3 text-start">מינימום</th>
+              <th className="px-4 py-3 text-start">מומלץ</th>
+              <th className="px-4 py-3 text-start">סטטוס</th>
+              <th className="px-4 py-3 text-start">פעולות</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-purple-50">
+            {loading ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                  טוען מוצרים...
+                </td>
+              </tr>
+            ) : filtered.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                  לא נמצאו מוצרים תואמים.
+                </td>
+              </tr>
+            ) : (
+              filtered.map((p) => (
+                <tr key={p.id} className="hover:bg-[#F7F4FA]/40">
+                  <td className="px-4 py-3 font-mono text-xs font-bold text-[#4A1D6E]">
+                    {p.sku}
+                  </td>
+                  <td className="px-4 py-3 font-medium text-[#171321]">{p.name_he}</td>
+                  <td className="px-4 py-3 text-slate-600">{p.min_order_qty} יח׳</td>
+                  <td className="px-4 py-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleField(p.id, "is_featured", p.is_featured)}
+                      aria-label="סימון כמוצר מומלץ"
+                      className={`inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg ${
+                        p.is_featured ? "text-amber-500" : "text-slate-300 hover:text-slate-500"
+                      }`}
+                    >
+                      <Star className="h-5 w-5 fill-current" aria-hidden="true" />
+                    </button>
+                  </td>
+                  <td className="px-4 py-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleField(p.id, "is_active", p.is_active)}
+                      className={`rounded-full px-3 py-1 text-xs font-bold ${
+                        p.is_active
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-slate-100 text-slate-600"
+                      }`}
+                    >
+                      {p.is_active ? "פעיל" : "מוסתר"}
+                    </button>
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setEditing(p)}
+                        aria-label={`עריכת ${p.name_he}`}
+                        className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-purple-200 text-[#4A1D6E] hover:bg-[#F7F4FA]"
+                      >
+                        <Pencil className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(p.id)}
+                        aria-label={`מחיקת ${p.name_he}`}
+                        className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-red-200 text-red-600 hover:bg-red-50"
+                      >
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Add/Edit Modal */}
+      {editing && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
+            <div className="mb-4 flex items-center justify-between border-b border-purple-100 pb-3">
+              <h2 className="text-lg font-bold text-[#171321]">
+                {editing.id ? "עריכת מוצר" : "הוספת מוצר חדש"}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setEditing(null)}
+                aria-label="סגירה"
+                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSave} className="space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">מק״ט (SKU)</label>
+                  <input
+                    type="text"
+                    required
+                    value={editing.sku || ""}
+                    onChange={(e) => setEditing({ ...editing, sku: e.target.value })}
+                    className="h-11 w-full rounded-lg border border-purple-200 px-3 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">קטגוריה</label>
+                  <select
+                    required
+                    value={editing.category_id || ""}
+                    onChange={(e) => setEditing({ ...editing, category_id: e.target.value })}
+                    className="h-11 w-full rounded-lg border border-purple-200 bg-white px-3 text-sm"
+                  >
+                    {categories.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name_he}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-slate-700">שם המוצר בעברית</label>
+                <input
+                  type="text"
+                  required
+                  value={editing.name_he || ""}
+                  onChange={(e) => setEditing({ ...editing, name_he: e.target.value })}
+                  className="h-11 w-full rounded-lg border border-purple-200 px-3 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-slate-700">תיאור קצר</label>
+                <textarea
+                  rows={2}
+                  value={editing.short_desc_he || ""}
+                  onChange={(e) => setEditing({ ...editing, short_desc_he: e.target.value })}
+                  className="w-full rounded-lg border border-purple-200 p-3 text-sm"
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">מינימום הזמנה</label>
+                  <input
+                    type="number"
+                    min={1}
+                    value={editing.min_order_qty ?? 50}
+                    onChange={(e) =>
+                      setEditing({ ...editing, min_order_qty: Number(e.target.value) })
+                    }
+                    className="h-11 w-full rounded-lg border border-purple-200 px-3 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">זמן אספקה</label>
+                  <input
+                    type="text"
+                    value={editing.lead_time_he || ""}
+                    onChange={(e) => setEditing({ ...editing, lead_time_he: e.target.value })}
+                    className="h-11 w-full rounded-lg border border-purple-200 px-3 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-slate-700">
+                  העלאת תמונת מוצר (catalog-images)
+                </label>
+                <label className="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-purple-300 bg-[#F7F4FA] px-4 py-2 text-sm font-medium text-[#4A1D6E] hover:bg-purple-50">
+                  <Upload className="h-4 w-4" aria-hidden="true" />
+                  <span>{uploading ? "מעלה תמונה..." : "בחר תמונה להעלאה"}</span>
+                  <input
+                    type="file"
+                    accept="image/webp,image/jpeg,image/png"
+                    onChange={handleImageUpload}
+                    className="sr-only"
+                    disabled={uploading}
+                  />
+                </label>
+                {editing.images_json && editing.images_json.length > 0 && (
+                  <p className="mt-1 text-xs text-emerald-700">
+                    {editing.images_json.length} תמונות מקושרות למוצר.
+                  </p>
+                )}
+              </div>
+
+              <div className="flex justify-end gap-3 border-t border-purple-100 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setEditing(null)}
+                  className="min-h-[44px] rounded-lg border border-slate-300 px-4 text-sm font-medium text-slate-700"
+                >
+                  ביטול
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="min-h-[44px] rounded-lg bg-[#4A1D6E] px-6 text-sm font-bold text-white hover:bg-[#351252] disabled:opacity-60"
+                >
+                  {saving ? "שומר..." : "שמור מוצר"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

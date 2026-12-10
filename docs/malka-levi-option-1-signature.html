@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מלכה לוי - אופציה 1 משודרגת (Signature Edition עם תמונות אמיתיות)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --ml-purple: #4A1D6E;
+      --ml-purple-dark: #351252;
+      --ml-lilac: #7A49A5;
+      --ml-soft: #F7F4FA;
+      --ml-ink: #171321;
+    }
+    body {
+      font-family: 'Heebo', sans-serif;
+      color: var(--ml-ink);
+      background: #FFFFFF;
+      margin: 0;
+    }
+    h1, h2, .font-display { font-family: 'Rubik', 'Heebo', sans-serif; }
+
+    /* Signature diagonal geometry echoing the official ML two-tone logo */
+    .ml-diagonal-frame {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%);
+    }
+    @media (max-width: 1024px) {
+      .ml-diagonal-frame { clip-path: none; }
+    }
+    .ml-brand-bar {
+      background: linear-gradient(115deg, #4A1D6E 0%, #4A1D6E 68%, #7A49A5 68%, #7A49A5 100%);
+    }
+
+    /* Accessibility Modes */
+    html[data-a11y-scale="112"] { font-size: 18px; }
+    html[data-a11y-scale="125"] { font-size: 20px; }
+    html[data-a11y-contrast="high"] body { background: #000 !important; color: #FFF !important; }
+    html[data-a11y-contrast="high"] * { border-color: #FF0 !important; }
+    html[data-a11y-contrast="high"] a, html[data-a11y-contrast="high"] button { background: #000 !important; color: #FF0 !important; border: 2px solid #FF0 !important; }
+    html[data-a11y-links="true"] a, html[data-a11y-links="true"] button { text-decoration: underline !important; outline: 2px solid #D97706 !important; }
+    html[data-a11y-gray="true"] body { filter: grayscale(100%); }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid #4A1D6E; outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Skip to Content (IS 5568 AA) -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 focus:z-50 focus:bg-[#4A1D6E] focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold">
+    דלג לתוכן הראשי
+  </a>
+
+  <!-- Classic+ 2-Tier Sticky Header with Real ML Logo -->
+  <header class="sticky top-0 z-40 shadow-xs bg-white">
+    <!-- Tier 1: Clean White Utility Bar -->
+    <div class="border-b border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-3">
+          <img src="https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9C%D7%95%D7%92%D7%95-156w.png" alt="לוגו מלכה לוי - מוצרי פרסום" class="h-11 w-auto object-contain" />
+        </a>
+
+        <div class="flex-1 max-w-md min-w-[200px]">
+          <div class="relative">
+            <input id="search-input" type="search" placeholder="חפשו מוצר, קטגוריה או מק״ט (בקבוק, תיק, צידנית)..." class="w-full pr-10 pl-4 py-2 text-sm rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#4A1D6E] transition" />
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-2.5"></i>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 text-xs sm:text-sm font-bold text-slate-800">
+          <div class="hidden lg:flex items-center gap-4">
+            <a href="#branding-guide" class="hover:text-[#4A1D6E] transition">שיטות מיתוג</a>
+            <a href="#about" class="hover:text-[#4A1D6E] transition">קצת עלינו</a>
+            <a href="#contact" class="hover:text-[#4A1D6E] transition">צור קשר</a>
+            <span class="text-slate-200">|</span>
+            <a href="tel:+972528505065" class="inline-flex items-center gap-1.5 text-[#4A1D6E] hover:underline">
+              <i data-lucide="phone" class="w-3.5 h-3.5"></i>052-8505065
+            </a>
+          </div>
+          <button id="open-cart-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#4A1D6E] hover:bg-[#351252] text-white text-xs sm:text-sm font-bold transition shadow-xs">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+            <span>סל הצעת מחיר</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-md bg-white text-[#4A1D6E] text-xs font-black">1</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 2: Signature Two-Tone Diagonal Purple Category Strip -->
+    <nav aria-label="תפריט קטגוריות ראשי" class="ml-brand-bar text-white">
+      <div id="nav-cats" class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-semibold"></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="flex-1">
+
+    <!-- Signature Asymmetric Real-Photo Split Hero (ZERO Generic AI Purple Gradient Box!) -->
+    <section id="top" class="relative bg-white border-b border-slate-100 overflow-hidden">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[470px]">
+        <!-- Right Content Column (Pure Clean White) -->
+        <div class="lg:col-span-6 px-5 sm:px-8 py-12 lg:py-16 flex flex-col justify-center space-y-5 z-10">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold text-[#4A1D6E] tracking-wide">
+            <span class="w-2.5 h-2.5 rounded-xs bg-[#7A49A5] rotate-45"></span>
+            <span>מלכה לוי • 20+ שנות ניסיון במיתוג לעסקים וחברות</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black text-[#171321] leading-[1.14]">
+            מוצרי פרסום ומתנות ממותגות <span class="text-[#4A1D6E]">שמייצגים את העסק שלך</span> בכבוד.
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+            קטלוג עשיר של מתנות לעובדים, בגדי עבודה, בקבוקים תרמיים, תיקים וצידניות — עם הדפסה, רקמה וחריטת לייזר בהתאמה אישית וליווי צמוד עד המסירה.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#catalog" class="px-7 py-3.5 rounded-lg bg-[#4A1D6E] hover:bg-[#351252] text-white font-extrabold text-sm shadow-md transition">
+              לצפייה בקטלוג המוצרים ←
+            </a>
+            <button id="hero-wa-btn" class="px-6 py-3.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-extrabold text-sm transition inline-flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+              <span>הצעת מחיר מהירה בוואטסאפ</span>
+            </button>
+          </div>
+
+          <!-- Clean Inline Proof Line (No bulky AI KPI glass boxes) -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 text-xs font-bold text-slate-600 border-t border-slate-100">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#7A49A5]"></i>178+ מוצרים במלאי</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#7A49A5]"></i>אישור גרפי לפני ייצור</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#7A49A5]"></i>משלוחים לכל הארץ</span>
+          </div>
+        </div>
+
+        <!-- Left Real-Photo Studio Showcase with Signature Diagonal Cut -->
+        <div class="lg:col-span-6 relative min-h-[300px] lg:min-h-full bg-[#F7F4FA]">
+          <div class="absolute inset-0 ml-diagonal-frame overflow-hidden">
+            <img src="https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/desktop-with-office-elements-1920w.jpg" alt="מוצרי פרסום ומשרד ממותגים של מלכה לוי" class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#240B38]/65 via-[#240B38]/15 to-transparent"></div>
+          </div>
+
+          <!-- Real Branded Product Spotlight Card floating cleanly on photo -->
+          <div class="absolute bottom-5 right-5 lg:right-12 left-5 sm:left-auto sm:w-80 bg-white/95 backdrop-blur-sm rounded-xl p-3.5 shadow-xl border border-purple-100 flex items-center gap-3.5">
+            <img src="https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/WhatsApp+Image+2023-07-02+at+16.59.31-640w.jpeg" alt="כוסות ובקבוקים ממותגים" class="w-16 h-16 rounded-lg object-contain bg-slate-50 p-1 shrink-0 border border-slate-100" />
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold text-[#7A49A5]">מוביל בהזמנות B2B</div>
+              <div class="text-sm font-black text-slate-900 truncate">בקבוקים וכוסות בחריטה</div>
+              <button data-jump-cat="bottles" class="text-xs font-bold text-[#4A1D6E] hover:underline mt-0.5">צפה בקטגוריה ←</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unique B2B 2-Click Matcher Bar (Replaces generic "3 features" section) -->
+    <section class="bg-[#F7F4FA] border-b border-purple-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-[#4A1D6E] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <div class="text-sm font-black text-[#171321]">למי אתם מזמינים היום?</div>
+            <div class="text-xs text-slate-500">בחרו מטרה ונסנן לכם את המוצרים הכי מתאימים</div>
+          </div>
+        </div>
+        <div id="audience-pills" class="flex flex-wrap gap-2 text-xs font-bold"></div>
+      </div>
+    </section>
+
+    <!-- All 8 Real-Photo Categories Grid (Fixed Parity: includes Coolers!) -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-7">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-1 bg-[#4A1D6E] rounded-full"></span>
+            <span class="w-2.5 h-1 bg-[#7A49A5] rounded-full"></span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#171321] mt-2">המוצרים שלנו לפי קטגוריה</h2>
+        </div>
+        <span class="text-xs font-bold text-slate-500">כל 8 הקטגוריות באתר • לחצו לסינון</span>
+      </div>
+      <div id="cat-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Real-Photo Structured Product Catalog -->
+    <section id="catalog" class="py-12 bg-[#FAFAFC] border-y border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+          <div>
+            <h2 id="catalog-heading" class="text-2xl sm:text-3xl font-black text-[#171321]">קטלוג מוצרים מובילים למיתוג</h2>
+            <p class="text-sm text-slate-500 mt-1">לחצו על כל תמונה להגדלה (Lightbox) או הוסיפו ישירות לסל הצעת המחיר</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="results-count" class="text-xs font-extrabold px-3 py-1.5 rounded-lg bg-purple-100 text-[#4A1D6E]"></span>
+            <button id="reset-btn" class="hidden text-xs font-bold text-[#4A1D6E] underline">איפוס סינון</button>
+          </div>
+        </div>
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Branding Methods Showcase (Signature Craft Differentiator) -->
+    <section id="branding-guide" class="py-14 max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="bg-[#1B0D29] text-white rounded-2xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-xs font-extrabold text-purple-300 tracking-wide">התאמה אישית ברמת גימור גבוהה</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2 leading-tight">איך הלוגו שלכם ייראה על המוצר?</h2>
+            <p class="text-sm text-purple-200/85 mt-2">בחרו שיטת מיתוג כדי לראות לאילו מוצרים היא מתאימה ביותר:</p>
+          </div>
+          <div id="method-tabs" class="space-y-2"></div>
+        </div>
+        <div id="method-detail" class="lg:col-span-7 bg-[#27143B] p-7 sm:p-10 flex flex-col sm:flex-row items-center gap-6"></div>
+      </div>
+    </section>
+
+    <!-- About & Upgraded B2B Contact Section -->
+    <section id="about" class="bg-[#F7F4FA] py-14 border-t border-purple-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <img src="https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9C%D7%95%D7%92%D7%95-156w.png" alt="מלכה לוי" class="h-12 w-auto object-contain" />
+          <h2 class="text-2xl sm:text-3xl font-black text-[#171321]">ברוכים הבאים למלכה לוי — מוצרי פרסום</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            באתרנו תוכלו למצוא מוצרים לקידום מכירות, מתנות לעסקים ובגדי עבודה בהתאמה אישית מלאה לפי דרישת הלקוח. מאחורי כל הזמנה עומד ליווי אישי, זמינות מהירה ואמינות שנבנתה לאורך למעלה מ-20 שנה.
+          </p>
+          <div class="space-y-2.5 pt-2 text-sm">
+            <a href="tel:+972528505065" class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-purple-100 hover:border-[#4A1D6E] transition">
+              <i data-lucide="phone" class="w-4 h-4 text-[#4A1D6E]"></i>
+              <span class="font-bold text-slate-900">052-8505065</span>
+              <span class="text-xs text-slate-500 mr-auto">טלפון / וואטסאפ</span>
+            </a>
+            <a href="mailto:malka_cp@bezeqint.net" class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-purple-100 hover:border-[#4A1D6E] transition">
+              <i data-lucide="mail" class="w-4 h-4 text-[#4A1D6E]"></i>
+              <span class="font-bold text-slate-900">malka_cp@bezeqint.net</span>
+            </a>
+            <div class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-purple-100">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#4A1D6E]"></i>
+              <span class="font-semibold text-slate-800">יהודה הלוי 70 / ת.ד. 2385 מיקוד 75123, ראשון לציון</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact" novalidate class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-purple-100 shadow-lg space-y-4">
+          <div>
+            <h3 class="text-xl font-black text-[#4A1D6E]">צרו קשר לקבלת הצעת מחיר</h3>
+            <p class="text-xs text-slate-500 mt-0.5">השאירו פרטים ונחזור אליכם תוך יום עסקים אחד</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-name" class="block text-xs font-bold text-slate-700 mb-1">שם מלא <span class="text-red-600">*</span></label>
+              <input id="f-name" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="ישראל ישראלי" />
+              <div id="err-name" class="text-xs text-red-600 min-h-[18px] mt-0.5 font-semibold" role="alert"></div>
+            </div>
+            <div>
+              <label for="f-phone" class="block text-xs font-bold text-slate-700 mb-1">טלפון <span class="text-red-600">*</span></label>
+              <input id="f-phone" type="tel" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="050-0000000" />
+              <div id="err-phone" class="text-xs text-red-600 min-h-[18px] mt-0.5 font-semibold" role="alert"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-company" class="block text-xs font-bold text-slate-700 mb-1">שם חברה / ארגון</label>
+              <input id="f-company" type="text" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="אופציונלי" />
+            </div>
+            <div>
+              <label for="f-email" class="block text-xs font-bold text-slate-700 mb-1">אימייל</label>
+              <input id="f-email" type="email" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="name@company.co.il" />
+            </div>
+          </div>
+          <div>
+            <label for="f-msg" class="block text-xs font-bold text-slate-700 mb-1">איך נוכל לעזור?</label>
+            <textarea id="f-msg" rows="3" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="סוג מוצר, כמות משוערת ותאריך יעד..."></textarea>
+          </div>
+          <div>
+            <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+              <input id="f-consent" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#4A1D6E]" />
+              <span>אני מאשר/ת את מדיניות הפרטיות ומסכים/ה ליצירת קשר בנוגע לפנייתי (תיקון 13). <span class="text-red-600">*</span></span>
+            </label>
+            <div id="err-consent" class="text-xs text-red-600 min-h-[18px] mt-0.5 font-semibold" role="alert"></div>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-lg bg-[#4A1D6E] hover:bg-[#351252] text-white font-extrabold text-sm shadow-sm transition">שליחת פנייה ←</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
+      <div class="flex items-center gap-3">
+        <img src="https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9C%D7%95%D7%92%D7%95-120w.png" alt="מלכה לוי" class="h-8 w-auto" />
+        <span class="font-bold text-slate-900">מלכה לוי - מוצרי פרסום • 052-8505065 • ראשון לציון</span>
+      </div>
+      <div class="flex flex-wrap gap-5 font-bold text-[#4A1D6E]">
+        <button data-toast="עמוד הצהרת נגישות בתקן ת״י 5568 AA" class="hover:underline">הצהרת נגישות</button>
+        <button data-toast="עמוד מדיניות פרטיות (תיקון 13)" class="hover:underline">מדיניות פרטיות</button>
+        <button data-toast="עמוד תקנון ותנאי שימוש" class="hover:underline">תקנון</button>
+      </div>
+    </div>
+    <div class="ml-brand-bar text-white/90 text-xs py-2.5 text-center font-medium">
+      © 2026 מלכה לוי - מוצרי פרסום ומיתוג לעסקים • אופציה 1 משודרגת (Signature Edition)
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp (Bottom Right) & Accessibility (Bottom Left) -->
+  <button id="wa-float" aria-label="פנייה בוואטסאפ" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl flex items-center justify-center transition hover:scale-105">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </button>
+  <button id="a11y-float" aria-label="תפריט נגישות" class="fixed bottom-5 left-5 z-40 w-12 h-12 rounded-full bg-[#4A1D6E] hover:bg-[#351252] text-white shadow-xl flex items-center justify-center transition hover:scale-105">
+    <i data-lucide="accessibility" class="w-6 h-6"></i>
+  </button>
+
+  <!-- Native Accessibility Panel -->
+  <div id="a11y-panel" class="hidden fixed bottom-20 left-5 z-50 w-72 bg-white rounded-xl shadow-2xl border-2 border-[#4A1D6E] p-4">
+    <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-200">
+      <span class="font-bold text-sm text-[#4A1D6E]">כלי נגישות (ת״י 5568 AA)</span>
+      <button id="a11y-close" class="p-1 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+      <button data-a11y="scale-up" class="p-2 rounded-lg border hover:bg-purple-50">הגדל טקסט (+)</button>
+      <button data-a11y="contrast" class="p-2 rounded-lg border hover:bg-purple-50">ניגודיות גבוהה</button>
+      <button data-a11y="links" class="p-2 rounded-lg border hover:bg-purple-50">הדגש קישורים</button>
+      <button data-a11y="gray" class="p-2 rounded-lg border hover:bg-purple-50">גווני אפור</button>
+      <button data-a11y="reset" class="col-span-2 p-2 rounded-lg bg-slate-100 hover:bg-slate-200">איפוס הגדרות</button>
+    </div>
+  </div>
+
+  <!-- Accessible Hebrew Lightbox Modal -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="תצוגה מוגדלת של מוצר">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 sm:grid-cols-2">
+      <div class="bg-slate-50 p-6 flex items-center justify-center">
+        <img id="lb-img" src="" alt="" class="max-h-72 object-contain" />
+      </div>
+      <div class="p-6 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between">
+            <span id="lb-sku" class="text-xs font-mono font-bold text-[#7A49A5]"></span>
+            <button id="lb-close" aria-label="סגור חלון" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <h3 id="lb-title" class="text-xl font-black text-slate-900 mt-2"></h3>
+          <p id="lb-desc" class="text-xs text-slate-600 mt-2 leading-relaxed"></p>
+          <div id="lb-meta" class="mt-3 text-xs font-bold text-[#4A1D6E] space-y-1"></div>
+        </div>
+        <div class="space-y-2">
+          <button id="lb-add" class="w-full py-2.5 rounded-lg bg-[#4A1D6E] hover:bg-[#351252] text-white text-xs font-extrabold">+ הוסף לסל הצעת מחיר</button>
+          <button id="lb-wa" class="w-full py-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">שאל על מוצר זה בוואטסאפ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote Cart Drawer -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex justify-end">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+      <div class="px-5 py-4 bg-[#4A1D6E] text-white flex items-center justify-between">
+        <div>
+          <div class="font-bold text-base">סל הצעת מחיר (B2B)</div>
+          <div class="text-xs text-purple-200">הצעה מסודרת תוך יום עסקים</div>
+        </div>
+        <button id="close-cart-btn" class="p-1 rounded hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="cart-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div class="p-5 border-t bg-slate-50 space-y-3">
+        <div id="wa-preview" class="text-xs bg-white p-3 rounded-lg border text-slate-700 whitespace-pre-line"></div>
+        <button id="send-wa-cart" class="w-full py-3 rounded-lg bg-[#128C7E] hover:bg-[#0e7266] text-white font-bold text-sm">שליחת הרשימה בוואטסאפ ל-052-8505065</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-lg shadow-xl text-xs font-bold"></div>
+
+  <script>
+    const CATS = [
+      { id: 'all', name: 'כל הקטגוריות', count: 178, img: '' },
+      { id: 'office', name: 'אביזרי משרד', count: 22, img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9E%D7%A2%D7%9E%D7%93+%D7%A9%D7%95%D7%9C%D7%97%D7%A0%D7%99+%D7%9C%D7%A0%D7%99%D7%99%D7%A8%D7%95%D7%AA-640w.jpg' },
+      { id: 'textile', name: 'טקסטיל ובגדי עבודה', count: 30, img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/WhatsApp+Image+2023-07-02+at+17.03.50-640w.jpeg' },
+      { id: 'bottles', name: 'בקבוקים וכוסות', count: 12, img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/WhatsApp+Image+2023-07-02+at+16.59.31-640w.jpeg' },
+      { id: 'usb', name: 'מוצרי חשמל / USB', count: 43, img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9B%D7%91%D7%9C+%D7%98%D7%A2%D7%99%D7%A0%D7%94+%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94-640w.jpg' },
+      { id: 'keychains', name: 'מחזיקי מפתחות', count: 6, img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/WhatsApp+Image+2023-07-02+at+17.17.22+%281%29-640w.jpeg' },
+      { id: 'bags', name: 'תיקים ומזוודות', count: 32, img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/4317-4a-640w.jpg' },
+      { id: 'coolers', name: 'צידניות', count: 8, img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/7776c1c2-ac4c-43e1-9e5c-d3e2348d4e2a-a830d28c-640w.jpg' },
+      { id: 'misc', name: 'שונות ומתנות', count: 25, img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/HP2160_2-1-640w.jpg' }
+    ];
+
+    const AUDIENCES = [
+      { id: 'all', label: 'הכל' },
+      { id: 'עובדים', label: 'עובדים ורווחה' },
+      { id: 'לקוחות', label: 'לקוחות וחגים' },
+      { id: 'כנסים', label: 'כנסים ותערוכות' },
+      { id: 'שטח', label: 'צוותי שטח ועבודה' }
+    ];
+
+    const PRODS = [
+      { id: 'p1', sku: 'HP0042', name: 'כוס תרמית ובקבוק ממותג לעסקים', cat: 'bottles', audience: 'עובדים', method: 'חריטת לייזר', moq: 50, colors: ['#1E293B', '#4A1D6E', '#CBD5E1'], desc: 'בקבוק/כוס תרמית מבודדת השומרת על קור וחום שעות ארוכות. אידיאלי לחריטת לייזר מדויקת.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/WhatsApp+Image+2023-07-02+at+16.59.31-640w.jpeg' },
+      { id: 'p2', sku: 'ML-CAP1', name: 'כובעי מצחייה וחולצות עבודה ממותגות', cat: 'textile', audience: 'שטח', method: 'רקמה / DTF', moq: 30, colors: ['#111827', '#1D4ED8', '#FFFFFF'], desc: 'ביגוד עבודה וכובעים איכותיים לצוותי שטח, טכנאים ואנשי מכירות עם רקמה עמידה בכביסות.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/WhatsApp+Image+2023-07-02+at+17.03.50-640w.jpeg' },
+      { id: 'p3', sku: 'ML-DESK', name: 'מעמד שולחני ממותג לניירות ופתקיות', cat: 'office', audience: 'כנסים', method: 'הדפסת משי / UV', moq: 50, colors: ['#18181B', '#4A1D6E', '#D97706'], desc: 'מעמד משרדי שימושי שנשאר על שולחן הלקוח כל השנה ושומר על הלוגו שלכם מול העיניים.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9E%D7%A2%D7%9E%D7%93+%D7%A9%D7%95%D7%9C%D7%97%D7%A0%D7%99+%D7%9C%D7%A0%D7%99%D7%99%D7%A8%D7%95%D7%AA-640w.jpg' },
+      { id: 'p4', sku: 'ML-BAG43', name: 'תיק גב עסקי למחשב נייד וכנסים', cat: 'bags', audience: 'עובדים', method: 'רקמה / הדפסה', moq: 25, colors: ['#334155', '#0F172A', '#475569'], desc: 'תיק גב מרווח עם תא מרופד למחשב נייד, מושלם לערכות קליטה לעובדים חדשים.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/4317-4a-640w.jpg' },
+      { id: 'p5', sku: 'ML-USB3', name: 'כבל טעינה ממותג רב-ראשי ומאיר', cat: 'usb', audience: 'כנסים', method: 'חריטת לייזר מוארת', moq: 50, colors: ['#18181B', '#FFFFFF', '#4A1D6E'], desc: 'גאדג׳ט שימושי לכל כנס או תערוכה — הלוגו שלכם נדלק בזמן הטעינה.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9B%D7%91%D7%9C+%D7%98%D7%A2%D7%99%D7%A0%D7%94+%D7%A7%D7%98%D7%92%D7%95%D7%A8%D7%99%D7%94-640w.jpg' },
+      { id: 'p6', sku: 'ML-CL08', name: 'צידנית ממותגת איכותית לטיולים וחגים', cat: 'coolers', audience: 'לקוחות', method: 'הדפסת משי', moq: 25, colors: ['#0369A1', '#1E293B', '#B91C1C'], desc: 'צידנית מבודדת מרווחת לשי חג, ימי כיף ומתנות קיץ לעובדים ולקוחות.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/7776c1c2-ac4c-43e1-9e5c-d3e2348d4e2a-a830d28c-640w.jpg' },
+      { id: 'p7', sku: 'ML-KEY1', name: 'מחזיק מפתחות מתכת יוקרתי לחריטה', cat: 'keychains', audience: 'כנסים', method: 'חריטת לייזר', moq: 100, colors: ['#64748B', '#1E293B'], desc: 'מתנת קד״מ קלאסית ומשתלמת לחלוקה רחבה באירועים, תערוכות ומסירת רכבים/דירות.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/WhatsApp+Image+2023-07-02+at+17.17.22+%281%29-640w.jpeg' },
+      { id: 'p8', sku: 'HP2160', name: 'כיסא טיולים ומתנות פנאי ממותגות', cat: 'misc', audience: 'לקוחות', method: 'הדפסת משי / DTF', moq: 20, colors: ['#1E3A8A', '#14532D', '#18181B'], desc: 'מתנת פרימיום שימושית לימי גיבוש, טיולי חברה ומתנות חג בלתי נשכחות.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/HP2160_2-1-640w.jpg' }
+    ];
+
+    const BRANDING_METHODS = [
+      { id: 'laser', title: 'חריטת לייזר מדויקת', subtitle: 'מתכת, בקבוקים תרמיים, עטים ומחזיקי מפתחות', desc: 'חריטה קבועה אל תוך חומר הגלם שאינה מתקלפת ואינה דוהה. מעניקה מראה יוקרתי ומדויק במיוחד על בקבוקים, כוסות תרמיות ומארזי מתכת.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/WhatsApp+Image+2023-07-02+at+16.59.31-640w.jpeg', badge: 'עמידות מקסימלית' },
+      { id: 'embroidery', title: 'רקמה ממוחשבת', subtitle: 'חולצות פולו, כובעים, מעילי סופטשל ותיקים', desc: 'רקמת חוטים צפופה ואיכותית המותאמת לצבעי הלוגו. מושלמת לבגדי עבודה וצוותי שטח העוברים כביסות מרובות.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/WhatsApp+Image+2023-07-02+at+17.03.50-640w.jpeg', badge: 'מראה ייצוגי לעובדים' },
+      { id: 'print', title: 'הדפסת משי ו-DTF צבע מלא', subtitle: 'צידניות, תיקי גב, חולצות דרייפיט וכיסאות טיול', desc: 'הדפסה חדה ועשירה בצבע המאפשרת לוגו צבעוני מלא ומדויק גם על שטחי הדפסה גדולים ובכמויות משתנות.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/7776c1c2-ac4c-43e1-9e5c-d3e2348d4e2a-a830d28c-640w.jpg', badge: 'צבעוניות מלאה' },
+      { id: 'uv', title: 'דפוס UV והטבעה למשרד', subtitle: 'אביזרי שולחן, מחברות מנהלים וגאדג׳טים', desc: 'גימור חד ונקי על משטחים קשיחים, פלסטיק, עץ ודמוי עור — מושלם לערכות כנסים ומתנות שולחניות.', img: 'https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9E%D7%A2%D7%9E%D7%93+%D7%A9%D7%95%D7%9C%D7%97%D7%A0%D7%99+%D7%9C%D7%A0%D7%99%D7%99%D7%A8%D7%95%D7%AA-640w.jpg', badge: 'דיוק לפרטים קטנים' }
+    ];
+
+    let selectedCat = 'all', selectedAud = 'all', query = '', activeMethod = 'laser';
+    let cart = [{ ...PRODS[0], qty: 50 }], activeLightboxProd = null;
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('hidden');
+      clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function openLightbox(prodId) {
+      const p = PRODS.find(x => x.id === prodId);
+      if (!p) return;
+      activeLightboxProd = p;
+      document.getElementById('lb-img').src = p.img;
+      document.getElementById('lb-img').alt = p.name;
+      document.getElementById('lb-sku').textContent = `מק״ט: ${p.sku}`;
+      document.getElementById('lb-title').textContent = p.name;
+      document.getElementById('lb-desc').textContent = p.desc;
+      document.getElementById('lb-meta').innerHTML = `<div>שיטת מיתוג מומלצת: ${p.method}</div><div>מינימום הזמנה: ${p.moq} יחידות</div>`;
+      document.getElementById('lightbox').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); }
+
+    function addToCart(p) {
+      const ex = cart.find(x => x.id === p.id);
+      ex ? ex.qty += p.moq : cart.push({ ...p, qty: p.moq });
+      updateCart(); toast(`"${p.name}" נוסף לסל הצעת המחיר`);
+    }
+
+    function renderBrandingTabs() {
+      document.getElementById('method-tabs').innerHTML = BRANDING_METHODS.map(m => `
+        <button data-bm="${m.id}" class="w-full text-right p-3.5 rounded-xl border transition flex items-center justify-between ${activeMethod === m.id ? 'bg-white text-[#171321] border-white font-extrabold shadow-md' : 'bg-white/5 text-purple-100 border-white/10 hover:bg-white/10 font-semibold'}">
+          <div>
+            <div class="text-sm">${m.title}</div>
+            <div class="text-[11px] ${activeMethod === m.id ? 'text-slate-500' : 'text-purple-200/70'}">${m.subtitle}</div>
+          </div>
+          <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
+        </button>
+      `).join('');
+
+      const cur = BRANDING_METHODS.find(m => m.id === activeMethod);
+      document.getElementById('method-detail').innerHTML = `
+        <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-white p-4 flex items-center justify-center shrink-0 shadow-lg">
+          <img src="${cur.img}" alt="${cur.title}" class="max-w-full max-h-full object-contain" />
+        </div>
+        <div class="space-y-3 text-right">
+          <span class="inline-block px-3 py-1 rounded-md bg-[#7A49A5] text-white text-xs font-bold">${cur.badge}</span>
+          <h3 class="text-2xl font-black text-white">${cur.title}</h3>
+          <p class="text-sm text-purple-100/90 leading-relaxed">${cur.desc}</p>
+          <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-purple-200 hover:text-white pt-1">בקשו דוגמה והצעת מחיר ←</a>
+        </div>
+      `;
+      document.querySelectorAll('[data-bm]').forEach(b => b.onclick = () => { activeMethod = b.dataset.bm; renderBrandingTabs(); if (window.lucide) lucide.createIcons(); });
+    }
+
+    function render() {
+      document.getElementById('nav-cats').innerHTML = CATS.map(c =>
+        `<button data-cat="${c.id}" class="px-3 py-1.5 rounded-md whitespace-nowrap transition ${selectedCat === c.id ? 'bg-white text-[#4A1D6E] font-extrabold' : 'hover:bg-white/15'}">${c.name}</button>`
+      ).join('');
+
+      document.getElementById('audience-pills').innerHTML = AUDIENCES.map(a =>
+        `<button data-aud="${a.id}" class="px-3.5 py-2 rounded-lg border transition ${selectedAud === a.id ? 'bg-[#4A1D6E] text-white border-[#4A1D6E]' : 'bg-white text-slate-700 border-purple-200 hover:border-[#4A1D6E]'}">${a.label}</button>`
+      ).join('');
+
+      document.getElementById('cat-cards').innerHTML = CATS.filter(c => c.id !== 'all').map(c => `
+        <button data-cat="${c.id}" class="group rounded-xl bg-white border ${selectedCat === c.id ? 'border-[#4A1D6E] ring-2 ring-purple-200' : 'border-slate-200 hover:border-[#7A49A5]'} overflow-hidden shadow-xs hover:shadow-md transition text-right flex flex-col">
+          <div class="h-32 sm:h-36 bg-white p-3 flex items-center justify-center overflow-hidden border-b border-slate-100">
+            <img src="${c.img}" alt="${c.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-3.5 flex items-center justify-between bg-[#FAFAFC]">
+            <span class="font-extrabold text-sm text-slate-900 group-hover:text-[#4A1D6E]">${c.name}</span>
+            <span class="text-[11px] font-bold text-[#7A49A5] bg-purple-50 px-2 py-0.5 rounded">${c.count}</span>
+          </div>
+        </button>
+      `).join('');
+
+      const list = PRODS.filter(p =>
+        (selectedCat === 'all' || p.cat === selectedCat) &&
+        (selectedAud === 'all' || p.audience === selectedAud) &&
+        (!query || p.name.includes(query) || p.sku.toLowerCase().includes(query.toLowerCase()) || p.method.includes(query))
+      );
+      document.getElementById('results-count').textContent = `מציג ${list.length} מוצרים`;
+      document.getElementById('reset-btn').classList.toggle('hidden', selectedCat === 'all' && selectedAud === 'all' && !query);
+
+      document.getElementById('product-grid').innerHTML = list.map(p => `
+        <article class="group rounded-xl bg-white border border-slate-200 hover:border-[#4A1D6E] hover:shadow-lg transition overflow-hidden flex flex-col justify-between">
+          <div>
+            <div data-lb="${p.id}" class="h-52 bg-white p-5 flex items-center justify-center relative cursor-pointer border-b border-slate-100 overflow-hidden">
+              <span class="absolute top-2.5 right-2.5 text-[11px] font-mono font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${p.sku}</span>
+              <span class="absolute top-2.5 left-2.5 p-1.5 rounded-lg bg-slate-100/80 text-slate-500 opacity-0 group-hover:opacity-100 transition" title="הגדל תמונה"><i data-lucide="zoom-in" class="w-4 h-4"></i></span>
+              <img src="${p.img}" alt="${p.name}" class="max-h-40 max-w-full object-contain group-hover:scale-105 transition duration-300" />
+            </div>
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-[#7A49A5]">${p.method}</span>
+                <div class="flex items-center gap-1">
+                  ${p.colors.map(col => `<span class="w-3 h-3 rounded-full border border-slate-300" style="background:${col}"></span>`).join('')}
+                </div>
+              </div>
+              <h3 class="font-extrabold text-sm text-slate-900 leading-snug">${p.name}</h3>
+              <div class="text-xs text-slate-500">מינימום הזמנה: ${p.moq} יח׳</div>
+            </div>
+          </div>
+          <div class="px-4 pb-4 flex gap-2">
+            <button data-add="${p.id}" class="flex-1 py-2.5 rounded-lg bg-[#4A1D6E] hover:bg-[#351252] text-white text-xs font-extrabold transition">+ הוסף להצעה</button>
+            <button data-wa="${p.id}" aria-label="שאל בוואטסאפ" class="p-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition"><i data-lucide="message-circle" class="w-4 h-4"></i></button>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { selectedCat = b.dataset.cat; render(); });
+      document.querySelectorAll('[data-aud]').forEach(b => b.onclick = () => { selectedAud = b.dataset.aud; render(); });
+      document.querySelectorAll('[data-lb]').forEach(b => b.onclick = () => openLightbox(b.dataset.lb));
+      document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => addToCart(PRODS.find(x => x.id === b.dataset.add)));
+      document.querySelectorAll('[data-wa]').forEach(b => b.onclick = () => {
+        const p = PRODS.find(x => x.id === b.dataset.wa);
+        toast(`וואטסאפ ל-052-8505065: "שלום, אשמח להצעה ל-${p.name} (מק״ט ${p.sku})"`);
+      });
+      renderBrandingTabs();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateCart() {
+      document.getElementById('cart-badge').textContent = cart.length;
+      document.getElementById('cart-list').innerHTML = cart.length ? cart.map(i => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border bg-white">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${i.img}" alt="${i.name}" class="w-12 h-12 rounded-lg object-contain bg-slate-50 p-1 border shrink-0" />
+            <div class="min-w-0">
+              <div class="text-sm font-bold truncate">${i.name}</div>
+              <div class="text-xs text-slate-500">מק״ט ${i.sku} • ${i.qty} יח׳</div>
+            </div>
+          </div>
+          <button data-del="${i.id}" class="text-xs text-red-600 font-bold hover:underline shrink-0">הסר</button>
+        </div>
+      `).join('') : '<div class="text-center py-8 text-sm text-slate-500">הסל ריק כרגע.</div>';
+      document.getElementById('wa-preview').textContent = cart.length
+        ? 'שלום מלכה לוי, אשמח להצעת מחיר עבור:\n' + cart.map(i => `• ${i.name} (מק״ט ${i.sku}) - ${i.qty} יח׳`).join('\n')
+        : 'שלום מלכה לוי, אשמח להצעת מחיר למוצרי פרסום.';
+      document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { cart = cart.filter(x => x.id !== b.dataset.del); updateCart(); });
+    }
+
+    document.getElementById('search-input').oninput = e => { query = e.target.value; render(); };
+    document.getElementById('reset-btn').onclick = () => { selectedCat = 'all'; selectedAud = 'all'; query = ''; document.getElementById('search-input').value = ''; render(); };
+    document.querySelectorAll('[data-jump-cat]').forEach(b => b.onclick = () => { selectedCat = b.dataset.jumpCat; render(); document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' }); });
+    document.getElementById('open-cart-btn').onclick = () => { updateCart(); document.getElementById('cart-modal').classList.remove('hidden'); };
+    document.getElementById('close-cart-btn').onclick = () => document.getElementById('cart-modal').classList.add('hidden');
+    document.getElementById('send-wa-cart').onclick = () => { toast('הרשימה מוכנה לשליחה בוואטסאפ 052-8505065'); document.getElementById('cart-modal').classList.add('hidden'); };
+    ['hero-wa-btn', 'wa-float'].forEach(id => document.getElementById(id).onclick = () => toast('פתיחת וואטסאפ ל-052-8505065 עם הודעת לקוח מתוקנת'));
+    document.querySelectorAll('[data-toast]').forEach(b => b.onclick = () => toast(b.dataset.toast));
+
+    document.getElementById('lb-close').onclick = closeLightbox;
+    document.getElementById('lightbox').onclick = e => { if (e.target.id === 'lightbox') closeLightbox(); };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    document.getElementById('lb-add').onclick = () => { if (activeLightboxProd) { addToCart(activeLightboxProd); closeLightbox(); } };
+    document.getElementById('lb-wa').onclick = () => { if (activeLightboxProd) { toast(`וואטסאפ ל-052-8505065: "${activeLightboxProd.name} (${activeLightboxProd.sku})"`); closeLightbox(); } };
+
+    document.getElementById('contact').onsubmit = e => {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const consent = document.getElementById('f-consent').checked;
+      document.getElementById('err-name').textContent = name.length < 2 ? 'נא להזין שם מלא' : '';
+      document.getElementById('err-phone').textContent = phone.length < 9 ? 'נא להזין מספר טלפון ישראלי תקין' : '';
+      document.getElementById('err-consent').textContent = !consent ? 'יש לאשר את מדיניות הפרטיות' : '';
+      if (name.length >= 2 && phone.length >= 9 && consent) { toast('הפנייה נשלחה בהצלחה! מלכה לוי תחזור אליך בהקדם.'); e.target.reset(); }
+    };
+
+    const a11yP = document.getElementById('a11y-panel');
+    document.getElementById('a11y-float').onclick = () => a11yP.classList.toggle('hidden');
+    document.getElementById('a11y-close').onclick = () => a11yP.classList.add('hidden');
+    document.querySelectorAll('[data-a11y]').forEach(b => b.onclick = () => {
+      const h = document.documentElement, act = b.dataset.a11y;
+      if (act === 'scale-up') h.setAttribute('data-a11y-scale', h.getAttribute('data-a11y-scale') === '112' ? '125' : '112');
+      if (act === 'contrast') h.getAttribute('data-a11y-contrast') ? h.removeAttribute('data-a11y-contrast') : h.setAttribute('data-a11y-contrast', 'high');
+      if (act === 'links') h.getAttribute('data-a11y-links') ? h.removeAttribute('data-a11y-links') : h.setAttribute('data-a11y-links', 'true');
+      if (act === 'gray') h.getAttribute('data-a11y-gray') ? h.removeAttribute('data-a11y-gray') : h.setAttribute('data-a11y-gray', 'true');
+      if (act === 'reset') { h.removeAttribute('data-a11y-scale'); h.removeAttribute('data-a11y-contrast'); h.removeAttribute('data-a11y-links'); h.removeAttribute('data-a11y-gray'); }
+      toast('הגדרות הנגישות עודכנו');
+    });
+
+    render(); updateCart();
+  </script>
+</body>
+</html>

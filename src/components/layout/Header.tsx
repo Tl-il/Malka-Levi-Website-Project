@@ -1,0 +1,201 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
+import { Phone, ShoppingBag, Search, X } from "lucide-react";
+import { SITE_CONFIG, LEGACY_CATEGORIES } from "@/data/site-config";
+import { MobileNavDrawer } from "./MobileNavDrawer";
+import { useQuoteCart } from "@/context/QuoteCartContext";
+
+const LOGO_URL =
+  "https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9C%D7%95%D7%92%D7%95-156w.png";
+
+export function Header() {
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+  const { totalItems } = useQuoteCart();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    if (trimmed) {
+      router.push(`/catalog?q=${encodeURIComponent(trimmed)}`);
+      setMobileSearchOpen(false);
+    } else {
+      router.push("/catalog");
+    }
+  };
+
+  return (
+    <header className="sticky top-0 z-40 bg-white shadow-xs">
+      {/* Tier 1: White utility & search bar */}
+      <div className="border-b border-purple-100">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-[72px] lg:px-8">
+          {/* Brand Logo (Uncropped official ML mark) */}
+          <Link
+            href="/"
+            className="flex shrink-0 items-center gap-3 rounded-lg py-1"
+            aria-label={SITE_CONFIG.businessNameHe}
+          >
+            <Image
+              src={LOGO_URL}
+              alt={SITE_CONFIG.businessNameHe}
+              width={78}
+              height={44}
+              className="h-9 w-auto object-contain lg:h-11"
+              priority
+            />
+            <div className="hidden sm:block">
+              <span className="block text-base font-extrabold leading-tight text-[#4A1D6E]">
+                {SITE_CONFIG.shortNameHe}
+              </span>
+              <span className="block text-xs text-slate-600">מוצרי פרסום ומיתוג</span>
+            </div>
+          </Link>
+
+          {/* Desktop Search Input */}
+          <form
+            onSubmit={handleSearchSubmit}
+            role="search"
+            aria-label="חיפוש מוצרים ומק״טים"
+            className="hidden max-w-md flex-1 lg:flex"
+          >
+            <div className="relative w-full">
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="חיפוש מוצר, מק״ט או שיטת מיתוג..."
+                aria-label="חיפוש מוצר או מק״ט"
+                className="h-11 w-full rounded-lg border border-purple-200 bg-[#F7F4FA]/60 ps-4 pe-11 text-sm text-[#171321] placeholder:text-slate-500 focus:border-[#4A1D6E] focus:bg-white focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="בצע חיפוש"
+                className="absolute inset-y-0 end-0 flex min-w-[44px] items-center justify-center text-[#4A1D6E] hover:text-[#351252]"
+              >
+                <Search className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </form>
+
+          {/* Desktop Utility Links */}
+          <nav
+            aria-label="קישורי שירות"
+            className="hidden items-center gap-5 text-sm font-medium text-slate-700 xl:flex"
+          >
+            <Link href="/#branding-methods" className="hover:text-[#4A1D6E] transition-colors">
+              שיטות מיתוג
+            </Link>
+            <Link href="/about" className="hover:text-[#4A1D6E] transition-colors">
+              אודות
+            </Link>
+            <Link href="/contact" className="hover:text-[#4A1D6E] transition-colors">
+              צור קשר
+            </Link>
+          </nav>
+
+          {/* Action Buttons (Mobile + Desktop) */}
+          <div className="flex items-center gap-2">
+            {/* Mobile Search Toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen((prev) => !prev)}
+              aria-expanded={mobileSearchOpen}
+              aria-label={mobileSearchOpen ? "סגירת חיפוש" : "פתיחת חיפוש"}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-purple-200 text-[#4A1D6E] hover:bg-[#F7F4FA] lg:hidden"
+            >
+              {mobileSearchOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Search className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+
+            {/* Desktop Phone */}
+            <a
+              href={SITE_CONFIG.phoneHref}
+              className="hidden min-h-[44px] items-center gap-2 rounded-lg border border-purple-200 px-3 py-2 text-sm font-semibold text-[#4A1D6E] hover:bg-[#F7F4FA] lg:inline-flex"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span>{SITE_CONFIG.phoneDisplay}</span>
+            </a>
+
+            {/* Quote Cart Button */}
+            <Link
+              href="/quote"
+              aria-label="סל הצעת מחיר"
+              className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg bg-[#4A1D6E] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#351252] lg:px-4"
+            >
+              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden lg:inline">סל הצעה</span>
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#7A49A5] px-1.5 text-xs font-bold text-white">
+                {totalItems}
+              </span>
+            </Link>
+
+            {/* Mobile Hamburger Drawer */}
+            <MobileNavDrawer currentPath={pathname} />
+          </div>
+        </div>
+
+        {/* Expandable Mobile Search Bar */}
+        {mobileSearchOpen && (
+          <div className="border-t border-purple-100 bg-[#F7F4FA] px-4 py-2.5 lg:hidden">
+            <form onSubmit={handleSearchSubmit} role="search" className="flex gap-2">
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="חפש מוצר או מק״ט (למשל HP0042)..."
+                aria-label="חיפוש מוצר או מק״ט"
+                autoFocus
+                className="h-11 flex-1 rounded-lg border border-purple-200 bg-white px-3 text-sm text-[#171321] placeholder:text-slate-500 focus:border-[#4A1D6E] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#4A1D6E] px-4 text-sm font-bold text-white"
+              >
+                חפש
+              </button>
+            </form>
+          </div>
+        )}
+      </div>
+
+      {/* Tier 2: Desktop Category Bar (.ml-brand-bar two-tone diagonal split) */}
+      <nav
+        aria-label="קטגוריות מוצרים"
+        className="ml-brand-bar hidden text-white lg:block"
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <ul className="flex w-full items-center justify-between gap-1 text-sm font-medium">
+            {LEGACY_CATEGORIES.map((cat) => {
+              const href = `/catalog/${cat.slug}`;
+              const isActive = pathname === href;
+              return (
+                <li key={cat.slug}>
+                  <Link
+                    href={href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`inline-flex min-h-[44px] items-center px-3 py-2 transition-colors ${
+                      isActive
+                        ? "bg-white/20 font-bold text-white underline decoration-2 underline-offset-4"
+                        : "text-white/95 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    {cat.nameHe}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </nav>
+    </header>
+  );
+}
