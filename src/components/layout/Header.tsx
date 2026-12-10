@@ -9,8 +9,7 @@ import { SITE_CONFIG, LEGACY_CATEGORIES } from "@/data/site-config";
 import { MobileNavDrawer } from "./MobileNavDrawer";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 
-const LOGO_URL =
-  "https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9C%D7%95%D7%92%D7%95-156w.png";
+const LOGO_URL = "/images/brand/logo-ml.png";
 
 export function Header() {
   const pathname = usePathname() || "/";

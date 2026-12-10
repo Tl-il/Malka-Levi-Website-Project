@@ -1,6 +1,7 @@
 import type { BrandingMethod, Product } from "@/types";
 import { LEGACY_CATEGORIES } from "./site-config";
-import { CATEGORY_CARDS, FEATURED_PRODUCTS } from "./featured-catalog";
+import { FEATURED_PRODUCTS } from "./featured-catalog";
+import migratedProducts from "../../db/migrated-products.json";
 
 export const BRANDING_METHOD_LABELS: Record<BrandingMethod, string> = {
   laser_engraving: "חריטת לייזר",
@@ -29,37 +30,33 @@ const ALL_GENERATED_PRODUCTS: Product[] = (() => {
     map.set(p.sku, p);
   }
 
-  for (const cat of LEGACY_CATEGORIES) {
-    const card = CATEGORY_CARDS.find((c) => c.slug === cat.slug);
-    const prefix = SKU_PREFIXES[cat.slug] || "ML";
-    const imageUrl = card?.imageUrl || FEATURED_PRODUCTS[0].images[0].url;
-
-    for (let i = 1; i <= cat.legacyCount; i++) {
-      const sku = `${prefix}${String(i).padStart(4, "0")}`;
-      if (map.has(sku)) continue;
-      const slug = `${cat.slug}-${sku.toLowerCase()}`;
-      map.set(sku, {
-        id: `gen-${sku}`,
-        slug,
-        sku,
-        nameHe: `${cat.nameHe} דגם ${sku}`,
-        categorySlug: cat.slug,
-        shortDescriptionHe: `מוצר פרסום איכותי מקטגוריית ${cat.nameHe} המתאים למיתוג לוגו עסקי.`,
-        descriptionHe: `מוצר פרסום ומיתוג מקצועי מקטגוריית ${cat.nameHe} מבית מלכה לוי. כולל אישור גרפי לפני ייצור ואספקה לכל הארץ.`,
-        images: [{ url: imageUrl, altHe: `${cat.nameHe} דגם ${sku}`, isPrimary: true }],
-        colors: [
-          { nameHe: "שחור", hex: "#171321" },
-          { nameHe: "סגול מותג", hex: "#4A1D6E" },
-        ],
-        brandingMethods: ["laser_engraving", "screen_print", "uv_print"],
-        minOrderQty: 50,
-        leadTimeDaysHe: "7-10 ימי עסקים",
-        specs: { קטגוריה: cat.nameHe, אספקה: "כל הארץ" },
-        audienceTags: ["עובדים ורווחה", "לקוחות וחגים"],
-        isFeatured: false,
-        isActive: true,
-      });
-    }
+  for (const item of migratedProducts) {
+    const cat = LEGACY_CATEGORIES.find((c) => c.slug === item.categorySlug);
+    const catNameHe = cat?.nameHe || "מוצר ממותג";
+    const sku = item.sku;
+    if (map.has(sku)) continue;
+    const slug = `${item.categorySlug}-${sku.toLowerCase()}`;
+    map.set(sku, {
+      id: `mig-${sku}`,
+      slug,
+      sku,
+      nameHe: item.nameHe,
+      categorySlug: item.categorySlug,
+      shortDescriptionHe: `מוצר פרסום איכותי מקטגוריית ${catNameHe} המתאים למיתוג לוגו עסקי.`,
+      descriptionHe: `מוצר פרסום ומיתוג מקצועי מקטגוריית ${catNameHe} מבית מלכה לוי. כולל אישור גרפי לפני ייצור ואספקה לכל הארץ.`,
+      images: [{ url: item.imageUrl, altHe: item.nameHe, isPrimary: true }],
+      colors: [
+        { nameHe: "שחור", hex: "#171321" },
+        { nameHe: "סגול מותג", hex: "#4A1D6E" },
+      ],
+      brandingMethods: ["laser_engraving", "screen_print", "uv_print"],
+      minOrderQty: 50,
+      leadTimeDaysHe: "7-10 ימי עסקים",
+      specs: { קטגוריה: catNameHe, אספקה: "כל הארץ" },
+      audienceTags: ["עובדים ורווחה", "לקוחות וחגים"],
+      isFeatured: false,
+      isActive: true,
+    });
   }
 
   return Array.from(map.values());

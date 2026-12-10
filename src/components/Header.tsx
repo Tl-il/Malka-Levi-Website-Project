@@ -3,8 +3,7 @@ import Image from "next/image";
 import { Phone, FileText } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
 
-const LOGO_URL =
-  "https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9C%D7%95%D7%92%D7%95-156w.png";
+const LOGO_URL = "/images/brand/logo-ml.png";
 
 export function Header() {
   return (

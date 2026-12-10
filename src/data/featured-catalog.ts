@@ -1,64 +1,63 @@
 import type { Product } from "@/types";
 
-export const HERO_STUDIO_IMAGE =
-  "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1400&q=80";
+export const HERO_STUDIO_IMAGE = "/images/brand/hero-office.webp";
 
 export const CATEGORY_CARDS = [
   {
     slug: "office-accessories",
     nameHe: "אביזרי משרד",
     count: 22,
-    imageUrl: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=800&q=80",
-    altHe: "אביזרי משרד ושולחן ממותגים לעסקים",
+    imageUrl: "/images/covers/office-accessories.webp",
+    altHe: "עטים צבעוניים ממותגים למשרד ולכנסים",
   },
   {
     slug: "textile-workwear",
     nameHe: "טקסטיל ובגדי עבודה",
     count: 30,
-    imageUrl: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
-    altHe: "חולצות, כובעים ובגדי עבודה ממותגים",
+    imageUrl: "/images/covers/textile-workwear.webp",
+    altHe: "כובע מצחייה רשת שחור למיתוג ורקמה",
   },
   {
     slug: "bottles-mugs",
     nameHe: "בקבוקים וכוסות",
     count: 12,
-    imageUrl: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
-    altHe: "בקבוקים תרמיים וכוסות ממותגות",
+    imageUrl: "/images/covers/bottles-mugs.webp",
+    altHe: "בקבוקים תרמיים צבעוניים ממותגים לעסקים",
   },
   {
     slug: "usb-electronics",
     nameHe: "מוצרי חשמל / USB",
     count: 43,
-    imageUrl: "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=800&q=80",
-    altHe: "מוצרי USB, מטענים וגאדג׳טים ממותגים",
+    imageUrl: "/images/covers/usb-electronics.webp",
+    altHe: "רמקול רדיו רטרו ממותג לחברות וארגונים",
   },
   {
     slug: "keychains",
     nameHe: "מחזיקי מפתחות",
     count: 6,
-    imageUrl: "https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=800&q=80",
-    altHe: "מחזיקי מפתחות ממותגים ממתכת ועור",
+    imageUrl: "/images/covers/keychains.webp",
+    altHe: "מחזיקי מפתחות פותחן אלומיניום צבעוניים עם חריטת לייזר",
   },
   {
     slug: "bags-luggage",
     nameHe: "תיקים ומזוודות",
     count: 32,
-    imageUrl: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
-    altHe: "תיקי גב, תיקי מחשב ומזוודות ממותגות",
+    imageUrl: "/images/covers/bags-luggage.webp",
+    altHe: "תיק נסיעות עסקי ממותג המתלבש על ידית מזוודה",
   },
   {
     slug: "coolers",
     nameHe: "צידניות",
     count: 8,
-    imageUrl: "https://images.unsplash.com/photo-1526401485004-46910ecc8e51?auto=format&fit=crop&w=800&q=80",
-    altHe: "צידניות ממותגות לעובדים ולשטח",
+    imageUrl: "/images/covers/coolers.webp",
+    altHe: "צידניות בד רכות צבעוניות עם רצועת כתף למיתוג",
   },
   {
     slug: "misc-gifts",
     nameHe: "שונות ומתנות",
     count: 25,
-    imageUrl: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80",
-    altHe: "מתנות ממותגות ומוצרי פרסום נוספים",
+    imageUrl: "/images/covers/misc-gifts.webp",
+    altHe: "סט פיקניק ממותג בתיק כחול ל-4 סועדים",
   },
 ] as const;
 
@@ -73,7 +72,7 @@ export const FEATURED_PRODUCTS: Product[] = [
     descriptionHe: "בקבוק תרמי איכותי מנירוסטה אל-חלד בנפח 500 מ״ל עם פקק אטום.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+        url: "/images/catalog/bottles-mugs/bottles-mugs-02.webp",
         altHe: "בקבוק תרמי נירוסטה בולט HP0042",
         isPrimary: true,
       },
@@ -101,7 +100,7 @@ export const FEATURED_PRODUCTS: Product[] = [
     descriptionHe: "מחברת A5 איכותית עם גומייה לסגירה, סימנייה ועט תואם.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=800&q=80",
+        url: "/images/catalog/office-accessories/office-accessories-02.webp",
         altHe: "מחברת מנהלים A5 OF0001",
         isPrimary: true,
       },
@@ -129,7 +128,7 @@ export const FEATURED_PRODUCTS: Product[] = [
     descriptionHe: "תיק גב עמיד ונוח לנסיעות עבודה, ימי כיף ומתנות חג לעובדים.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+        url: "/images/catalog/bags-luggage/bags-luggage-02.webp",
         altHe: "תיק גב למחשב נייד BG0001",
         isPrimary: true,
       },
@@ -156,7 +155,7 @@ export const FEATURED_PRODUCTS: Product[] = [
     descriptionHe: "גזרה נוחה ועמידה בכביסות מרובות, מתאימה לרקמה או הדפסה.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        url: "/images/catalog/textile-workwear/textile-workwear-02.webp",
         altHe: "חולצת פולו ממותגת TX0001",
         isPrimary: true,
       },
@@ -184,7 +183,7 @@ export const FEATURED_PRODUCTS: Product[] = [
     descriptionHe: "סוללת גיבוי איכותית לכנסים, נסיעות ולקוחות VIP.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=800&q=80",
+        url: "/images/catalog/usb-electronics/usb-electronics-02.webp",
         altHe: "סוללת גיבוי ממותגת EL0001",
         isPrimary: true,
       },
@@ -211,7 +210,7 @@ export const FEATURED_PRODUCTS: Product[] = [
     descriptionHe: "צידנית חזקה עם רצועת כתף מתכווננת וכיס קדמי גדול למיתוג.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1526401485004-46910ecc8e51?auto=format&fit=crop&w=800&q=80",
+        url: "/images/catalog/coolers/coolers-02.webp",
         altHe: "צידנית ממותגת CL0001",
         isPrimary: true,
       },
@@ -238,7 +237,7 @@ export const FEATURED_PRODUCTS: Product[] = [
     descriptionHe: "מתאים למסירת רכבים, משרדי נדל״ן, קבלנים ומתנות כנס.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=800&q=80",
+        url: "/images/catalog/misc-gifts/misc-gifts-03.webp",
         altHe: "מחזיק מפתחות מתכת KC0001",
         isPrimary: true,
       },
@@ -262,7 +261,7 @@ export const FEATURED_PRODUCTS: Product[] = [
     descriptionHe: "מארז מתנה מרשים הכולל מוצרי פרסום שימושיים באריזה ממותגת.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80",
+        url: "/images/catalog/misc-gifts/misc-gifts-02.webp",
         altHe: "מארז מתנה ממותג MG0001",
         isPrimary: true,
       },

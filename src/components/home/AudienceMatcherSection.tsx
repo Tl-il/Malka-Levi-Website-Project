@@ -31,16 +31,23 @@ export function AudienceMatcherSection() {
   };
 
   return (
-    <section className="bg-[#FAFAFC] py-12 lg:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* 4.2 Interactive 2-Click B2B Audience Matcher Bar */}
-        <div className="mb-10 flex flex-col gap-4 rounded-2xl border border-purple-100 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-lg font-bold text-[#171321]">למי אתם מזמינים היום?</h2>
-            <p className="text-xs text-slate-600">סננו את המוצרים המובילים לפי קהל היעד שלכם</p>
+    <section
+      data-sc-section
+      className="bg-[var(--sc-surface)] py-14 lg:py-20 border-b border-[#EAE5F0]"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 sc-reveal">
+        {/* Asymmetric Right-Aligned 2-Click B2B Audience Matcher */}
+        <div className="mb-10 flex flex-col gap-5 rounded-2xl bg-[var(--sc-canvas)] p-6 sc-card-depth lg:flex-row lg:items-center lg:justify-between">
+          <div className="text-start">
+            <h2 className="text-xl font-extrabold text-[var(--sc-ink)] sm:text-2xl">
+              למי אתם מזמינים היום?
+            </h2>
+            <p className="mt-1.5 text-sm text-[var(--sc-ink-soft)] max-w-[52ch]">
+              סננו את המוצרים המובילים לפי קהל היעד והתקציב של הארגון שלכם
+            </p>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="group" aria-label="סינון לפי קהל יעד">
+          <div className="flex flex-wrap gap-2.5" role="group" aria-label="סינון לפי קהל יעד">
             {AUDIENCE_PILLS.map((pill) => {
               const isActive = selectedAudience === pill;
               return (
@@ -49,10 +56,10 @@ export function AudienceMatcherSection() {
                   type="button"
                   onClick={() => setSelectedAudience(pill)}
                   aria-pressed={isActive}
-                  className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 ${
                     isActive
-                      ? "bg-[#4A1D6E] text-white shadow-xs"
-                      : "border border-purple-200 bg-white text-[#171321] hover:bg-[#F7F4FA]"
+                      ? "bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] shadow-sm"
+                      : "border border-[#D8CFE4] bg-[var(--sc-surface)] text-[var(--sc-ink)] hover:bg-white"
                   }`}
                 >
                   {pill}
@@ -62,14 +69,14 @@ export function AudienceMatcherSection() {
           </div>
         </div>
 
-        {/* 4.4 Featured Products Strip */}
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-extrabold text-[#171321] sm:text-3xl">
+        {/* Featured Products Strip */}
+        <div className="mb-7 flex items-end justify-between gap-4">
+          <div className="text-start">
+            <h2 className="text-2xl font-extrabold text-[var(--sc-ink)] sm:text-3xl">
               מוצרים מובילים למיתוג
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
-              בחירת הלקוחות העסקיים שלנו — זמינים למיתוג מהיר באישור גרפי מלא
+            <p className="mt-1.5 text-sm text-[var(--sc-ink-soft)] max-w-[56ch]">
+              בחירת הלקוחות העסקיים שלנו, זמינים למיתוג מהיר באישור גרפי מלא
             </p>
           </div>
           <Link

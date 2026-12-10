@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Heebo, Rubik } from "next/font/google";
+import { Heebo } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/data/site-config";
 import { Header } from "@/components/layout/Header";
@@ -12,17 +12,10 @@ import { CookieConsentBanner } from "@/components/connectivity/CookieConsentBann
 
 const heebo = Heebo({
   subsets: ["hebrew", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   variable: "--font-heebo",
 });
 
-const rubik = Rubik({
-  subsets: ["hebrew", "latin"],
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-  variable: "--font-rubik",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
@@ -35,6 +28,14 @@ export const metadata: Metadata = {
     locale: "he_IL",
     type: "website",
     siteName: SITE_CONFIG.businessNameHe,
+    images: [
+      {
+        url: "/images/brand/hero-office.webp",
+        width: 1200,
+        height: 630,
+        alt: SITE_CONFIG.businessNameHe,
+      },
+    ],
   },
 };
 
@@ -60,8 +61,11 @@ const localBusinessJsonLd = {
   "@type": "LocalBusiness",
   name: SITE_CONFIG.businessNameHe,
   url: SITE_CONFIG.domain,
+  image: `${SITE_CONFIG.domain}/images/brand/hero-office.webp`,
   telephone: "+972-52-8505065",
   email: SITE_CONFIG.email,
+  priceRange: "₪₪",
+  areaServed: ["ישראל", "ראשון לציון והמרכז"],
   address: {
     "@type": "PostalAddress",
     streetAddress: "יהודה הלוי 70",
@@ -69,16 +73,23 @@ const localBusinessJsonLd = {
     postalCode: "75123",
     addressCountry: "IL",
   },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+972-52-8505065",
+    contactType: "שירות לקוחות והצעות מחיר",
+    availableLanguage: ["Hebrew"],
+    areaServed: "IL",
+  },
   sameAs: [SITE_CONFIG.facebookUrl],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="he" dir="rtl" className={`${heebo.variable} ${rubik.variable}`}>
+    <html lang="he" dir="rtl" className={`${heebo.variable} overflow-x-clip`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: a11yInitScript }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-white pb-[60px] font-sans text-[#171321] antialiased md:pb-0">
+      <body className="flex min-h-screen flex-col overflow-x-clip bg-white pb-[60px] font-sans text-[#171321] antialiased md:pb-0">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-lg focus:bg-[#4A1D6E] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"

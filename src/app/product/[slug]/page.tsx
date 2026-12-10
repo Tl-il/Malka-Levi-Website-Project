@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
+import { SITE_CONFIG } from "@/data/site-config";
 import {
   getCategoryBySlug,
   getProductBySlug,
@@ -18,9 +19,31 @@ export async function generateMetadata({
   const product = getProductBySlug(slug);
   if (!product) return { title: "מוצר לא נמצא" };
 
+  const cat = getCategoryBySlug(product.categorySlug);
+  const categoryLabel = cat ? ` | ${cat.nameHe}` : "";
+  const title = `${product.nameHe} (מק״ט ${product.sku})${categoryLabel}`;
+  const description = `${product.shortDescriptionHe} זמין למיתוג עם לוגו החברה לעסקים וארגונים. בקשו הצעת מחיר מהירה.`;
+
+  const primaryImage = product.images[0]?.url;
+
   return {
-    title: `${product.nameHe} (${product.sku})`,
-    description: product.shortDescriptionHe,
+    title,
+    description,
+    alternates: {
+      canonical: `/product/${product.slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      images: primaryImage
+        ? [
+            {
+              url: primaryImage,
+              alt: product.nameHe,
+            },
+          ]
+        : undefined,
+    },
   };
 }
 
@@ -37,6 +60,59 @@ export default async function ProductPage({
   const related = getProductsByCategory(product.categorySlug)
     .filter((p) => p.slug !== product.slug)
     .slice(0, 4);
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "דף הבית",
+        item: `${SITE_CONFIG.domain}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "קטלוג",
+        item: `${SITE_CONFIG.domain}/catalog`,
+      },
+      ...(cat
+        ? [
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: cat.nameHe,
+              item: `${SITE_CONFIG.domain}/catalog/${cat.slug}`,
+            },
+          ]
+        : []),
+      {
+        "@type": "ListItem",
+        position: cat ? 4 : 3,
+        name: product.nameHe,
+        item: `${SITE_CONFIG.domain}/product/${product.slug}`,
+      },
+    ],
+  };
+
+  const primaryImage = product.images[0]?.url ?? "/images/brand/hero-office.webp";
+
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.nameHe,
+    sku: product.sku,
+    image: primaryImage.startsWith("http")
+      ? primaryImage
+      : `${SITE_CONFIG.domain}${primaryImage}`,
+    description: product.shortDescriptionHe,
+    brand: {
+      "@type": "Brand",
+      name: "מלכה לוי",
+    },
+    category: cat?.nameHe ?? product.categorySlug,
+  };
 
   return (
     <div className="bg-[#FAFAFC] py-8 lg:py-12">
@@ -63,6 +139,14 @@ export default async function ProductPage({
 
         <ProductDetailView product={product} relatedProducts={related} />
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
     </div>
   );
 }

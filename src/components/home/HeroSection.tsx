@@ -1,105 +1,119 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, MessageCircle, CheckCircle2 } from "lucide-react";
-import { SITE_CONFIG } from "@/data/site-config";
-import { HERO_STUDIO_IMAGE } from "@/data/featured-catalog";
+import { ArrowLeft, MessageCircle } from "lucide-react";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { HERO_STUDIO_IMAGE, CATEGORY_CARDS } from "@/data/featured-catalog";
 
 export function HeroSection() {
-  const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    SITE_CONFIG.whatsappDefaultMessage
-  )}`;
+  const sectionRef = useRef<HTMLElement>(null);
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionQuery.matches) return;
+
+    const handleMove = (e: MouseEvent) => {
+      if (!sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+      const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+      setPointer({ x: nx, y: ny });
+    };
+
+    const el = sectionRef.current;
+    el?.addEventListener("mousemove", handleMove, { passive: true });
+    return () => el?.removeEventListener("mousemove", handleMove);
+  }, []);
 
   return (
-    <section className="relative overflow-hidden bg-white border-b border-purple-100">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
-        {/* Right Column (RTL Start): Clean White Editorial Surface */}
-        <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-[#F7F4FA] px-3.5 py-1.5 text-xs font-bold text-[#4A1D6E]">
-            <span>20+ שנות ניסיון במיתוג לעסקים, ארגונים וועדי עובדים</span>
+    <section
+      ref={sectionRef}
+      data-sc-section
+      className="relative overflow-hidden bg-[var(--sc-canvas)] border-b border-[#EAE5F0]"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Plane 3: Typography with localized scrim behind text */}
+          <div className="lg:col-span-6 relative z-20">
+            <div className="relative rounded-2xl bg-white/90 p-2 sm:p-4 lg:bg-transparent lg:p-0">
+              <p className="text-sm font-semibold tracking-wide text-[var(--sc-accent)] mb-3">
+                מלכה לוי מוצרי פרסום ומיתוג
+              </p>
+              <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-[var(--sc-ink)] leading-[1.12] tracking-[-0.025em] mb-5">
+                מוצרי פרסום ומתנות ממותגות שמשאירים חותם
+              </h1>
+              <p className="text-base sm:text-lg text-[var(--sc-ink-soft)] leading-relaxed max-w-[58ch] mb-8">
+                מעל 20 שנות ניסיון במיתוג לעסקים, ארגונים, ועדי עובדים וקבלנים. בקבוקים תרמיים,
+                טקסטיל, תיקים, צידניות, מוצרי USB ומתנות חג עם הלוגו שלכם, בליווי אישי מהדוגמה ועד האספקה.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/quote"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--sc-accent)] px-6 py-3.5 text-base font-bold text-[var(--sc-accent-ink)] shadow-sm transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none min-h-[48px]"
+                >
+                  <span>בקשו הצעת מחיר</span>
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </Link>
+
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D8CFE4] bg-[var(--sc-surface)] px-5 py-3.5 text-base font-semibold text-[var(--sc-ink)] transition-transform duration-150 hover:-translate-y-0.5 min-h-[48px]"
+                >
+                  <MessageCircle className="h-5 w-5 text-[#1F7A4C]" aria-hidden="true" />
+                  <span>וואטסאפ ישיר</span>
+                </a>
+              </div>
+            </div>
           </div>
 
-          <h1 className="text-3xl font-extrabold leading-[1.18] tracking-tight text-[#171321] sm:text-4xl lg:text-5xl">
-            מוצרי פרסום ומתנות ממותגות שמייצגים את העסק שלך בכבוד
-          </h1>
-
-          <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            מגוון רחב של מוצרי פרסום, טקסטיל, בקבוקים, תיקים ומתנות חג עם מיתוג איכותי
-            והתאמה אישית ללוגו שלכם — משלב הסקיצה ועד האספקה.
-          </p>
-
-          {/* Dual CTAs */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link
-              href="/catalog"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#4A1D6E] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#351252]"
+          {/* Plane 1 & 2: Dimensional Stage (Background studio + Foreground overlapping product) */}
+          <div className="lg:col-span-6 relative min-h-[340px] sm:min-h-[420px] lg:min-h-[480px]">
+            {/* Plane 1: Background studio environment */}
+            <div
+              className="ml-diagonal-frame relative h-[320px] sm:h-[400px] lg:h-[460px] w-full overflow-hidden rounded-2xl bg-[var(--sc-surface)] sc-card-depth"
+              style={{
+                transform: `translate3d(${(pointer.x * -8).toFixed(1)}px, ${(pointer.y * -8).toFixed(1)}px, 0)`,
+                transition: "transform 220ms ease-out",
+              }}
             >
-              <span>לצפייה בקטלוג המוצרים</span>
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </Link>
-
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border-2 border-[#168A43] bg-white px-5 py-3 text-sm font-bold text-[#168A43] transition-colors hover:bg-emerald-50"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>הצעת מחיר מהירה בוואטסאפ</span>
-            </a>
-          </div>
-
-          {/* Inline Trust Checklist */}
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-sm font-medium text-slate-700">
-            <li className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#4A1D6E]" aria-hidden="true" />
-              <span>178+ מוצרים במלאי</span>
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#4A1D6E]" aria-hidden="true" />
-              <span>אישור גרפי לפני ייצור</span>
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#4A1D6E]" aria-hidden="true" />
-              <span>משלוחים לכל הארץ</span>
-            </li>
-          </ul>
-        </div>
-
-        {/* Left Column (RTL End): Real High-Res Studio Photo with .ml-diagonal-frame */}
-        <div className="relative lg:col-span-6">
-          <div className="ml-diagonal-frame relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F7F4FA] shadow-md lg:aspect-[5/4]">
-            <Image
-              src={HERO_STUDIO_IMAGE}
-              alt="מבחר מוצרי פרסום ומתנות ממותגות מבית מלכה לוי"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-
-          {/* Floating Real-Product Spotlight Card */}
-          <div className="mt-4 flex items-center gap-3 rounded-xl border border-purple-100 bg-white p-3 shadow-lg sm:absolute sm:bottom-4 sm:start-4 sm:mt-0 sm:max-w-xs">
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-[#F7F4FA] p-1">
               <Image
-                src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=400&q=80"
-                alt="בקבוק תרמי נירוסטה בולט HP0042"
-                width={56}
-                height={56}
-                className="h-full w-full object-contain"
+                src="/images/brand/hero-office.webp"
+                alt="סביבת עבודה עסקית עם מוצרי מיתוג ומתנות לחברות"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center"
               />
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] font-bold text-[#7A49A5]">הנמכר ביותר • HP0042</p>
-              <p className="truncate text-sm font-bold text-[#171321]">
-                בקבוק תרמי נירוסטה 500 מ״ל
-              </p>
-              <Link
-                href="/product/bottles-mugs-hp0042"
-                className="text-xs font-semibold text-[#4A1D6E] hover:underline"
-              >
-                לפרטים והצעת מחיר ←
-              </Link>
+
+            {/* Plane 2: Foreground overlapping product card */}
+            <div
+              className="absolute -bottom-4 start-4 sm:start-6 lg:-start-6 z-10 w-[210px] sm:w-[250px] overflow-hidden rounded-2xl bg-[var(--sc-canvas)] p-2.5 sc-card-depth"
+              style={{
+                transform: `translate3d(${(pointer.x * 14).toFixed(1)}px, ${(pointer.y * 14).toFixed(1)}px, 0)`,
+                transition: "transform 180ms ease-out",
+              }}
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white p-2">
+                <Image
+                  src="/images/covers/bottles-mugs.webp"
+                  alt="בקבוקים תרמיים צבעוניים ממותגים לעסקים"
+                  fill
+                  sizes="250px"
+                  className="object-contain object-center"
+                />
+              </div>
+              <div className="pt-2.5 pb-1 px-1">
+                <p className="text-sm font-bold text-[var(--sc-ink)]">בקבוקים תרמיים בחריטה</p>
+                <p className="text-xs text-[var(--sc-ink-soft)] mt-0.5">נירוסטה כפולת דופן עם לוגו</p>
+              </div>
             </div>
           </div>
         </div>

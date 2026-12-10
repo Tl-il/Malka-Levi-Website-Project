@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
 import { AudienceMatcherSection } from "@/components/home/AudienceMatcherSection";
-import { CategoriesGrid } from "@/components/home/CategoriesGrid";
 import { BrandingMethodsShowcase } from "@/components/home/BrandingMethodsShowcase";
+import { CategoriesGrid } from "@/components/home/CategoriesGrid";
 import { AboutContactSection } from "@/components/home/AboutContactSection";
+import { ScrollProgressObserver } from "@/lib/use-scroll-progress";
 import { SITE_CONFIG } from "@/data/site-config";
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.businessNameHe} | מוצרי פרסום ומתנות ממותגות לעסקים`,
   description:
     "מלכה לוי - מעל 20 שנות ניסיון במיתוג לעסקים, ארגונים, ועדי עובדים וקבלנים. בקבוקים, טקסטיל, תיקים, צידניות, מוצרי USB ומתנות חג עם לוגו.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function HomePage() {
   return (
     <>
+      <ScrollProgressObserver />
       <HeroSection />
       <AudienceMatcherSection />
-      <CategoriesGrid />
       <BrandingMethodsShowcase />
+      <CategoriesGrid />
       <AboutContactSection />
     </>
   );

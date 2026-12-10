@@ -6,8 +6,7 @@ import Link from "next/link";
 import { Phone, Mail, MapPin, CheckCircle2 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
 
-const LOGO_URL =
-  "https://irp.cdn-website.com/87e2c9e0/dms3rep/multi/opt/%D7%9C%D7%95%D7%92%D7%95-156w.png";
+const LOGO_URL = "/images/brand/logo-ml.png";
 
 const ISRAELI_PHONE_REGEX = /^0(5\d|[23489])\d{7}$/;
 
@@ -93,7 +92,7 @@ export function AboutContactSection() {
 
           <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
             מלכה לוי מוצרי פרסום ומיתוג מלווה עסקים, מוסדות, ועדי עובדים וקבלנים מעל 20 שנה.
-            אנו מתמחים בהתאמת מוצרי פרסום איכותיים, מתנות לחגים וביגוד ממותג — עם שירות אישי,
+            אנו מתמחים בהתאמת מוצרי פרסום איכותיים, מתנות לחגים וביגוד ממותג, עם שירות אישי,
             עמידה בלוחות זמנים ואישור גרפי מלא לפני ייצור.
           </p>
 

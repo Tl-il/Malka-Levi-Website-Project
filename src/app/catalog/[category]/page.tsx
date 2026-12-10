@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
-import { LEGACY_CATEGORIES } from "@/data/site-config";
+import { LEGACY_CATEGORIES, SITE_CONFIG } from "@/data/site-config";
+import { CATEGORY_SEO } from "@/data/category-seo";
 import { getCategoryBySlug, getProductsByCategory } from "@/data/catalog";
 import { CatalogExplorer } from "@/components/catalog/CatalogExplorer";
 
@@ -19,9 +20,15 @@ export async function generateMetadata({
   const cat = getCategoryBySlug(category);
   if (!cat) return { title: "קטגוריה לא נמצאה" };
 
+  const seo = CATEGORY_SEO[cat.slug];
   return {
-    title: cat.h1He,
-    description: `${cat.h1He} באיכות גבוהה עם מיתוג לוגו לעסקים וארגונים מבית מלכה לוי מוצרי פרסום.`,
+    title: seo?.seoTitle ?? cat.h1He,
+    description:
+      seo?.seoDescription ??
+      `${cat.h1He} באיכות גבוהה עם מיתוג לוגו לעסקים וארגונים מבית מלכה לוי מוצרי פרסום.`,
+    alternates: {
+      canonical: `/catalog/${cat.slug}`,
+    },
   };
 }
 
@@ -35,23 +42,49 @@ export default async function CategoryPage({
   if (!cat) notFound();
 
   const products = getProductsByCategory(cat.slug);
-  const faqs = [
-    {
-      question: `מהי כמות המינימום להזמנת ${cat.nameHe} עם מיתוג?`,
-      answer:
-        "כמות המינימום משתנה לפי דגם ושיטת המיתוג, ובדרך כלל מתחילה מ-25 עד 50 יחידות. ניתן להתייעץ איתנו להזמנות מיוחדות.",
-    },
-    {
-      question: "האם מקבלים הדמיה גרפית לפני הייצור?",
-      answer:
-        "בהחלט. לפני כל ייצור אנו שולחים סקיצה גרפית לאישורכם הסופי על גבי המוצר שנבחר.",
-    },
-    {
-      question: "מהו זמן האספקה הממוצע?",
-      answer:
-        "זמן האספקה הסטנדרטי הוא 7–10 ימי עסקים מרגע אישור הגרפיקה, עם אפשרות לאספקה מהירה במקרים דחופים.",
-    },
-  ];
+  const seo = CATEGORY_SEO[cat.slug];
+  const faqs = seo?.faqs ?? [];
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "דף הבית",
+        item: `${SITE_CONFIG.domain}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "קטלוג",
+        item: `${SITE_CONFIG.domain}/catalog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: cat.nameHe,
+        item: `${SITE_CONFIG.domain}/catalog/${cat.slug}`,
+      },
+    ],
+  };
+
+  const faqJsonLd =
+    faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
 
   return (
     <div className="bg-[#FAFAFC] py-8 lg:py-12">
@@ -72,13 +105,24 @@ export default async function CategoryPage({
           <h1 className="text-2xl font-extrabold text-[#171321] sm:text-3xl">
             {cat.h1He}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600">
-            מבחר {cat.nameHe} איכותיים למיתוג עסקי, כנסים ומתנות לעובדים ולקוחות — כולל אישור גרפי לפני ייצור.
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+            {seo?.introParagraph ??
+              `מבחר ${cat.nameHe} איכותיים למיתוג עסקי, כנסים ומתנות לעובדים ולקוחות, כולל אישור גרפי לפני ייצור.`}
           </p>
         </header>
 
         <CatalogExplorer products={products} faqs={faqs} />
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
     </div>
   );
 }
