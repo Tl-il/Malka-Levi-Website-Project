@@ -7,9 +7,61 @@ import { ArrowLeft, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { HERO_STUDIO_IMAGE, CATEGORY_CARDS } from "@/data/featured-catalog";
 
+const HERO_SLIDES = [
+  {
+    title: "בקבוקים תרמיים בחריטה",
+    subtitle: "נירוסטה כפולת דופן עם לוגו",
+    image: "/images/covers/bottles-mugs.webp",
+    alt: "בקבוקים תרמיים צבעוניים ממותגים לעסקים",
+    href: "/catalog/bottles-mugs",
+  },
+  {
+    title: "ביגוד וטקסטיל ממותג",
+    subtitle: "חולצות, פולו וכובעים ברקמה והדפסה",
+    image: "/images/covers/textile-workwear.webp",
+    alt: "ביגוד עבודה וטקסטיל ממותג לעסקים",
+    href: "/catalog/textile-workwear",
+  },
+  {
+    title: "תיקים וצידניות עם לוגו",
+    subtitle: "תיקי גב, כנסים וצידניות לאירועים",
+    image: "/images/covers/bags-luggage.webp",
+    alt: "תיקים ממותגים לעסקים וכנסים",
+    href: "/catalog/bags-luggage",
+  },
+  {
+    title: "גאדג'טים ומוצרי USB",
+    subtitle: "מטענים, דיסק און קי ואביזרי טכנולוגיה",
+    image: "/images/covers/usb-electronics.webp",
+    alt: "גאדג'טים ומוצרי USB ממותגים",
+    href: "/catalog/usb-electronics",
+  },
+  {
+    title: "מתנות ומארזי חג",
+    subtitle: "מארזים יוקרתיים לעובדים ולקוחות",
+    image: "/images/covers/misc-gifts.webp",
+    alt: "מתנות ומארזי חג ממותגים",
+    href: "/catalog/misc-gifts",
+  },
+];
+
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || paused) return;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionQuery.matches) return;
+    const timer = setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  const activeSlide = HERO_SLIDES[slideIndex];
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -70,11 +122,59 @@ export function HeroSection() {
                   <span>וואטסאפ ישיר</span>
                 </a>
               </div>
+
+              {/* Mobile (< lg): Compact horizontal showcase card below CTAs */}
+              <div
+                className="mt-6 lg:hidden"
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+                onFocus={() => setPaused(true)}
+                onBlur={() => setPaused(false)}
+              >
+                <div className="flex items-center gap-3.5 rounded-2xl border border-purple-200 bg-white p-3 shadow-md">
+                  <Link
+                    href={activeSlide.href}
+                    className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-[#FAFAFC] p-1.5"
+                  >
+                    <Image
+                      src={activeSlide.image}
+                      alt={activeSlide.alt}
+                      fill
+                      sizes="96px"
+                      className="object-contain object-center transition-opacity duration-300"
+                    />
+                  </Link>
+                  <div className="min-w-0 flex-1 text-start">
+                    <Link href={activeSlide.href} className="block hover:text-[#4A1D6E]">
+                      <p className="truncate text-sm font-bold text-[var(--sc-ink)]">
+                        {activeSlide.title}
+                      </p>
+                      <p className="mt-0.5 truncate text-xs text-slate-700">
+                        {activeSlide.subtitle}
+                      </p>
+                    </Link>
+                    <div className="mt-2 flex items-center gap-1.5" role="group" aria-label="בחירת מוצר דגל">
+                      {HERO_SLIDES.map((s, idx) => (
+                        <button
+                          key={s.href}
+                          type="button"
+                          onClick={() => setSlideIndex(idx)}
+                          aria-label={`הצג ${s.title}`}
+                          aria-pressed={idx === slideIndex}
+                          className={`h-2 rounded-full transition-all ${
+                            idx === slideIndex ? "w-5 bg-[#4A1D6E]" : "w-2 bg-purple-200"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Plane 1 & 2: Dimensional Stage (Background studio + Foreground overlapping product) */}
-          <div className="lg:col-span-6 relative min-h-[340px] sm:min-h-[420px] lg:min-h-[480px]">
+          {/* Plane 1 & 2: Dimensional Stage (Desktop lg+ only) */}
+          <div className="hidden lg:block lg:col-span-6 relative min-h-[480px]">
             {/* Plane 1: Background studio environment */}
             <div
               className="ml-diagonal-frame relative h-[320px] sm:h-[400px] lg:h-[460px] w-full overflow-hidden rounded-2xl bg-[var(--sc-surface)] sc-card-depth"
@@ -94,26 +194,48 @@ export function HeroSection() {
               <div className="pointer-events-none absolute inset-0 bg-[#4A1D6E]/12" aria-hidden="true" />
             </div>
 
-            {/* Plane 2: Foreground overlapping product card */}
+            {/* Plane 2: Foreground overlapping rotating showcase card */}
             <div
-              className="absolute -bottom-4 start-4 sm:start-6 lg:-start-6 z-10 w-[210px] sm:w-[250px] overflow-hidden rounded-2xl border border-purple-200 bg-white p-2.5 shadow-xl"
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+              onFocus={() => setPaused(true)}
+              onBlur={() => setPaused(false)}
+              className="absolute -bottom-4 -start-6 z-10 w-[260px] overflow-hidden rounded-2xl border border-purple-200 bg-white p-2.5 shadow-xl"
               style={{
                 transform: `translate3d(${(pointer.x * 14).toFixed(1)}px, ${(pointer.y * 14).toFixed(1)}px, 0)`,
                 transition: "transform 180ms ease-out",
               }}
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white p-2">
-                <Image
-                  src="/images/covers/bottles-mugs.webp"
-                  alt="בקבוקים תרמיים צבעוניים ממותגים לעסקים"
-                  fill
-                  sizes="250px"
-                  className="object-contain object-center"
-                />
-              </div>
-              <div className="pt-2.5 pb-1 px-1">
-                <p className="text-sm font-bold text-[var(--sc-ink)]">בקבוקים תרמיים בחריטה</p>
-                <p className="text-xs text-[var(--sc-ink-soft)] mt-0.5">נירוסטה כפולת דופן עם לוגו</p>
+              <Link href={activeSlide.href} className="block group">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white p-2">
+                  <Image
+                    src={activeSlide.image}
+                    alt={activeSlide.alt}
+                    fill
+                    sizes="260px"
+                    className="object-contain object-center transition-opacity duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="pt-2.5 pb-1 px-1">
+                  <p className="text-sm font-bold text-[var(--sc-ink)] group-hover:text-[#4A1D6E]">
+                    {activeSlide.title}
+                  </p>
+                  <p className="text-xs text-slate-700 mt-0.5">{activeSlide.subtitle}</p>
+                </div>
+              </Link>
+              <div className="mt-1.5 flex items-center justify-center gap-1.5 pb-1" role="group" aria-label="בחירת מוצר דגל">
+                {HERO_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.href}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`הצג ${s.title}`}
+                    aria-pressed={idx === slideIndex}
+                    className={`h-2 rounded-full transition-all ${
+                      idx === slideIndex ? "w-5 bg-[#4A1D6E]" : "w-2 bg-purple-200 hover:bg-purple-300"
+                    }`}
+                  />
+                ))}
               </div>
             </div>
           </div>
