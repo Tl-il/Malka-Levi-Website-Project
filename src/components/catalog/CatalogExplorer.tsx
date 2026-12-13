@@ -64,7 +64,11 @@ export function CatalogExplorer({
       <div className="sticky top-[56px] z-20 rounded-2xl border border-purple-100 bg-white/95 p-4 shadow-xs backdrop-blur lg:top-[116px]">
         <div className="grid gap-3 md:grid-cols-4">
           <div className="relative md:col-span-2">
+            <label htmlFor="catalog-search" className="sr-only">
+              חיפוש בקטלוג לפי שם מוצר או מק״ט
+            </label>
             <input
+              id="catalog-search"
               type="search"
               value={query}
               onChange={(e) => {
@@ -78,35 +82,47 @@ export function CatalogExplorer({
             <Search className="absolute start-3 top-3 h-5 w-5 text-slate-400" aria-hidden="true" />
           </div>
 
-          <select
-            value={brandingFilter}
-            onChange={(e) => setBrandingFilter(e.target.value)}
-            aria-label="סינון לפי שיטת מיתוג"
-            className="h-11 rounded-lg border border-purple-200 bg-white px-3 text-sm text-[#171321]"
-          >
-            <option value="all">כל שיטות המיתוג</option>
-            {Object.entries(BRANDING_METHOD_LABELS).map(([key, label]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
-          </select>
+          <div>
+            <label htmlFor="catalog-branding-filter" className="sr-only">
+              שיטת מיתוג
+            </label>
+            <select
+              id="catalog-branding-filter"
+              value={brandingFilter}
+              onChange={(e) => setBrandingFilter(e.target.value)}
+              aria-label="סינון לפי שיטת מיתוג"
+              className="h-11 w-full rounded-lg border border-purple-200 bg-white px-3 text-sm text-[#171321]"
+            >
+              <option value="all">כל שיטות המיתוג</option>
+              {Object.entries(BRANDING_METHOD_LABELS).map(([key, label]) => (
+                <option key={key} value={key}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </div>
 
-          <select
-            value={audienceFilter}
-            onChange={(e) => setAudienceFilter(e.target.value)}
-            aria-label="סינון לפי קהל יעד"
-            className="h-11 rounded-lg border border-purple-200 bg-white px-3 text-sm text-[#171321]"
-          >
-            <option value="all">כל קהלי היעד</option>
-            <option value="עובדים ורווחה">עובדים ורווחה</option>
-            <option value="לקוחות וחגים">לקוחות וחגים</option>
-            <option value="כנסים ותערוכות">כנסים ותערוכות</option>
-            <option value="צוותי שטח ועבודה">צוותי שטח ועבודה</option>
-          </select>
+          <div>
+            <label htmlFor="catalog-audience-filter" className="sr-only">
+              קהל יעד
+            </label>
+            <select
+              id="catalog-audience-filter"
+              value={audienceFilter}
+              onChange={(e) => setAudienceFilter(e.target.value)}
+              aria-label="סינון לפי קהל יעד"
+              className="h-11 w-full rounded-lg border border-purple-200 bg-white px-3 text-sm text-[#171321]"
+            >
+              <option value="all">כל קהלי היעד</option>
+              <option value="עובדים ורווחה">עובדים ורווחה</option>
+              <option value="לקוחות וחגים">לקוחות וחגים</option>
+              <option value="כנסים ותערוכות">כנסים ותערוכות</option>
+              <option value="צוותי שטח ועבודה">צוותי שטח ועבודה</option>
+            </select>
+          </div>
         </div>
 
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-slate-700">
           מציג {visibleProducts.length} מתוך {filtered.length} מוצרים
         </p>
       </div>

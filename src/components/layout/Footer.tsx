@@ -103,7 +103,7 @@ export function Footer() {
             </li>
           </ul>
 
-          <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/10 pt-4 text-xs text-slate-400">
+          <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/10 pt-4 text-xs text-slate-200">
             <Link href="/accessibility" className="hover:text-white">
               הצהרת נגישות
             </Link>

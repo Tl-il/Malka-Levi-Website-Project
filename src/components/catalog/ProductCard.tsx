@@ -57,7 +57,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 style={{ backgroundColor: color.hex }}
               />
             ))}
-            <span className="ms-auto text-xs font-medium text-slate-500">
+            <span className="ms-auto text-xs font-medium text-slate-700">
               מינימום {product.minOrderQty} יח׳
             </span>
           </div>

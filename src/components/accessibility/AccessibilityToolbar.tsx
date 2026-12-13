@@ -41,6 +41,28 @@ function applyPrefsToDom(p: AccessibilityPreferences) {
 export function AccessibilityToolbar() {
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState<AccessibilityPreferences>(DEFAULT_PREFS);
+  const [guideY, setGuideY] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!prefs.readingGuide) {
+      setGuideY(null);
+      return;
+    }
+    const onMove = (e: MouseEvent) => setGuideY(e.clientY);
+    const onFocus = (e: FocusEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && typeof target.getBoundingClientRect === "function") {
+        const rect = target.getBoundingClientRect();
+        setGuideY(rect.top + rect.height / 2);
+      }
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("focusin", onFocus, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("focusin", onFocus);
+    };
+  }, [prefs.readingGuide]);
 
   useEffect(() => {
     try {
@@ -168,6 +190,7 @@ export function AccessibilityToolbar() {
                   ["readableFont", "גופן קריא"],
                   ["stopAnimations", "עצירת אנימציות"],
                   ["bigCursor", "סמן מוגדל"],
+                  ["readingGuide", "קו קריאה"],
                 ] as const
               ).map(([key, label]) => (
                 <button
@@ -206,6 +229,13 @@ export function AccessibilityToolbar() {
             </div>
           </div>
         </aside>
+      )}
+      {prefs.readingGuide && guideY !== null && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 z-50 h-1 bg-[#4A1D6E]/75 shadow-sm"
+          style={{ top: `${guideY}px` }}
+        />
       )}
     </>
   );
