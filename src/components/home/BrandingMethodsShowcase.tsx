@@ -173,7 +173,7 @@ export function BrandingMethodsShowcase() {
       {/* Desktop (>= 768px): Clean Split-Stage with instant tab switching */}
       <div className="hidden md:block py-14 lg:py-20">
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
-            <div className="grid grid-cols-12 gap-10 items-center">
+            <div className="grid grid-cols-12 gap-10 items-stretch">
               {/* Right column (RTL start): Specs, min quantity, delivery time */}
               <div className="col-span-5 text-start">
                 <h2 className="text-3xl lg:text-4xl font-extrabold text-[var(--sc-ink)] leading-tight">
@@ -244,9 +244,9 @@ export function BrandingMethodsShowcase() {
                 </div>
               </div>
 
-              {/* Left column (RTL end): Product stage with clip-path transitions */}
-              <div className="col-span-7 relative">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-[var(--sc-surface)] sc-card-depth">
+              {/* Left column (RTL end): Product stage */}
+              <div className="col-span-7 relative flex">
+                <div className="relative min-h-[340px] w-full flex-1 overflow-hidden rounded-3xl bg-[var(--sc-surface)] sc-card-depth">
                   {BRANDING_METHODS.map((method, idx) => {
                     const isVisible = idx === activeIndex;
                     return (

@@ -23,8 +23,8 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
     product.brandingMethods[0] || ""
   );
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [added, setAdded] = useState(false);
-  const { addItem } = useQuoteCart();
+  const { items, addItem } = useQuoteCart();
+  const cartItem = items.find((i) => i.productId === product.id);
 
   const primaryImg = product.images[0];
   const whatsappText = `שלום מלכה לוי, אשמח להצעת מחיר עבור: ${product.nameHe} (מק״ט ${product.sku}), כמות: ${quantity} יח׳${
@@ -45,8 +45,6 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
       selectedColorHe: selectedColor || undefined,
       brandingMethod: selectedMethod || undefined,
     });
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
   };
 
   return (
@@ -185,25 +183,24 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
 
           {/* Dual CTAs */}
           <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              type="button"
-              onClick={handleAddToQuote}
-              className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-6 text-sm font-bold text-white transition-colors ${
-                added ? "bg-[#168A43]" : "bg-[#4A1D6E] hover:bg-[#351252]"
-              }`}
-            >
-              {added ? (
-                <>
-                  <Check className="h-5 w-5" aria-hidden="true" />
-                  <span>נוסף לסל הצעת המחיר</span>
-                </>
-              ) : (
-                <>
-                  <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-                  <span>+ הוסף לסל הצעת מחיר</span>
-                </>
-              )}
-            </button>
+            {cartItem ? (
+              <Link
+                href="/quote"
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#168A43] px-6 text-sm font-bold text-white transition-colors hover:bg-[#127337]"
+              >
+                <Check className="h-5 w-5" aria-hidden="true" />
+                <span>בסל ההצעה ({cartItem.quantity} יח׳) — לצפייה בסל</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={handleAddToQuote}
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#4A1D6E] px-6 text-sm font-bold text-white transition-colors hover:bg-[#351252]"
+              >
+                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+                <span>+ הוסף לסל הצעת מחיר</span>
+              </button>
+            )}
 
             <a
               href={whatsappUrl}

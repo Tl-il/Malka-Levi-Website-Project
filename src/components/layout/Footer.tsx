@@ -14,7 +14,7 @@ export function Footer() {
     <footer className="mt-16 bg-[#171321] text-slate-200">
       <div className="ml-brand-bar h-2 w-full" aria-hidden="true" />
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-12 pb-24 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
           <Link href="/" className="inline-flex items-center gap-3 rounded-lg bg-white px-3 py-2">
             <Image

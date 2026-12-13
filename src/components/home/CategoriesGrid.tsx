@@ -8,7 +8,7 @@ export function CategoriesGrid() {
   return (
     <section
       data-sc-section
-      className="bg-[var(--sc-surface)] py-14 lg:py-20 border-b border-[#EAE5F0]"
+      className="bg-[var(--sc-surface)] py-10 lg:py-14 border-b border-[#EAE5F0]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 sc-reveal">
         <div className="mb-8 flex items-end justify-between gap-4">

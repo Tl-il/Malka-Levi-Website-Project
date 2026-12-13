@@ -18,8 +18,7 @@ const AUDIENCE_PILLS = [
 
 export function AudienceMatcherSection() {
   const [selectedAudience, setSelectedAudience] = useState<string>("הכל");
-  const [addedSkus, setAddedSkus] = useState<Record<string, boolean>>({});
-  const { addItem } = useQuoteCart();
+  const { items, addItem } = useQuoteCart();
 
   const visibleProducts =
     selectedAudience === "הכל"
@@ -35,30 +34,39 @@ export function AudienceMatcherSection() {
       imageUrl: product.images[0]?.url || "",
       quantity: product.minOrderQty,
     });
-    setAddedSkus((prev) => ({ ...prev, [product.sku]: true }));
-    setTimeout(() => {
-      setAddedSkus((prev) => ({ ...prev, [product.sku]: false }));
-    }, 1800);
   };
 
   return (
     <section
       data-sc-section
-      className="bg-[var(--sc-surface)] py-14 lg:py-20 border-b border-[#EAE5F0]"
+      className="bg-[var(--sc-surface)] py-10 lg:py-14 border-b border-[#EAE5F0]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 sc-reveal">
-        {/* Asymmetric Right-Aligned 2-Click B2B Audience Matcher */}
-        <div className="mb-10 flex flex-col gap-5 rounded-2xl bg-[var(--sc-canvas)] p-6 sc-card-depth lg:flex-row lg:items-center lg:justify-between">
-          <div className="text-start">
-            <h2 className="text-xl font-extrabold text-[var(--sc-ink)] sm:text-2xl">
-              למי אתם מזמינים היום?
-            </h2>
-            <p className="mt-1.5 text-sm text-[var(--sc-ink-soft)] max-w-[52ch]">
-              סננו את המוצרים המובילים לפי קהל היעד והתקציב של הארגון שלכם
-            </p>
+        {/* Unified Heading + Audience Filter Pills */}
+        <div className="mb-7 flex flex-col gap-4">
+          <div className="flex items-end justify-between gap-4">
+            <div className="text-start">
+              <h2 className="text-2xl font-extrabold text-[var(--sc-ink)] sm:text-3xl">
+                מוצרים מובילים למיתוג
+              </h2>
+              <p className="mt-1 text-sm text-[var(--sc-ink-soft)] max-w-[56ch]">
+                בחירת הלקוחות העסקיים שלנו, זמינים למיתוג מהיר באישור גרפי מלא
+              </p>
+            </div>
+            <Link
+              href={
+                selectedAudience === "הכל"
+                  ? "/catalog"
+                  : `/catalog?audience=${encodeURIComponent(selectedAudience)}`
+              }
+              className="hidden items-center gap-1.5 text-sm font-bold text-[#4A1D6E] hover:underline sm:inline-flex shrink-0"
+            >
+              <span>לכל הקטלוג</span>
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
 
-          <div className="flex flex-wrap gap-2.5" role="group" aria-label="סינון לפי קהל יעד">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="סינון לפי קהל יעד">
             {AUDIENCE_PILLS.map((pill) => {
               const isActive = selectedAudience === pill;
               return (
@@ -67,10 +75,10 @@ export function AudienceMatcherSection() {
                   type="button"
                   onClick={() => setSelectedAudience(pill)}
                   aria-pressed={isActive}
-                  className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 ${
+                  className={`min-h-[40px] rounded-full px-4 py-1.5 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 ${
                     isActive
                       ? "bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] shadow-sm"
-                      : "border border-[#D8CFE4] bg-[var(--sc-surface)] text-[var(--sc-ink)] hover:bg-white"
+                      : "border border-[#D8CFE4] bg-white text-[var(--sc-ink)] hover:bg-[#F7F4FA]"
                   }`}
                 >
                   {pill}
@@ -80,33 +88,10 @@ export function AudienceMatcherSection() {
           </div>
         </div>
 
-        {/* Featured Products Strip */}
-        <div className="mb-7 flex items-end justify-between gap-4">
-          <div className="text-start">
-            <h2 className="text-2xl font-extrabold text-[var(--sc-ink)] sm:text-3xl">
-              מוצרים מובילים למיתוג
-            </h2>
-            <p className="mt-1.5 text-sm text-[var(--sc-ink-soft)] max-w-[56ch]">
-              בחירת הלקוחות העסקיים שלנו, זמינים למיתוג מהיר באישור גרפי מלא
-            </p>
-          </div>
-          <Link
-            href={
-              selectedAudience === "הכל"
-                ? "/catalog"
-                : `/catalog?audience=${encodeURIComponent(selectedAudience)}`
-            }
-            className="hidden items-center gap-1.5 text-sm font-bold text-[#4A1D6E] hover:underline sm:inline-flex"
-          >
-            <span>לכל הקטלוג</span>
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {visibleProducts.map((product) => {
             const primaryImg = product.images[0];
-            const isAdded = Boolean(addedSkus[product.sku]);
+            const cartItem = items.find((i) => i.productId === product.id);
             return (
               <article
                 key={product.id}
@@ -141,38 +126,31 @@ export function AudienceMatcherSection() {
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold leading-snug text-[#171321]">
+                  <h3 className="flex-1 text-base font-bold leading-snug text-[#171321]">
                     <Link href={`/product/${product.slug}`} className="hover:text-[#4A1D6E]">
                       {product.nameHe}
                     </Link>
                   </h3>
 
-                  <p className="mt-1 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600">
-                    {product.shortDescriptionHe}
-                  </p>
-
                   <div className="mt-4 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleQuickAdd(product)}
-                      className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-bold transition-colors ${
-                        isAdded
-                          ? "bg-[#168A43] text-white"
-                          : "bg-[#4A1D6E] text-white hover:bg-[#351252]"
-                      }`}
-                    >
-                      {isAdded ? (
-                        <>
-                          <Check className="h-4 w-4" aria-hidden="true" />
-                          <span>נוסף לסל</span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus className="h-4 w-4" aria-hidden="true" />
-                          <span>הוסף להצעה</span>
-                        </>
-                      )}
-                    </button>
+                    {cartItem ? (
+                      <Link
+                        href="/quote"
+                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#168A43] px-3 text-xs font-bold text-white transition-colors hover:bg-[#127337]"
+                      >
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                        <span>בסל ההצעה ({cartItem.quantity} יח׳)</span>
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleQuickAdd(product)}
+                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#4A1D6E] px-3 text-xs font-bold text-white transition-colors hover:bg-[#351252]"
+                      >
+                        <Plus className="h-4 w-4" aria-hidden="true" />
+                        <span>הוסף להצעה</span>
+                      </button>
+                    )}
 
                     <Link
                       href={`/product/${product.slug}`}

@@ -14,8 +14,8 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [added, setAdded] = useState(false);
-  const { addItem } = useQuoteCart();
+  const { items, addItem } = useQuoteCart();
+  const cartItem = items.find((i) => i.productId === product.id);
   const primaryImg = product.images[0];
 
   const handleQuickAdd = () => {
@@ -27,8 +27,6 @@ export function ProductCard({ product }: ProductCardProps) {
       imageUrl: primaryImg?.url || "",
       quantity: product.minOrderQty,
     });
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1800);
   };
 
   return (
@@ -64,38 +62,31 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           </div>
 
-          <h2 className="text-base font-bold leading-snug text-[#171321]">
+          <h2 className="flex-1 text-base font-bold leading-snug text-[#171321]">
             <Link href={`/product/${product.slug}`} className="hover:text-[#4A1D6E]">
               {product.nameHe}
             </Link>
           </h2>
 
-          <p className="mt-1 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600">
-            {product.shortDescriptionHe}
-          </p>
-
           <div className="mt-4 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleQuickAdd}
-              className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-bold transition-colors ${
-                added
-                  ? "bg-[#168A43] text-white"
-                  : "bg-[#4A1D6E] text-white hover:bg-[#351252]"
-              }`}
-            >
-              {added ? (
-                <>
-                  <Check className="h-4 w-4" aria-hidden="true" />
-                  <span>נוסף להצעה</span>
-                </>
-              ) : (
-                <>
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                  <span>הוסף להצעה</span>
-                </>
-              )}
-            </button>
+            {cartItem ? (
+              <Link
+                href="/quote"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#168A43] px-3 text-xs font-bold text-white transition-colors hover:bg-[#127337]"
+              >
+                <Check className="h-4 w-4" aria-hidden="true" />
+                <span>בסל ההצעה ({cartItem.quantity} יח׳)</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={handleQuickAdd}
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#4A1D6E] px-3 text-xs font-bold text-white transition-colors hover:bg-[#351252]"
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                <span>הוסף להצעה</span>
+              </button>
+            )}
 
             <button
               type="button"
