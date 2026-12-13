@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Plus, Eye, ArrowLeft, Check } from "lucide-react";
-import { FEATURED_PRODUCTS } from "@/data/featured-catalog";
+import { PRODUCTS } from "@/data/catalog";
 
 const AUDIENCE_PILLS = [
   "הכל",
@@ -20,8 +20,8 @@ export function AudienceMatcherSection() {
 
   const visibleProducts =
     selectedAudience === "הכל"
-      ? FEATURED_PRODUCTS
-      : FEATURED_PRODUCTS.filter((p) => p.audienceTags.includes(selectedAudience));
+      ? PRODUCTS.filter((p) => p.isActive && p.isFeatured)
+      : PRODUCTS.filter((p) => p.isActive && p.audienceTags.includes(selectedAudience));
 
   const handleQuickAdd = (sku: string) => {
     setAddedSkus((prev) => ({ ...prev, [sku]: true }));

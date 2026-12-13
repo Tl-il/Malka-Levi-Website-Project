@@ -254,12 +254,9 @@ export function BrandingMethodsShowcase() {
                       <div
                         key={method.id}
                         aria-hidden={!isVisible}
-                        className="absolute inset-0"
-                        style={{
-                          clipPath: isVisible ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 100% 0%)",
-                          opacity: isVisible ? 1 : 0,
-                          transition: "clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease",
-                        }}
+                        className={`absolute inset-0 transition-opacity duration-200 ${
+                          isVisible ? "opacity-100 z-10" : "opacity-0 pointer-events-none z-0"
+                        }`}
                       >
                         <Image
                           src={method.image}

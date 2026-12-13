@@ -9,6 +9,7 @@ import { BRANDING_METHOD_LABELS } from "@/data/catalog";
 import { SITE_CONFIG } from "@/data/site-config";
 import { ProductLightbox } from "./ProductLightbox";
 import { ProductCard } from "./ProductCard";
+import { useQuoteCart } from "@/context/QuoteCartContext";
 
 interface ProductDetailViewProps {
   product: Product;
@@ -23,6 +24,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
   );
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [added, setAdded] = useState(false);
+  const { addItem } = useQuoteCart();
 
   const primaryImg = product.images[0];
   const whatsappText = `שלום מלכה לוי, אשמח להצעת מחיר עבור: ${product.nameHe} (מק״ט ${product.sku}), כמות: ${quantity} יח׳${
@@ -33,6 +35,16 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
   )}`;
 
   const handleAddToQuote = () => {
+    addItem({
+      productId: product.id,
+      slug: product.slug,
+      sku: product.sku,
+      nameHe: product.nameHe,
+      imageUrl: primaryImg?.url || "",
+      quantity,
+      selectedColorHe: selectedColor || undefined,
+      brandingMethod: selectedMethod || undefined,
+    });
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };

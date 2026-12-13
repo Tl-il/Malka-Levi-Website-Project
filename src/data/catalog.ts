@@ -1,6 +1,5 @@
 import type { BrandingMethod, Product } from "@/types";
 import { LEGACY_CATEGORIES } from "./site-config";
-import { FEATURED_PRODUCTS } from "./featured-catalog";
 import migratedProducts from "../../db/migrated-products.json";
 
 export const BRANDING_METHOD_LABELS: Record<BrandingMethod, string> = {
@@ -26,15 +25,16 @@ const SKU_PREFIXES: Record<string, string> = {
 
 const ALL_GENERATED_PRODUCTS: Product[] = (() => {
   const map = new Map<string, Product>();
-  for (const p of FEATURED_PRODUCTS) {
-    map.set(p.sku, p);
-  }
+  const featuredCategories = new Set<string>();
 
   for (const item of migratedProducts) {
     const cat = LEGACY_CATEGORIES.find((c) => c.slug === item.categorySlug);
     const catNameHe = cat?.nameHe || "מוצר ממותג";
     const sku = item.sku;
     if (map.has(sku)) continue;
+    const isActive = (item as { isActive?: boolean }).isActive !== false;
+    const isFeatured = isActive && !featuredCategories.has(item.categorySlug);
+    if (isFeatured) featuredCategories.add(item.categorySlug);
     const slug = `${item.categorySlug}-${sku.toLowerCase()}`;
     map.set(sku, {
       id: `mig-${sku}`,
@@ -54,13 +54,15 @@ const ALL_GENERATED_PRODUCTS: Product[] = (() => {
       leadTimeDaysHe: "7-10 ימי עסקים",
       specs: { קטגוריה: catNameHe, אספקה: "כל הארץ" },
       audienceTags: ["עובדים ורווחה", "לקוחות וחגים"],
-      isFeatured: false,
-      isActive: (item as { isActive?: boolean }).isActive !== false,
+      isFeatured,
+      isActive,
     });
   }
 
   return Array.from(map.values()).filter((p) => p.isActive);
 })();
+
+export const PRODUCTS = ALL_GENERATED_PRODUCTS;
 
 export function getAllProducts(): Product[] {
   return ALL_GENERATED_PRODUCTS;

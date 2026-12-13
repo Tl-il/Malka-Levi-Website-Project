@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { CATEGORY_CARDS } from "@/data/featured-catalog";
+import { PRODUCTS } from "@/data/catalog";
 
 export function CategoriesGrid() {
   return (
@@ -66,7 +67,9 @@ export function CategoriesGrid() {
                     >
                       {cat.nameHe}
                     </h3>
-                    <p className="text-xs text-[var(--sc-ink-soft)]">{cat.count} מוצרים</p>
+                    <p className="text-xs text-[var(--sc-ink-soft)]">
+                      {PRODUCTS.filter((p) => p.isActive && p.categorySlug === cat.slug).length} מוצרים
+                    </p>
                   </div>
                   <ArrowLeft
                     className="h-4 w-4 shrink-0 text-[var(--sc-accent)] transition-transform duration-200 group-hover:-translate-x-1"

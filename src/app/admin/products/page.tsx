@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Plus, Search, Pencil, Trash2, Upload, X, Star } from "lucide-react";
-import { FEATURED_PRODUCTS } from "@/data/featured-catalog";
+import { PRODUCTS } from "@/data/catalog";
 import { LEGACY_CATEGORIES } from "@/data/site-config";
 
 interface CategoryRow {
@@ -44,7 +44,7 @@ export default function AdminProductsPage() {
         LEGACY_CATEGORIES.map((c) => ({ id: c.slug, slug: c.slug, name_he: c.nameHe }))
       );
       setProducts(
-        FEATURED_PRODUCTS.map((p) => ({
+        PRODUCTS.filter((p) => p.isActive).map((p) => ({
           id: p.id,
           sku: p.sku,
           slug: p.slug,
