@@ -63,6 +63,16 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  if (adminEmail && user.email?.toLowerCase() !== adminEmail) {
+    if (isAdminApi) {
+      return NextResponse.json({ error: "אין הרשאת גישה למנהל" }, { status: 403 });
+    }
+    const loginUrl = new URL("/admin/login", request.url);
+    loginUrl.searchParams.set("error", "unauthorized");
+    return NextResponse.redirect(loginUrl);
+  }
+
   return response;
 }
 

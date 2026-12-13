@@ -3,840 +3,996 @@
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-02.webp",
     "sku": "ML-OFF-01",
-    "nameHe": "אביזרי שולחן ומשרד #01"
+    "nameHe": "עט מטאלי עם גימור צבעוני לחריטה",
+    "isActive": true
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-04.webp",
     "sku": "ML-OFF-02",
-    "nameHe": "אביזרי שולחן ומשרד #02"
+    "nameHe": "עט פלסטיק קלאסי במבחר צבעים להדפסה",
+    "isActive": true
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-06.webp",
     "sku": "ML-OFF-03",
-    "nameHe": "אביזרי שולחן ומשרד #03"
+    "nameHe": "עט מנהלים עם מכסה וקליפס מתכת",
+    "isActive": true
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-07.webp",
     "sku": "ML-OFF-04",
-    "nameHe": "אביזרי שולחן ומשרד #04"
+    "nameHe": "עט רולר אלגנטי למיתוג עסקי",
+    "isActive": true
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-08.webp",
     "sku": "ML-OFF-05",
-    "nameHe": "אביזרי שולחן ומשרד #05"
+    "nameHe": "אביזרי שולחן ומשרד #05",
+    "isActive": false
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-09.webp",
     "sku": "ML-OFF-06",
-    "nameHe": "אביזרי שולחן ומשרד #06"
+    "nameHe": "אביזרי שולחן ומשרד #06",
+    "isActive": false
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-10.webp",
     "sku": "ML-OFF-07",
-    "nameHe": "אביזרי שולחן ומשרד #07"
+    "nameHe": "אביזרי שולחן ומשרד #07",
+    "isActive": false
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-12.webp",
     "sku": "ML-OFF-08",
-    "nameHe": "אביזרי שולחן ומשרד #08"
+    "nameHe": "אביזרי שולחן ומשרד #08",
+    "isActive": false
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-14.webp",
     "sku": "ML-OFF-09",
-    "nameHe": "אביזרי שולחן ומשרד #09"
+    "nameHe": "אביזרי שולחן ומשרד #09",
+    "isActive": false
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-15.webp",
     "sku": "ML-OFF-10",
-    "nameHe": "אביזרי שולחן ומשרד #10"
+    "nameHe": "אביזרי שולחן ומשרד #10",
+    "isActive": false
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-16.webp",
     "sku": "ML-OFF-11",
-    "nameHe": "אביזרי שולחן ומשרד #11"
+    "nameHe": "אביזרי שולחן ומשרד #11",
+    "isActive": false
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-18.webp",
     "sku": "ML-OFF-12",
-    "nameHe": "אביזרי שולחן ומשרד #12"
+    "nameHe": "אביזרי שולחן ומשרד #12",
+    "isActive": false
   },
   {
     "categorySlug": "office-accessories",
     "imageUrl": "/images/catalog/office-accessories/office-accessories-20.webp",
     "sku": "ML-OFF-13",
-    "nameHe": "אביזרי שולחן ומשרד #13"
+    "nameHe": "אביזרי שולחן ומשרד #13",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-02.webp",
     "sku": "ML-TEX-01",
-    "nameHe": "טקסטיל ובגדי עבודה #01"
+    "nameHe": "כובע מצחייה לימה מכותנה סרוקה (TX1589)",
+    "isActive": true
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-04.webp",
     "sku": "ML-TEX-02",
-    "nameHe": "טקסטיל ובגדי עבודה #02"
+    "nameHe": "כובע רשת טרקר 5 חלקים למיתוג (TX1599)",
+    "isActive": true
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-06.webp",
     "sku": "ML-TEX-03",
-    "nameHe": "טקסטיל ובגדי עבודה #03"
+    "nameHe": "כובע כותנה סרוקה לידס עם סוגר מתכת (TX1582)",
+    "isActive": true
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-08.webp",
     "sku": "ML-TEX-04",
-    "nameHe": "טקסטיל ובגדי עבודה #04"
+    "nameHe": "כובע מיקרופייבר בלאג׳יו עם מגן עורף לשמש (TX1577)",
+    "isActive": true
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-09.webp",
     "sku": "ML-TEX-05",
-    "nameHe": "טקסטיל ובגדי עבודה #05"
+    "nameHe": "טקסטיל ובגדי עבודה #05",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-10.webp",
     "sku": "ML-TEX-06",
-    "nameHe": "טקסטיל ובגדי עבודה #06"
+    "nameHe": "טקסטיל ובגדי עבודה #06",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-12.webp",
     "sku": "ML-TEX-07",
-    "nameHe": "טקסטיל ובגדי עבודה #07"
+    "nameHe": "טקסטיל ובגדי עבודה #07",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-14.webp",
     "sku": "ML-TEX-08",
-    "nameHe": "טקסטיל ובגדי עבודה #08"
+    "nameHe": "טקסטיל ובגדי עבודה #08",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-15.webp",
     "sku": "ML-TEX-09",
-    "nameHe": "טקסטיל ובגדי עבודה #09"
+    "nameHe": "טקסטיל ובגדי עבודה #09",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-16.webp",
     "sku": "ML-TEX-10",
-    "nameHe": "טקסטיל ובגדי עבודה #10"
+    "nameHe": "טקסטיל ובגדי עבודה #10",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-17.webp",
     "sku": "ML-TEX-11",
-    "nameHe": "טקסטיל ובגדי עבודה #11"
+    "nameHe": "טקסטיל ובגדי עבודה #11",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-18.webp",
     "sku": "ML-TEX-12",
-    "nameHe": "טקסטיל ובגדי עבודה #12"
+    "nameHe": "טקסטיל ובגדי עבודה #12",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-19.webp",
     "sku": "ML-TEX-13",
-    "nameHe": "טקסטיל ובגדי עבודה #13"
+    "nameHe": "טקסטיל ובגדי עבודה #13",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-20.webp",
     "sku": "ML-TEX-14",
-    "nameHe": "טקסטיל ובגדי עבודה #14"
+    "nameHe": "טקסטיל ובגדי עבודה #14",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-22.webp",
     "sku": "ML-TEX-15",
-    "nameHe": "טקסטיל ובגדי עבודה #15"
+    "nameHe": "טקסטיל ובגדי עבודה #15",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-24.webp",
     "sku": "ML-TEX-16",
-    "nameHe": "טקסטיל ובגדי עבודה #16"
+    "nameHe": "טקסטיל ובגדי עבודה #16",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-25.webp",
     "sku": "ML-TEX-17",
-    "nameHe": "טקסטיל ובגדי עבודה #17"
+    "nameHe": "טקסטיל ובגדי עבודה #17",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-26.webp",
     "sku": "ML-TEX-18",
-    "nameHe": "טקסטיל ובגדי עבודה #18"
+    "nameHe": "טקסטיל ובגדי עבודה #18",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-28.webp",
     "sku": "ML-TEX-19",
-    "nameHe": "טקסטיל ובגדי עבודה #19"
+    "nameHe": "טקסטיל ובגדי עבודה #19",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-29.webp",
     "sku": "ML-TEX-20",
-    "nameHe": "טקסטיל ובגדי עבודה #20"
+    "nameHe": "טקסטיל ובגדי עבודה #20",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-30.webp",
     "sku": "ML-TEX-21",
-    "nameHe": "טקסטיל ובגדי עבודה #21"
+    "nameHe": "טקסטיל ובגדי עבודה #21",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-32.webp",
     "sku": "ML-TEX-22",
-    "nameHe": "טקסטיל ובגדי עבודה #22"
+    "nameHe": "טקסטיל ובגדי עבודה #22",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-33.webp",
     "sku": "ML-TEX-23",
-    "nameHe": "טקסטיל ובגדי עבודה #23"
+    "nameHe": "טקסטיל ובגדי עבודה #23",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-34.webp",
     "sku": "ML-TEX-24",
-    "nameHe": "טקסטיל ובגדי עבודה #24"
+    "nameHe": "טקסטיל ובגדי עבודה #24",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-36.webp",
     "sku": "ML-TEX-25",
-    "nameHe": "טקסטיל ובגדי עבודה #25"
+    "nameHe": "טקסטיל ובגדי עבודה #25",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-38.webp",
     "sku": "ML-TEX-26",
-    "nameHe": "טקסטיל ובגדי עבודה #26"
+    "nameHe": "טקסטיל ובגדי עבודה #26",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-39.webp",
     "sku": "ML-TEX-27",
-    "nameHe": "טקסטיל ובגדי עבודה #27"
+    "nameHe": "טקסטיל ובגדי עבודה #27",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-40.webp",
     "sku": "ML-TEX-28",
-    "nameHe": "טקסטיל ובגדי עבודה #28"
+    "nameHe": "טקסטיל ובגדי עבודה #28",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-42.webp",
     "sku": "ML-TEX-29",
-    "nameHe": "טקסטיל ובגדי עבודה #29"
+    "nameHe": "טקסטיל ובגדי עבודה #29",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-44.webp",
     "sku": "ML-TEX-30",
-    "nameHe": "טקסטיל ובגדי עבודה #30"
+    "nameHe": "טקסטיל ובגדי עבודה #30",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-45.webp",
     "sku": "ML-TEX-31",
-    "nameHe": "טקסטיל ובגדי עבודה #31"
+    "nameHe": "טקסטיל ובגדי עבודה #31",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-46.webp",
     "sku": "ML-TEX-32",
-    "nameHe": "טקסטיל ובגדי עבודה #32"
+    "nameHe": "טקסטיל ובגדי עבודה #32",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-48.webp",
     "sku": "ML-TEX-33",
-    "nameHe": "טקסטיל ובגדי עבודה #33"
+    "nameHe": "טקסטיל ובגדי עבודה #33",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-49.webp",
     "sku": "ML-TEX-34",
-    "nameHe": "טקסטיל ובגדי עבודה #34"
+    "nameHe": "טקסטיל ובגדי עבודה #34",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-50.webp",
     "sku": "ML-TEX-35",
-    "nameHe": "טקסטיל ובגדי עבודה #35"
+    "nameHe": "טקסטיל ובגדי עבודה #35",
+    "isActive": false
   },
   {
     "categorySlug": "textile-workwear",
     "imageUrl": "/images/catalog/textile-workwear/textile-workwear-51.webp",
     "sku": "ML-TEX-36",
-    "nameHe": "טקסטיל ובגדי עבודה #36"
+    "nameHe": "טקסטיל ובגדי עבודה #36",
+    "isActive": false
   },
   {
     "categorySlug": "bottles-mugs",
     "imageUrl": "/images/catalog/bottles-mugs/bottles-mugs-02.webp",
     "sku": "ML-BOT-01",
-    "nameHe": "בקבוק / כוס ממותגת #01"
+    "nameHe": "כיסוי מבודד לבקבוק שתייה עם רצועת נשיאה",
+    "isActive": true
   },
   {
     "categorySlug": "bottles-mugs",
     "imageUrl": "/images/catalog/bottles-mugs/bottles-mugs-04.webp",
     "sku": "ML-BOT-02",
-    "nameHe": "בקבוק / כוס ממותגת #02"
+    "nameHe": "סט תרמוס 1 ליטר ו-4 ספלים בתיק קורדורה (מגה לאטה)",
+    "isActive": true
   },
   {
     "categorySlug": "bottles-mugs",
     "imageUrl": "/images/catalog/bottles-mugs/bottles-mugs-05.webp",
     "sku": "ML-BOT-03",
-    "nameHe": "בקבוק / כוס ממותגת #03"
+    "nameHe": "סט תרמוס 500 מ״ל ו-2 ספלים בתיק קורדורה (לאטה)",
+    "isActive": true
   },
   {
     "categorySlug": "bottles-mugs",
     "imageUrl": "/images/catalog/bottles-mugs/bottles-mugs-06.webp",
     "sku": "ML-BOT-04",
-    "nameHe": "בקבוק / כוס ממותגת #04"
+    "nameHe": "ספל זכוכית עם חליטת תה ומסנן נירוסטה",
+    "isActive": true
   },
   {
     "categorySlug": "bottles-mugs",
     "imageUrl": "/images/catalog/bottles-mugs/bottles-mugs-08.webp",
     "sku": "ML-BOT-05",
-    "nameHe": "בקבוק / כוס ממותגת #05"
+    "nameHe": "בקבוק / כוס ממותגת #05",
+    "isActive": false
   },
   {
     "categorySlug": "bottles-mugs",
     "imageUrl": "/images/catalog/bottles-mugs/bottles-mugs-10.webp",
     "sku": "ML-BOT-06",
-    "nameHe": "בקבוק / כוס ממותגת #06"
+    "nameHe": "בקבוק / כוס ממותגת #06",
+    "isActive": false
   },
   {
     "categorySlug": "bottles-mugs",
     "imageUrl": "/images/catalog/bottles-mugs/bottles-mugs-11.webp",
     "sku": "ML-BOT-07",
-    "nameHe": "בקבוק / כוס ממותגת #07"
+    "nameHe": "בקבוק / כוס ממותגת #07",
+    "isActive": false
   },
   {
     "categorySlug": "bottles-mugs",
     "imageUrl": "/images/catalog/bottles-mugs/bottles-mugs-12.webp",
     "sku": "ML-BOT-08",
-    "nameHe": "בקבוק / כוס ממותגת #08"
+    "nameHe": "בקבוק / כוס ממותגת #08",
+    "isActive": false
   },
   {
     "categorySlug": "bottles-mugs",
     "imageUrl": "/images/catalog/bottles-mugs/bottles-mugs-13.webp",
     "sku": "ML-BOT-09",
-    "nameHe": "בקבוק / כוס ממותגת #09"
+    "nameHe": "בקבוק / כוס ממותגת #09",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-02.webp",
     "sku": "ML-USB-01",
-    "nameHe": "מוצר USB / אלקטרוניקה #01"
+    "nameHe": "מעמד שולחני מתקפל ומתכוונן לסמארטפון וטאבלט",
+    "isActive": true
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-03.webp",
     "sku": "ML-USB-02",
-    "nameHe": "מוצר USB / אלקטרוניקה #02"
+    "nameHe": "זרוע מעמד מתכווננת 180 מעלות למכשירים ניידים",
+    "isActive": true
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-04.webp",
     "sku": "ML-USB-03",
-    "nameHe": "מוצר USB / אלקטרוניקה #03"
+    "nameHe": "איתורן חכם למפתחות ותיקים עם תלייה",
+    "isActive": true
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-06.webp",
     "sku": "ML-USB-04",
-    "nameHe": "מוצר USB / אלקטרוניקה #04"
+    "nameHe": "מעמד שולחני מסתובב 360 מעלות לסמארטפון",
+    "isActive": true
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-08.webp",
     "sku": "ML-USB-05",
-    "nameHe": "מוצר USB / אלקטרוניקה #05"
+    "nameHe": "מוצר USB / אלקטרוניקה #05",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-10.webp",
     "sku": "ML-USB-06",
-    "nameHe": "מוצר USB / אלקטרוניקה #06"
+    "nameHe": "מוצר USB / אלקטרוניקה #06",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-11.webp",
     "sku": "ML-USB-07",
-    "nameHe": "מוצר USB / אלקטרוניקה #07"
+    "nameHe": "מוצר USB / אלקטרוניקה #07",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-12.webp",
     "sku": "ML-USB-08",
-    "nameHe": "מוצר USB / אלקטרוניקה #08"
+    "nameHe": "מוצר USB / אלקטרוניקה #08",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-13.webp",
     "sku": "ML-USB-09",
-    "nameHe": "מוצר USB / אלקטרוניקה #09"
+    "nameHe": "מוצר USB / אלקטרוניקה #09",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-14.webp",
     "sku": "ML-USB-10",
-    "nameHe": "מוצר USB / אלקטרוניקה #10"
+    "nameHe": "מוצר USB / אלקטרוניקה #10",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-15.webp",
     "sku": "ML-USB-11",
-    "nameHe": "מוצר USB / אלקטרוניקה #11"
+    "nameHe": "מוצר USB / אלקטרוניקה #11",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-16.webp",
     "sku": "ML-USB-12",
-    "nameHe": "מוצר USB / אלקטרוניקה #12"
+    "nameHe": "מוצר USB / אלקטרוניקה #12",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-17.webp",
     "sku": "ML-USB-13",
-    "nameHe": "מוצר USB / אלקטרוניקה #13"
+    "nameHe": "מוצר USB / אלקטרוניקה #13",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-18.webp",
     "sku": "ML-USB-14",
-    "nameHe": "מוצר USB / אלקטרוניקה #14"
+    "nameHe": "מוצר USB / אלקטרוניקה #14",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-20.webp",
     "sku": "ML-USB-15",
-    "nameHe": "מוצר USB / אלקטרוניקה #15"
+    "nameHe": "מוצר USB / אלקטרוניקה #15",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-22.webp",
     "sku": "ML-USB-16",
-    "nameHe": "מוצר USB / אלקטרוניקה #16"
+    "nameHe": "מוצר USB / אלקטרוניקה #16",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-23.webp",
     "sku": "ML-USB-17",
-    "nameHe": "מוצר USB / אלקטרוניקה #17"
+    "nameHe": "מוצר USB / אלקטרוניקה #17",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-24.webp",
     "sku": "ML-USB-18",
-    "nameHe": "מוצר USB / אלקטרוניקה #18"
+    "nameHe": "מוצר USB / אלקטרוניקה #18",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-25.webp",
     "sku": "ML-USB-19",
-    "nameHe": "מוצר USB / אלקטרוניקה #19"
+    "nameHe": "מוצר USB / אלקטרוניקה #19",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-26.webp",
     "sku": "ML-USB-20",
-    "nameHe": "מוצר USB / אלקטרוניקה #20"
+    "nameHe": "מוצר USB / אלקטרוניקה #20",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-27.webp",
     "sku": "ML-USB-21",
-    "nameHe": "מוצר USB / אלקטרוניקה #21"
+    "nameHe": "מוצר USB / אלקטרוניקה #21",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-28.webp",
     "sku": "ML-USB-22",
-    "nameHe": "מוצר USB / אלקטרוניקה #22"
+    "nameHe": "מוצר USB / אלקטרוניקה #22",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-29.webp",
     "sku": "ML-USB-23",
-    "nameHe": "מוצר USB / אלקטרוניקה #23"
+    "nameHe": "מוצר USB / אלקטרוניקה #23",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-30.webp",
     "sku": "ML-USB-24",
-    "nameHe": "מוצר USB / אלקטרוניקה #24"
+    "nameHe": "מוצר USB / אלקטרוניקה #24",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-32.webp",
     "sku": "ML-USB-25",
-    "nameHe": "מוצר USB / אלקטרוניקה #25"
+    "nameHe": "מוצר USB / אלקטרוניקה #25",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-34.webp",
     "sku": "ML-USB-26",
-    "nameHe": "מוצר USB / אלקטרוניקה #26"
+    "nameHe": "מוצר USB / אלקטרוניקה #26",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-36.webp",
     "sku": "ML-USB-27",
-    "nameHe": "מוצר USB / אלקטרוניקה #27"
+    "nameHe": "מוצר USB / אלקטרוניקה #27",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-40.webp",
     "sku": "ML-USB-28",
-    "nameHe": "מוצר USB / אלקטרוניקה #28"
+    "nameHe": "מוצר USB / אלקטרוניקה #28",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-42.webp",
     "sku": "ML-USB-29",
-    "nameHe": "מוצר USB / אלקטרוניקה #29"
+    "nameHe": "מוצר USB / אלקטרוניקה #29",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-43.webp",
     "sku": "ML-USB-30",
-    "nameHe": "מוצר USB / אלקטרוניקה #30"
+    "nameHe": "מוצר USB / אלקטרוניקה #30",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-44.webp",
     "sku": "ML-USB-31",
-    "nameHe": "מוצר USB / אלקטרוניקה #31"
+    "nameHe": "מוצר USB / אלקטרוניקה #31",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-45.webp",
     "sku": "ML-USB-32",
-    "nameHe": "מוצר USB / אלקטרוניקה #32"
+    "nameHe": "מוצר USB / אלקטרוניקה #32",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-46.webp",
     "sku": "ML-USB-33",
-    "nameHe": "מוצר USB / אלקטרוניקה #33"
+    "nameHe": "מוצר USB / אלקטרוניקה #33",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-47.webp",
     "sku": "ML-USB-34",
-    "nameHe": "מוצר USB / אלקטרוניקה #34"
+    "nameHe": "מוצר USB / אלקטרוניקה #34",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-48.webp",
     "sku": "ML-USB-35",
-    "nameHe": "מוצר USB / אלקטרוניקה #35"
+    "nameHe": "מוצר USB / אלקטרוניקה #35",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-50.webp",
     "sku": "ML-USB-36",
-    "nameHe": "מוצר USB / אלקטרוניקה #36"
+    "nameHe": "מוצר USB / אלקטרוניקה #36",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-52.webp",
     "sku": "ML-USB-37",
-    "nameHe": "מוצר USB / אלקטרוניקה #37"
+    "nameHe": "מוצר USB / אלקטרוניקה #37",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-54.webp",
     "sku": "ML-USB-38",
-    "nameHe": "מוצר USB / אלקטרוניקה #38"
+    "nameHe": "מוצר USB / אלקטרוניקה #38",
+    "isActive": false
   },
   {
     "categorySlug": "usb-electronics",
     "imageUrl": "/images/catalog/usb-electronics/usb-electronics-55.webp",
     "sku": "ML-USB-39",
-    "nameHe": "מוצר USB / אלקטרוניקה #39"
+    "nameHe": "מוצר USB / אלקטרוניקה #39",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-02.webp",
     "sku": "ML-BAG-01",
-    "nameHe": "תיק / מזוודה ממותגת #01"
+    "nameHe": "תיק גב מתקפל קל משקל בצבע שחור",
+    "isActive": true
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-03.webp",
     "sku": "ML-BAG-02",
-    "nameHe": "תיק / מזוודה ממותגת #02"
+    "nameHe": "תיק גב מתקפל עם כיסוי אחסון תואם",
+    "isActive": true
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-04.webp",
     "sku": "ML-BAG-03",
-    "nameHe": "תיק / מזוודה ממותגת #03"
+    "nameHe": "תיק גב מתקפל עם נרתיק נשיאה קומפקטי",
+    "isActive": true
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-06.webp",
     "sku": "ML-BAG-04",
-    "nameHe": "תיק / מזוודה ממותגת #04"
+    "nameHe": "תיק גב מתקפל בצבע כחול נייבי",
+    "isActive": true
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-08.webp",
     "sku": "ML-BAG-05",
-    "nameHe": "תיק / מזוודה ממותגת #05"
+    "nameHe": "תיק / מזוודה ממותגת #05",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-10.webp",
     "sku": "ML-BAG-06",
-    "nameHe": "תיק / מזוודה ממותגת #06"
+    "nameHe": "תיק / מזוודה ממותגת #06",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-12.webp",
     "sku": "ML-BAG-07",
-    "nameHe": "תיק / מזוודה ממותגת #07"
+    "nameHe": "תיק / מזוודה ממותגת #07",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-14.webp",
     "sku": "ML-BAG-08",
-    "nameHe": "תיק / מזוודה ממותגת #08"
+    "nameHe": "תיק / מזוודה ממותגת #08",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-16.webp",
     "sku": "ML-BAG-09",
-    "nameHe": "תיק / מזוודה ממותגת #09"
+    "nameHe": "תיק / מזוודה ממותגת #09",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-18.webp",
     "sku": "ML-BAG-10",
-    "nameHe": "תיק / מזוודה ממותגת #10"
+    "nameHe": "תיק / מזוודה ממותגת #10",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-19.webp",
     "sku": "ML-BAG-11",
-    "nameHe": "תיק / מזוודה ממותגת #11"
+    "nameHe": "תיק / מזוודה ממותגת #11",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-20.webp",
     "sku": "ML-BAG-12",
-    "nameHe": "תיק / מזוודה ממותגת #12"
+    "nameHe": "תיק / מזוודה ממותגת #12",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-22.webp",
     "sku": "ML-BAG-13",
-    "nameHe": "תיק / מזוודה ממותגת #13"
+    "nameHe": "תיק / מזוודה ממותגת #13",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-23.webp",
     "sku": "ML-BAG-14",
-    "nameHe": "תיק / מזוודה ממותגת #14"
+    "nameHe": "תיק / מזוודה ממותגת #14",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-24.webp",
     "sku": "ML-BAG-15",
-    "nameHe": "תיק / מזוודה ממותגת #15"
+    "nameHe": "תיק / מזוודה ממותגת #15",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-25.webp",
     "sku": "ML-BAG-16",
-    "nameHe": "תיק / מזוודה ממותגת #16"
+    "nameHe": "תיק / מזוודה ממותגת #16",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-26.webp",
     "sku": "ML-BAG-17",
-    "nameHe": "תיק / מזוודה ממותגת #17"
+    "nameHe": "תיק / מזוודה ממותגת #17",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-27.webp",
     "sku": "ML-BAG-18",
-    "nameHe": "תיק / מזוודה ממותגת #18"
+    "nameHe": "תיק / מזוודה ממותגת #18",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-29.webp",
     "sku": "ML-BAG-19",
-    "nameHe": "תיק / מזוודה ממותגת #19"
+    "nameHe": "תיק / מזוודה ממותגת #19",
+    "isActive": false
   },
   {
     "categorySlug": "bags-luggage",
     "imageUrl": "/images/catalog/bags-luggage/bags-luggage-30.webp",
     "sku": "ML-BAG-20",
-    "nameHe": "תיק / מזוודה ממותגת #20"
+    "nameHe": "תיק / מזוודה ממותגת #20",
+    "isActive": false
   },
   {
     "categorySlug": "coolers",
     "imageUrl": "/images/catalog/coolers/coolers-02.webp",
     "sku": "ML-CLR-01",
-    "nameHe": "צידנית ממותגת #01"
+    "nameHe": "תיק גב צידנית מבודד מבד ממוחזר RPET (25 ליטר)",
+    "isActive": true
   },
   {
     "categorySlug": "coolers",
     "imageUrl": "/images/catalog/coolers/coolers-04.webp",
     "sku": "ML-CLR-02",
-    "nameHe": "צידנית ממותגת #02"
+    "nameHe": "סל פיקניק מתקפל עם שולחן שטח מובנה",
+    "isActive": true
   },
   {
     "categorySlug": "coolers",
     "imageUrl": "/images/catalog/coolers/coolers-05.webp",
     "sku": "ML-CLR-03",
-    "nameHe": "צידנית ממותגת #03"
+    "nameHe": "צידנית פיקניק מתקפלת עם מגש הגשה מתקפל",
+    "isActive": true
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-02.webp",
     "sku": "ML-MSC-01",
-    "nameHe": "מתנה ממותגת #01"
+    "nameHe": "שולחן קמפינג מתקפל מאלומיניום בצבע כחול",
+    "isActive": true
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-03.webp",
     "sku": "ML-MSC-02",
-    "nameHe": "מתנה ממותגת #02"
+    "nameHe": "שולחן קמפינג מתקפל קומפקטי לנשיאה",
+    "isActive": true
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-04.webp",
     "sku": "ML-MSC-03",
-    "nameHe": "מתנה ממותגת #03"
+    "nameHe": "כיסא חוף מתקפל אמלפי עם כיס גב ורצועת נשיאה (HP2150)",
+    "isActive": true
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-06.webp",
     "sku": "ML-MSC-04",
-    "nameHe": "מתנה ממותגת #04"
+    "nameHe": "סט מנגל 10 חלקים בתיק נשיאה מתקפל (T-BONE 1891)",
+    "isActive": true
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-08.webp",
     "sku": "ML-MSC-05",
-    "nameHe": "מתנה ממותגת #05"
+    "nameHe": "מתנה ממותגת #05",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-10.webp",
     "sku": "ML-MSC-06",
-    "nameHe": "מתנה ממותגת #06"
+    "nameHe": "מתנה ממותגת #06",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-11.webp",
     "sku": "ML-MSC-07",
-    "nameHe": "מתנה ממותגת #07"
+    "nameHe": "מתנה ממותגת #07",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-14.webp",
     "sku": "ML-MSC-08",
-    "nameHe": "מתנה ממותגת #08"
+    "nameHe": "מתנה ממותגת #08",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-15.webp",
     "sku": "ML-MSC-09",
-    "nameHe": "מתנה ממותגת #09"
+    "nameHe": "מתנה ממותגת #09",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-16.webp",
     "sku": "ML-MSC-10",
-    "nameHe": "מתנה ממותגת #10"
+    "nameHe": "מתנה ממותגת #10",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-17.webp",
     "sku": "ML-MSC-11",
-    "nameHe": "מתנה ממותגת #11"
+    "nameHe": "מתנה ממותגת #11",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-18.webp",
     "sku": "ML-MSC-12",
-    "nameHe": "מתנה ממותגת #12"
+    "nameHe": "מתנה ממותגת #12",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-19.webp",
     "sku": "ML-MSC-13",
-    "nameHe": "מתנה ממותגת #13"
+    "nameHe": "מתנה ממותגת #13",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-20.webp",
     "sku": "ML-MSC-14",
-    "nameHe": "מתנה ממותגת #14"
+    "nameHe": "מתנה ממותגת #14",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-21.webp",
     "sku": "ML-MSC-15",
-    "nameHe": "מתנה ממותגת #15"
+    "nameHe": "מתנה ממותגת #15",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-22.webp",
     "sku": "ML-MSC-16",
-    "nameHe": "מתנה ממותגת #16"
+    "nameHe": "מתנה ממותגת #16",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-24.webp",
     "sku": "ML-MSC-17",
-    "nameHe": "מתנה ממותגת #17"
+    "nameHe": "מתנה ממותגת #17",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-26.webp",
     "sku": "ML-MSC-18",
-    "nameHe": "מתנה ממותגת #18"
+    "nameHe": "מתנה ממותגת #18",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-28.webp",
     "sku": "ML-MSC-19",
-    "nameHe": "מתנה ממותגת #19"
+    "nameHe": "מתנה ממותגת #19",
+    "isActive": false
   },
   {
     "categorySlug": "misc-gifts",
     "imageUrl": "/images/catalog/misc-gifts/misc-gifts-29.webp",
     "sku": "ML-MSC-20",
-    "nameHe": "מתנה ממותגת #20"
+    "nameHe": "מתנה ממותגת #20",
+    "isActive": false
+  },
+  {
+    "sku": "ML-KEY-01",
+    "slug": "keychain-metal-engraved-ml-key-01",
+    "categorySlug": "keychains",
+    "nameHe": "מחזיק מפתחות מתכת יוקרתי לחריטת לייזר",
+    "imageUrl": "/images/covers/keychains.webp",
+    "isActive": true
+  },
+  {
+    "sku": "ML-KEY-02",
+    "slug": "keychain-opener-ml-key-02",
+    "categorySlug": "keychains",
+    "nameHe": "מחזיק מפתחות פותחן אלומיניום ממותג לעסקים",
+    "imageUrl": "/images/covers/keychains.webp",
+    "isActive": true
   }
 ]

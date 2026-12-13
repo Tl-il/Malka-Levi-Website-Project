@@ -55,11 +55,11 @@ const ALL_GENERATED_PRODUCTS: Product[] = (() => {
       specs: { קטגוריה: catNameHe, אספקה: "כל הארץ" },
       audienceTags: ["עובדים ורווחה", "לקוחות וחגים"],
       isFeatured: false,
-      isActive: true,
+      isActive: (item as { isActive?: boolean }).isActive !== false,
     });
   }
 
-  return Array.from(map.values());
+  return Array.from(map.values()).filter((p) => p.isActive);
 })();
 
 export function getAllProducts(): Product[] {
