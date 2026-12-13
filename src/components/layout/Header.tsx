@@ -17,6 +17,12 @@ export function Header() {
   const { totalItems, lastAddedAt, lastAddedProductName } = useQuoteCart();
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    setSearchQuery(params.get("q") || "");
+  }, [pathname]);
   const [popping, setPopping] = useState(false);
   const [toastName, setToastName] = useState<string | null>(null);
 
@@ -171,7 +177,7 @@ export function Header() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="חפש מוצר או מק״ט (למשל HP0042)..."
+                placeholder="חפש מוצר או מק״ט (למשל ML-USB-01)..."
                 aria-label="חיפוש מוצר או מק״ט"
                 autoFocus
                 className="h-11 flex-1 rounded-lg border border-purple-200 bg-white px-3 text-sm text-[#171321] placeholder:text-slate-500 focus:border-[#4A1D6E] focus:outline-none"

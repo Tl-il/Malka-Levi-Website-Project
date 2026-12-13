@@ -88,8 +88,8 @@ export function CatalogExplorer({
 
   return (
     <div className="space-y-8">
-      {/* Sticky Filter & Instant Search Bar */}
-      <div className="sticky top-[56px] z-20 rounded-2xl border border-purple-100 bg-white/95 p-4 shadow-xs backdrop-blur lg:top-[116px]">
+      {/* Filter & Instant Search Bar (non-sticky so header search remains the sole sticky bar) */}
+      <div className="rounded-2xl border border-purple-100 bg-white p-4 shadow-xs">
         <div className="grid gap-3 md:grid-cols-5">
           <div className="relative md:col-span-2">
             <label htmlFor="catalog-search" className="sr-only">
@@ -103,7 +103,7 @@ export function CatalogExplorer({
                 setQuery(e.target.value);
                 setVisibleCount(PAGE_SIZE);
               }}
-              placeholder="חיפוש מיידי לפי שם מוצר או מק״ט (למשל HP0042)..."
+              placeholder="חיפוש מיידי לפי שם מוצר או מק״ט (למשל ML-USB-01)..."
               aria-label="חיפוש בקטלוג"
               className="h-11 w-full rounded-lg border border-purple-200 bg-[#F7F4FA]/50 ps-10 pe-3 text-sm text-[#171321] focus:border-[#4A1D6E] focus:bg-white focus:outline-none"
             />

@@ -258,7 +258,15 @@ export default function QuotePage() {
                 type="email"
                 dir="ltr"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
+                }}
+                onBlur={() => {
+                  if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+                    setErrors((prev) => ({ ...prev, email: "נא להזין כתובת דוא״ל תקינה." }));
+                  }
+                }}
                 aria-invalid={Boolean(errors.email)}
                 className="h-11 w-full rounded-lg border border-purple-200 px-3 text-end text-sm"
               />

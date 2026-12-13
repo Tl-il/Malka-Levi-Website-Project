@@ -107,14 +107,14 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
                     onClick={() => setSelectedColor(c.nameHe)}
                     aria-label={c.nameHe}
                     aria-pressed={selectedColor === c.nameHe}
-                    className={`flex min-h-[40px] items-center gap-2 rounded-lg border px-3 text-xs font-medium ${
+                    className={`flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3.5 text-xs font-medium ${
                       selectedColor === c.nameHe
                         ? "border-[#4A1D6E] bg-[#F7F4FA] font-bold text-[#4A1D6E]"
                         : "border-purple-200 bg-white text-slate-700"
                     }`}
                   >
                     <span
-                      className="h-4 w-4 rounded-full border border-slate-300"
+                      className="h-4 w-4 shrink-0 rounded-full border border-slate-300"
                       style={{ backgroundColor: c.hex }}
                     />
                     <span>{c.nameHe}</span>
