@@ -34,13 +34,15 @@ export function ProductCard({ product }: ProductCardProps) {
       <article className="group flex flex-col overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-xs transition-shadow hover:shadow-md">
         <div className="relative aspect-square bg-white p-4">
           {primaryImg && (
-            <Image
-              src={primaryImg.url}
-              alt={primaryImg.altHe}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
-            />
+            <Link href={`/product/${product.slug}`} className="block h-full w-full">
+              <Image
+                src={primaryImg.url}
+                alt={primaryImg.altHe}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
+              />
+            </Link>
           )}
           <span className="absolute top-3 start-3 rounded-md bg-[#F7F4FA] px-2 py-0.5 font-mono text-xs font-bold text-[#4A1D6E]">
             {product.sku}

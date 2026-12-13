@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Trash2, Plus, Minus, MessageCircle, Send, Upload, CheckCircle2 } from "lucide-react";
 import { useQuoteCart } from "@/context/QuoteCartContext";
+import { BRANDING_METHOD_LABELS } from "@/data/catalog";
 import { SITE_CONFIG } from "@/data/site-config";
 
 const ISRAELI_PHONE_REGEX = /^0(5\d|[23489])\d{7}$/;
@@ -56,6 +57,9 @@ export default function QuotePage() {
     const cleanPhone = phone.replace(/[\s-]/g, "");
     if (!ISRAELI_PHONE_REGEX.test(cleanPhone)) {
       nextErrors.phone = "נא להזין מספר טלפון ישראלי תקין.";
+    }
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextErrors.email = "נא להזין כתובת דוא״ל תקינה.";
     }
     if (!privacyConsent) {
       nextErrors.privacyConsent = "יש לאשר את מדיניות הפרטיות.";
@@ -142,7 +146,7 @@ export default function QuotePage() {
             ) : (
               items.map((item) => (
                 <div
-                  key={item.sku}
+                  key={`${item.sku}-${item.selectedColorHe || ""}-${item.brandingMethod || ""}`}
                   className="flex flex-wrap items-center gap-4 rounded-2xl border border-purple-100 bg-white p-4 shadow-xs"
                 >
                   <div className="relative h-20 w-20 shrink-0 rounded-lg bg-[#FAFAFC] p-1">
@@ -156,6 +160,20 @@ export default function QuotePage() {
                   <div className="min-w-0 flex-1">
                     <p className="font-mono text-xs font-bold text-[#4A1D6E]">{item.sku}</p>
                     <h2 className="truncate text-sm font-bold text-[#171321]">{item.nameHe}</h2>
+                    {(item.selectedColorHe || item.brandingMethod) && (
+                      <div className="mt-1 flex flex-wrap gap-2 text-xs text-slate-600">
+                        {item.selectedColorHe && (
+                          <span className="rounded bg-[#F7F4FA] px-2 py-0.5 font-medium text-[#4A1D6E]">
+                            צבע: {item.selectedColorHe}
+                          </span>
+                        )}
+                        {item.brandingMethod && (
+                          <span className="rounded bg-[#F7F4FA] px-2 py-0.5 font-medium text-[#4A1D6E]">
+                            מיתוג: {BRANDING_METHOD_LABELS[item.brandingMethod] ?? item.brandingMethod}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
                   <div className="flex items-center gap-2">
                     <button
@@ -241,8 +259,10 @@ export default function QuotePage() {
                 dir="ltr"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={Boolean(errors.email)}
                 className="h-11 w-full rounded-lg border border-purple-200 px-3 text-end text-sm"
               />
+              {errors.email && <p className="mt-1 text-xs font-semibold text-red-600">{errors.email}</p>}
             </div>
 
             <div>

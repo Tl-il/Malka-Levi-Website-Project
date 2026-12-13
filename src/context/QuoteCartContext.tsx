@@ -49,10 +49,17 @@ export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
 
   const addItem = (item: QuoteCartItem) => {
     setItems((prev) => {
-      const existing = prev.find((i) => i.sku === item.sku);
+      const existing = prev.find(
+        (i) =>
+          i.sku === item.sku &&
+          (i.selectedColorHe || "") === (item.selectedColorHe || "") &&
+          (i.brandingMethod || "") === (item.brandingMethod || "")
+      );
       if (existing) {
         return prev.map((i) =>
-          i.sku === item.sku
+          i.sku === item.sku &&
+          (i.selectedColorHe || "") === (item.selectedColorHe || "") &&
+          (i.brandingMethod || "") === (item.brandingMethod || "")
             ? { ...i, quantity: i.quantity + item.quantity }
             : i
         );

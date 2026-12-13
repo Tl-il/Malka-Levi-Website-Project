@@ -26,6 +26,7 @@ export function CatalogExplorer({
   const [query, setQuery] = useState(initialQuery);
   const [brandingFilter, setBrandingFilter] = useState<string>("all");
   const [audienceFilter, setAudienceFilter] = useState<string>(initialAudience);
+  const [sortBy, setSortBy] = useState<"default" | "name_asc" | "min_qty">("default");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const fuse = useMemo(
@@ -39,9 +40,30 @@ export function CatalogExplorer({
   );
 
   const filtered = useMemo(() => {
-    let list = query.trim()
-      ? fuse.search(query.trim()).map((r) => r.item)
-      : products;
+    const trimmed = query.trim();
+    let list: Product[];
+
+    if (trimmed) {
+      const isAsciiSkuQuery = /^[A-Za-z0-9-]+$/.test(trimmed);
+      if (isAsciiSkuQuery) {
+        const normQ = trimmed.replace(/-/g, "").toLowerCase();
+        const exactMatches = products.filter(
+          (p) => p.sku.replace(/-/g, "").toLowerCase() === normQ
+        );
+        if (exactMatches.length > 0) {
+          list = exactMatches;
+        } else {
+          const partialMatches = products.filter((p) =>
+            p.sku.replace(/-/g, "").toLowerCase().includes(normQ)
+          );
+          list = partialMatches.length > 0 ? partialMatches : fuse.search(trimmed).map((r) => r.item);
+        }
+      } else {
+        list = fuse.search(trimmed).map((r) => r.item);
+      }
+    } else {
+      list = products;
+    }
 
     if (brandingFilter !== "all") {
       list = list.filter((p) =>
@@ -53,8 +75,14 @@ export function CatalogExplorer({
       list = list.filter((p) => p.audienceTags.includes(audienceFilter));
     }
 
+    if (sortBy === "name_asc") {
+      list = [...list].sort((a, b) => a.nameHe.localeCompare(b.nameHe, "he"));
+    } else if (sortBy === "min_qty") {
+      list = [...list].sort((a, b) => a.minOrderQty - b.minOrderQty);
+    }
+
     return list;
-  }, [fuse, products, query, brandingFilter, audienceFilter]);
+  }, [fuse, products, query, brandingFilter, audienceFilter, sortBy]);
 
   const visibleProducts = filtered.slice(0, visibleCount);
 
@@ -62,7 +90,7 @@ export function CatalogExplorer({
     <div className="space-y-8">
       {/* Sticky Filter & Instant Search Bar */}
       <div className="sticky top-[56px] z-20 rounded-2xl border border-purple-100 bg-white/95 p-4 shadow-xs backdrop-blur lg:top-[116px]">
-        <div className="grid gap-3 md:grid-cols-4">
+        <div className="grid gap-3 md:grid-cols-5">
           <div className="relative md:col-span-2">
             <label htmlFor="catalog-search" className="sr-only">
               חיפוש בקטלוג לפי שם מוצר או מק״ט
@@ -118,6 +146,23 @@ export function CatalogExplorer({
               <option value="לקוחות וחגים">לקוחות וחגים</option>
               <option value="כנסים ותערוכות">כנסים ותערוכות</option>
               <option value="צוותי שטח ועבודה">צוותי שטח ועבודה</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="catalog-sort" className="sr-only">
+              מיון מוצרים
+            </label>
+            <select
+              id="catalog-sort"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as "default" | "name_asc" | "min_qty")}
+              aria-label="מיון מוצרים"
+              className="h-11 w-full rounded-lg border border-purple-200 bg-white px-3 text-sm text-[#171321]"
+            >
+              <option value="default">מיון: מומלצים</option>
+              <option value="name_asc">שם: א-ת</option>
+              <option value="min_qty">כמות מינימום</option>
             </select>
           </div>
         </div>

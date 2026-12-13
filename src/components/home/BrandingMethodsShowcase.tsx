@@ -100,10 +100,11 @@ export function BrandingMethodsShowcase() {
 
   return (
     <section
+      id="branding-methods"
       ref={stageRef}
       data-sc-section
       data-sc-mode="sticky"
-      className="relative bg-[var(--sc-canvas)] border-b border-[#EAE5F0]"
+      className="relative scroll-mt-28 lg:scroll-mt-32 bg-[var(--sc-canvas)] border-b border-[#EAE5F0]"
     >
       {/* Mobile (< 768px): Fast touch-friendly tabs */}
       <div className="md:hidden px-4 py-12">

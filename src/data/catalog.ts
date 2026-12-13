@@ -23,6 +23,17 @@ const SKU_PREFIXES: Record<string, string> = {
   "misc-gifts": "MG",
 };
 
+const CATEGORY_BRANDING_METHODS: Record<string, BrandingMethod[]> = {
+  "textile-workwear": ["embroidery", "dtf_print", "screen_print"],
+  "bags-luggage": ["screen_print", "dtf_print", "embroidery"],
+  coolers: ["screen_print", "dtf_print"],
+  "office-accessories": ["laser_engraving", "uv_print", "pad_print", "blind_debossing"],
+  "bottles-mugs": ["laser_engraving", "uv_print", "screen_print"],
+  "usb-electronics": ["laser_engraving", "uv_print", "pad_print"],
+  keychains: ["laser_engraving", "uv_print", "pad_print"],
+  "misc-gifts": ["laser_engraving", "uv_print", "screen_print"],
+};
+
 const ALL_GENERATED_PRODUCTS: Product[] = (() => {
   const map = new Map<string, Product>();
   const featuredCategories = new Set<string>();
@@ -49,7 +60,11 @@ const ALL_GENERATED_PRODUCTS: Product[] = (() => {
         { nameHe: "שחור", hex: "#171321" },
         { nameHe: "סגול מותג", hex: "#4A1D6E" },
       ],
-      brandingMethods: ["laser_engraving", "screen_print", "uv_print"],
+      brandingMethods: CATEGORY_BRANDING_METHODS[item.categorySlug] ?? [
+        "laser_engraving",
+        "screen_print",
+        "uv_print",
+      ],
       minOrderQty: 50,
       leadTimeDaysHe: "7-10 ימי עסקים",
       specs: { קטגוריה: catNameHe, אספקה: "כל הארץ" },

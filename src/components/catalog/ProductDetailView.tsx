@@ -29,7 +29,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
   const primaryImg = product.images[0];
   const whatsappText = `שלום מלכה לוי, אשמח להצעת מחיר עבור: ${product.nameHe} (מק״ט ${product.sku}), כמות: ${quantity} יח׳${
     selectedColor ? `, צבע: ${selectedColor}` : ""
-  }.`;
+  }${selectedMethod ? `, שיטת מיתוג: ${BRANDING_METHOD_LABELS[selectedMethod]}` : ""}.`;
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     whatsappText
   )}`;
