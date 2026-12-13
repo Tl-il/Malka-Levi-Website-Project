@@ -29,40 +29,40 @@ export function CategoriesGrid() {
           </Link>
         </div>
 
-        {/* Uniform 4-column balanced grid */}
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        {/* Uniform 4-column compact category tiles */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {CATEGORY_CARDS.map((cat) => {
+            const count = PRODUCTS.filter(
+              (p) => p.isActive && p.categorySlug === cat.slug
+            ).length;
             return (
               <Link
                 key={cat.slug}
                 href={`/catalog/${cat.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#EAE5F0] bg-white sc-card-depth transition-transform duration-200 hover:-translate-y-1"
+                className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#EAE5F0] bg-white sc-card-depth transition-transform duration-200 hover:-translate-y-1"
               >
-                <div className="relative aspect-[4/3] bg-white p-4">
-                  <Image
-                    src={cat.imageUrl}
-                    alt={cat.altHe}
-                    fill
-                    sizes="(max-width: 640px) 50vw, 25vw"
-                    className="object-contain object-center p-4 transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex items-center justify-between border-t border-[#EAE5F0] px-4 py-3.5">
+                <Image
+                  src={cat.imageUrl}
+                  alt={cat.altHe}
+                  fill
+                  sizes="(max-width: 640px) 50vw, 25vw"
+                  className="object-contain object-center p-4 pb-12 transition-transform duration-300 group-hover:scale-105"
+                />
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#171321]/90 via-[#171321]/55 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-3.5 py-3 text-white">
                   <div className="text-start">
-                    <h3 className="text-sm font-bold text-[var(--sc-ink)] group-hover:text-[var(--sc-accent)] sm:text-base">
+                    <h3 className="text-sm font-bold leading-tight sm:text-base">
                       {cat.nameHe}
                     </h3>
-                    <p className="text-xs text-[var(--sc-ink-soft)]">
-                      {(() => {
-                        const count = PRODUCTS.filter(
-                          (p) => p.isActive && p.categorySlug === cat.slug
-                        ).length;
-                        return count === 1 ? "מוצר 1" : `${count} מוצרים`;
-                      })()}
+                    <p className="mt-0.5 text-[11px] text-slate-200">
+                      {count === 1 ? "מוצר 1" : `${count} מוצרים`}
                     </p>
                   </div>
                   <ArrowLeft
-                    className="h-4 w-4 shrink-0 text-[var(--sc-accent)] transition-transform duration-200 group-hover:-translate-x-1"
+                    className="h-4 w-4 shrink-0 text-white/90 transition-transform duration-200 group-hover:-translate-x-1"
                     aria-hidden="true"
                   />
                 </div>

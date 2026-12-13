@@ -39,7 +39,7 @@ export function AudienceMatcherSection() {
   return (
     <section
       data-sc-section
-      className="bg-[var(--sc-surface)] py-10 lg:py-14 border-b border-[#EAE5F0]"
+      className="bg-purple-50/35 py-10 lg:py-14 border-y border-purple-100"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 sc-reveal">
         {/* Unified Heading + Audience Filter Pills */}
@@ -47,7 +47,7 @@ export function AudienceMatcherSection() {
           <div className="flex items-end justify-between gap-4">
             <div className="text-start">
               <h2 className="text-2xl font-extrabold text-[var(--sc-ink)] sm:text-3xl">
-                מוצרים מובילים למיתוג
+                מוצרים מומלצים לפי קהל יעד
               </h2>
               <p className="mt-1 text-sm text-[var(--sc-ink-soft)] max-w-[56ch]">
                 בחירת הלקוחות העסקיים שלנו, זמינים למיתוג מהיר באישור גרפי מלא
