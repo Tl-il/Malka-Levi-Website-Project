@@ -35,7 +35,7 @@ export function HeroSection() {
       data-sc-section
       className="relative overflow-hidden bg-[var(--sc-canvas)] border-b border-[#EAE5F0]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Plane 3: Typography with localized scrim behind text */}
           <div className="lg:col-span-6 relative z-20">
@@ -91,11 +91,12 @@ export function HeroSection() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"
               />
+              <div className="pointer-events-none absolute inset-0 bg-[#4A1D6E]/12" aria-hidden="true" />
             </div>
 
             {/* Plane 2: Foreground overlapping product card */}
             <div
-              className="absolute -bottom-4 start-4 sm:start-6 lg:-start-6 z-10 w-[210px] sm:w-[250px] overflow-hidden rounded-2xl bg-[var(--sc-canvas)] p-2.5 sc-card-depth"
+              className="absolute -bottom-4 start-4 sm:start-6 lg:-start-6 z-10 w-[210px] sm:w-[250px] overflow-hidden rounded-2xl border border-purple-200 bg-white p-2.5 shadow-xl"
               style={{
                 transform: `translate3d(${(pointer.x * 14).toFixed(1)}px, ${(pointer.y * 14).toFixed(1)}px, 0)`,
                 transition: "transform 180ms ease-out",

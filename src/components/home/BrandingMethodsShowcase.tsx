@@ -20,7 +20,7 @@ interface BrandingMethod {
 const BRANDING_METHODS: BrandingMethod[] = [
   {
     id: "laser",
-    title: "חריטת לייזר מדויקת",
+    title: "חריטת לייזר",
     subtitle: "עמידות מוחלטת למתכת, עץ ונירוסטה",
     description:
       "הלייזר מסיר שכבה מיקרונית מפני השטח וחושף את המתכת שמתחת, כך שהלוגו לעולם לא מתקלף או דוהה גם בשטיפה יומיומית.",
@@ -32,7 +32,7 @@ const BRANDING_METHODS: BrandingMethod[] = [
   },
   {
     id: "dtf",
-    title: "הדפסת DTF ומשי צבעונית",
+    title: "הדפסת DTF ומשי",
     subtitle: "צבעוניות מלאה וחדות צילומית",
     description:
       "התאמה מושלמת ללוגואים מרובי צבעים, גרדיאנטים ופרטים עדינים על גבי תיקים, צידניות, טקסטיל ומוצרי כנסים.",
@@ -170,10 +170,9 @@ export function BrandingMethodsShowcase() {
         </div>
       </div>
 
-      {/* Desktop (>= 768px): Sticky Split-Stage with clip-path transition */}
-      <div className="hidden md:block min-h-[210vh]">
-        <div className="sticky top-16 flex min-h-[calc(100vh-4rem)] items-center py-12">
-          <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
+      {/* Desktop (>= 768px): Clean Split-Stage with instant tab switching */}
+      <div className="hidden md:block py-14 lg:py-20">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
             <div className="grid grid-cols-12 gap-10 items-center">
               {/* Right column (RTL start): Specs, min quantity, delivery time */}
               <div className="col-span-5 text-start">
@@ -181,7 +180,7 @@ export function BrandingMethodsShowcase() {
                   מהלוגו שלך למוצר ביד
                 </h2>
                 <p className="mt-3 text-base text-[var(--sc-ink-soft)] max-w-[50ch]">
-                  גלילה אחת חושפת את שלוש טכניקות המיתוג המרכזיות שלנו, עם התאמה מלאה לסוג החומר ולכמות.
+                  בחרו טכניקת מיתוג לצפייה בפרטים, בכמות המינימום ובזמן האספקה.
                 </p>
 
                 {/* Technique selector pills (also clickable for accessibility & reduced-motion) */}
@@ -195,7 +194,7 @@ export function BrandingMethodsShowcase() {
                         role="tab"
                         aria-selected={selected}
                         onClick={() => setActiveIndex(idx)}
-                        className={`min-h-[40px] rounded-full px-4 py-1.5 text-sm font-bold transition-transform duration-150 hover:-translate-y-0.5 ${
+                        className={`min-h-[40px] whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-bold transition-transform duration-150 hover:-translate-y-0.5 ${
                           selected
                             ? "bg-[var(--sc-accent)] text-[var(--sc-accent-ink)]"
                             : "border border-[#D8CFE4] bg-[var(--sc-surface)] text-[var(--sc-ink)]"
@@ -273,7 +272,6 @@ export function BrandingMethodsShowcase() {
             </div>
           </div>
         </div>
-      </div>
     </section>
   );
 }

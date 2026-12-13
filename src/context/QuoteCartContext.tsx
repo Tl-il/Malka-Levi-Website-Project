@@ -8,6 +8,8 @@ const STORAGE_KEY = "ml_quote_cart_v1";
 interface QuoteCartContextValue {
   items: QuoteCartItem[];
   totalItems: number;
+  lastAddedAt: number;
+  lastAddedProductName: string | null;
   addItem: (item: QuoteCartItem) => void;
   updateQuantity: (sku: string, quantity: number) => void;
   removeItem: (sku: string) => void;
@@ -19,6 +21,8 @@ const QuoteCartContext = createContext<QuoteCartContextValue | null>(null);
 export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<QuoteCartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [lastAddedAt, setLastAddedAt] = useState(0);
+  const [lastAddedProductName, setLastAddedProductName] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -55,6 +59,8 @@ export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, item];
     });
+    setLastAddedProductName(item.nameHe);
+    setLastAddedAt(Date.now());
   };
 
   const updateQuantity = (sku: string, quantity: number) => {
@@ -74,7 +80,16 @@ export function QuoteCartProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <QuoteCartContext.Provider
-      value={{ items, totalItems, addItem, updateQuantity, removeItem, clearCart }}
+      value={{
+        items,
+        totalItems,
+        lastAddedAt,
+        lastAddedProductName,
+        addItem,
+        updateQuantity,
+        removeItem,
+        clearCart,
+      }}
     >
       {children}
     </QuoteCartContext.Provider>

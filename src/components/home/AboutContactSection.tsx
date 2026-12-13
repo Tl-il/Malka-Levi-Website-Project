@@ -133,6 +133,21 @@ export function AboutContactSection() {
               </a>
             </li>
           </ul>
+
+          <div className="mt-6 space-y-2.5 rounded-2xl border border-purple-100 bg-[#FAFAFC] p-5">
+            <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-800">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1F7A4C]" aria-hidden="true" />
+              <span>אישור גרפי מלא לפני ייצור</span>
+            </div>
+            <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-800">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1F7A4C]" aria-hidden="true" />
+              <span>אספקה ארצית תוך 5-7 ימי עסקים</span>
+            </div>
+            <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-800">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1F7A4C]" aria-hidden="true" />
+              <span>ליווי אישי מראשון לציון</span>
+            </div>
+          </div>
         </div>
 
         {/* Contact Form Column */}
@@ -202,7 +217,7 @@ export function AboutContactSection() {
                     dir="ltr"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="052-8505065"
+                    placeholder="050-0000000"
                     aria-describedby="err-phone"
                     aria-invalid={Boolean(errors.phone)}
                     className="h-11 w-full rounded-lg border border-purple-200 bg-white px-3 text-end text-sm focus:border-[#4A1D6E] focus:outline-none"

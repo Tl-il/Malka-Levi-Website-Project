@@ -21,9 +21,9 @@ export default function HomePage() {
     <>
       <ScrollProgressObserver />
       <HeroSection />
+      <CategoriesGrid />
       <AudienceMatcherSection />
       <BrandingMethodsShowcase />
-      <CategoriesGrid />
       <AboutContactSection />
     </>
   );

@@ -5,6 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Plus, Eye, ArrowLeft, Check } from "lucide-react";
 import { PRODUCTS } from "@/data/catalog";
+import { useQuoteCart } from "@/context/QuoteCartContext";
+import type { Product } from "@/types";
 
 const AUDIENCE_PILLS = [
   "הכל",
@@ -17,16 +19,25 @@ const AUDIENCE_PILLS = [
 export function AudienceMatcherSection() {
   const [selectedAudience, setSelectedAudience] = useState<string>("הכל");
   const [addedSkus, setAddedSkus] = useState<Record<string, boolean>>({});
+  const { addItem } = useQuoteCart();
 
   const visibleProducts =
     selectedAudience === "הכל"
       ? PRODUCTS.filter((p) => p.isActive && p.isFeatured)
       : PRODUCTS.filter((p) => p.isActive && p.audienceTags.includes(selectedAudience));
 
-  const handleQuickAdd = (sku: string) => {
-    setAddedSkus((prev) => ({ ...prev, [sku]: true }));
+  const handleQuickAdd = (product: Product) => {
+    addItem({
+      productId: product.id,
+      slug: product.slug,
+      sku: product.sku,
+      nameHe: product.nameHe,
+      imageUrl: product.images[0]?.url || "",
+      quantity: product.minOrderQty,
+    });
+    setAddedSkus((prev) => ({ ...prev, [product.sku]: true }));
     setTimeout(() => {
-      setAddedSkus((prev) => ({ ...prev, [sku]: false }));
+      setAddedSkus((prev) => ({ ...prev, [product.sku]: false }));
     }, 1800);
   };
 
@@ -143,7 +154,7 @@ export function AudienceMatcherSection() {
                   <div className="mt-4 flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => handleQuickAdd(product.sku)}
+                      onClick={() => handleQuickAdd(product)}
                       className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-bold transition-colors ${
                         isAdded
                           ? "bg-[#168A43] text-white"
@@ -153,7 +164,7 @@ export function AudienceMatcherSection() {
                       {isAdded ? (
                         <>
                           <Check className="h-4 w-4" aria-hidden="true" />
-                          <span>נוסף להצעה</span>
+                          <span>נוסף לסל</span>
                         </>
                       ) : (
                         <>

@@ -29,46 +29,36 @@ export function CategoriesGrid() {
           </Link>
         </div>
 
-        {/* Asymmetric Grid: 2 large flagship categories + 6 compact categories */}
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-6">
-          {CATEGORY_CARDS.map((cat, idx) => {
-            const isFlagship = idx < 2;
+        {/* Uniform 4-column balanced grid */}
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          {CATEGORY_CARDS.map((cat) => {
             return (
               <Link
                 key={cat.slug}
                 href={`/catalog/${cat.slug}`}
-                className={`group flex flex-col overflow-hidden rounded-2xl bg-[var(--sc-canvas)] sc-card-depth transition-transform duration-200 hover:-translate-y-1 ${
-                  isFlagship ? "col-span-2 sm:col-span-1 lg:col-span-3" : "col-span-1 lg:col-span-2"
-                }`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#EAE5F0] bg-white sc-card-depth transition-transform duration-200 hover:-translate-y-1"
               >
-                <div
-                  className={`relative bg-white p-4 ${
-                    isFlagship ? "aspect-[16/10]" : "aspect-[4/3]"
-                  }`}
-                >
+                <div className="relative aspect-[4/3] bg-white p-4">
                   <Image
                     src={cat.imageUrl}
                     alt={cat.altHe}
                     fill
-                    sizes={
-                      isFlagship
-                        ? "(max-width: 640px) 100vw, 50vw"
-                        : "(max-width: 640px) 50vw, 33vw"
-                    }
+                    sizes="(max-width: 640px) 50vw, 25vw"
                     className="object-contain object-center p-4 transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex items-center justify-between border-t border-[#EAE5F0] px-4 py-3.5">
                   <div className="text-start">
-                    <h3
-                      className={`font-bold text-[var(--sc-ink)] group-hover:text-[var(--sc-accent)] ${
-                        isFlagship ? "text-base sm:text-lg" : "text-sm sm:text-base"
-                      }`}
-                    >
+                    <h3 className="text-sm font-bold text-[var(--sc-ink)] group-hover:text-[var(--sc-accent)] sm:text-base">
                       {cat.nameHe}
                     </h3>
                     <p className="text-xs text-[var(--sc-ink-soft)]">
-                      {PRODUCTS.filter((p) => p.isActive && p.categorySlug === cat.slug).length} מוצרים
+                      {(() => {
+                        const count = PRODUCTS.filter(
+                          (p) => p.isActive && p.categorySlug === cat.slug
+                        ).length;
+                        return count === 1 ? "מוצר 1" : `${count} מוצרים`;
+                      })()}
                     </p>
                   </div>
                   <ArrowLeft
