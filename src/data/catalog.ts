@@ -38,6 +38,7 @@ function cleanProductTitle(raw: string): string {
   return raw
     .replace(/\b(?:TX|HP|OF|EL|KC|BG|CL|MG)\d{3,5}\b/gi, "")
     .replace(/\bT-BONE\s*\d+\b/gi, "")
+    .replace(/\(\s*\)/g, "")
     .replace(/\s{2,}/g, " ")
     .replace(/^[\s\-–|]+|[\s\-–|]+$/g, "")
     .trim();
@@ -65,7 +66,7 @@ const ALL_GENERATED_PRODUCTS: Product[] = (() => {
       categorySlug: item.categorySlug,
       shortDescriptionHe: `${cleanName} — מוצר מיתוג מקטגוריית ${catNameHe} מבית מלכה לוי, זמין עם הדפסת לוגו לעסקים וארגונים.`,
       descriptionHe: `מוצר פרסום ומיתוג מקצועי מקטגוריית ${catNameHe} מבית מלכה לוי. כולל אישור גרפי לפני ייצור ואספקה לכל הארץ.`,
-      images: [{ url: item.imageUrl, altHe: item.nameHe, isPrimary: true }],
+      images: [{ url: item.imageUrl, altHe: cleanName, isPrimary: true }],
       colors: [
         { nameHe: "שחור", hex: "#171321" },
         { nameHe: "סגול מותג", hex: "#4A1D6E" },

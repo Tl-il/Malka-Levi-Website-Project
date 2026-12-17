@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Plus, Eye, Check } from "lucide-react";
 import type { Product } from "@/types";
+import { BRANDING_METHOD_LABELS } from "@/data/catalog";
 import { ProductLightbox } from "./ProductLightbox";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 
@@ -61,7 +62,7 @@ export function ProductCard({ product }: ProductCardProps) {
             ))}
             {product.brandingMethods && product.brandingMethods.length > 0 && (
               <span className="ms-auto text-xs font-medium text-slate-700">
-                {product.brandingMethods[0]}
+                {BRANDING_METHOD_LABELS[product.brandingMethods[0]] ?? product.brandingMethods[0]}
               </span>
             )}
           </div>

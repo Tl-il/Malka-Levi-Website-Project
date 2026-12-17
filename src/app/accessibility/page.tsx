@@ -9,6 +9,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     url: "/accessibility",
+    images: [
+      {
+        url: "/images/brand/hero-office.webp",
+        width: 1200,
+        height: 630,
+        alt: SITE_CONFIG.businessNameHe,
+      },
+    ],
   },
 };
 

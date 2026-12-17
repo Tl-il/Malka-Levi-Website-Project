@@ -49,6 +49,13 @@ const nextConfig: NextConfig = {
       { source: "/blog/:path*", destination: "/", permanent: true },
       { source: "/post/:path*", destination: "/", permanent: true },
       { source: "/posts/:path*", destination: "/", permanent: true },
+      { source: "/feed", destination: "/", permanent: true },
+      { source: "/feed/:path*", destination: "/", permanent: true },
+      { source: "/rss", destination: "/", permanent: true },
+      { source: "/rss.xml", destination: "/", permanent: true },
+      { source: "/category/:path*", destination: "/", permanent: true },
+      { source: "/tag/:path*", destination: "/", permanent: true },
+      { source: "/author/:path*", destination: "/", permanent: true },
     ];
   },
 };

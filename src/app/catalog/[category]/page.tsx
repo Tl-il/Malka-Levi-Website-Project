@@ -31,6 +31,14 @@ export async function generateMetadata({
     },
     openGraph: {
       url: `/catalog/${cat.slug}`,
+      images: [
+        {
+          url: "/images/brand/hero-office.webp",
+          width: 1200,
+          height: 630,
+          alt: cat.h1He,
+        },
+      ],
     },
   };
 }
