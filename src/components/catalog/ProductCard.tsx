@@ -59,9 +59,11 @@ export function ProductCard({ product }: ProductCardProps) {
                 style={{ backgroundColor: color.hex }}
               />
             ))}
-            <span className="ms-auto text-xs font-medium text-slate-700">
-              מינימום {product.minOrderQty} יח׳
-            </span>
+            {product.brandingMethods && product.brandingMethods.length > 0 && (
+              <span className="ms-auto text-xs font-medium text-slate-700">
+                {product.brandingMethods[0]}
+              </span>
+            )}
           </div>
 
           <h2 className="flex-1 text-base font-bold leading-snug text-[#171321]">

@@ -34,6 +34,15 @@ const CATEGORY_BRANDING_METHODS: Record<string, BrandingMethod[]> = {
   "misc-gifts": ["laser_engraving", "uv_print", "screen_print"],
 };
 
+function cleanProductTitle(raw: string): string {
+  return raw
+    .replace(/\b(?:TX|HP|OF|EL|KC|BG|CL|MG)\d{3,5}\b/gi, "")
+    .replace(/\bT-BONE\s*\d+\b/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[\s\-–|]+|[\s\-–|]+$/g, "")
+    .trim();
+}
+
 const ALL_GENERATED_PRODUCTS: Product[] = (() => {
   const map = new Map<string, Product>();
   const featuredCategories = new Set<string>();
@@ -47,13 +56,14 @@ const ALL_GENERATED_PRODUCTS: Product[] = (() => {
     const isFeatured = isActive && !featuredCategories.has(item.categorySlug);
     if (isFeatured) featuredCategories.add(item.categorySlug);
     const slug = `${item.categorySlug}-${sku.toLowerCase()}`;
+    const cleanName = cleanProductTitle(item.nameHe);
     map.set(sku, {
       id: `mig-${sku}`,
       slug,
       sku,
-      nameHe: item.nameHe,
+      nameHe: cleanName,
       categorySlug: item.categorySlug,
-      shortDescriptionHe: `מוצר פרסום איכותי מקטגוריית ${catNameHe} המתאים למיתוג לוגו עסקי.`,
+      shortDescriptionHe: `${cleanName} — מוצר מיתוג מקטגוריית ${catNameHe} מבית מלכה לוי, זמין עם הדפסת לוגו לעסקים וארגונים.`,
       descriptionHe: `מוצר פרסום ומיתוג מקצועי מקטגוריית ${catNameHe} מבית מלכה לוי. כולל אישור גרפי לפני ייצור ואספקה לכל הארץ.`,
       images: [{ url: item.imageUrl, altHe: item.nameHe, isPrimary: true }],
       colors: [

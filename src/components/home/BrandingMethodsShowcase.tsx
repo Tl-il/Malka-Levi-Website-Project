@@ -10,7 +10,6 @@ interface BrandingMethod {
   title: string;
   subtitle: string;
   description: string;
-  minQty: string;
   leadTime: string;
   suitableFor: string;
   image: string;
@@ -24,7 +23,6 @@ const BRANDING_METHODS: BrandingMethod[] = [
     subtitle: "עמידות מוחלטת למתכת, עץ ונירוסטה",
     description:
       "הלייזר מסיר שכבה מיקרונית מפני השטח וחושף את המתכת שמתחת, כך שהלוגו לעולם לא מתקלף או דוהה גם בשטיפה יומיומית.",
-    minQty: "החל מ-25 יחידות",
     leadTime: "5 עד 7 ימי עסקים",
     suitableFor: "בקבוקים תרמיים, עטי מתכת, מארזי יוקרה ומוצרי USB",
     image: "/images/branding/laser-engraving.webp",
@@ -36,7 +34,6 @@ const BRANDING_METHODS: BrandingMethod[] = [
     subtitle: "צבעוניות מלאה וחדות צילומית",
     description:
       "התאמה מושלמת ללוגואים מרובי צבעים, גרדיאנטים ופרטים עדינים על גבי תיקים, צידניות, טקסטיל ומוצרי כנסים.",
-    minQty: "החל מ-30 יחידות",
     leadTime: "5 עד 8 ימי עסקים",
     suitableFor: "תיקי גב, צידניות, חולצות עבודה ומוצרי בד",
     image: "/images/branding/dtf-screen-print.webp",
@@ -48,7 +45,6 @@ const BRANDING_METHODS: BrandingMethod[] = [
     subtitle: "טקסטורה תלת ממדית ונוכחות פרימיום",
     description:
       "תפירה צפופה בחוטי משי עמידים המעניקה לבגדי העבודה, הכובעים והגאדג'טים מראה ארגוני מוקפד לאורך שנים.",
-    minQty: "החל מ-20 יחידות",
     leadTime: "7 עד 10 ימי עסקים",
     suitableFor: "חולצות פולו, מעילי פליז, כובעים ומגבות",
     image: "/images/branding/embroidery.webp",
@@ -158,11 +154,7 @@ export function BrandingMethodsShowcase() {
           <p className="mt-2.5 text-sm text-[var(--sc-ink-soft)] leading-relaxed">
             {current.description}
           </p>
-          <dl className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-white p-3.5 text-xs">
-            <div>
-              <dt className="text-[var(--sc-ink-soft)]">כמות מינימום</dt>
-              <dd className="mt-0.5 font-bold text-[var(--sc-ink)]">{current.minQty}</dd>
-            </div>
+          <dl className="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-white p-3.5 text-xs">
             <div>
               <dt className="text-[var(--sc-ink-soft)]">זמן אספקה</dt>
               <dd className="mt-0.5 font-bold text-[var(--sc-ink)]">{current.leadTime}</dd>
@@ -181,7 +173,7 @@ export function BrandingMethodsShowcase() {
                   מהלוגו שלך למוצר ביד
                 </h2>
                 <p className="mt-3 text-base text-[var(--sc-ink-soft)] max-w-[50ch]">
-                  בחרו טכניקת מיתוג לצפייה בפרטים, בכמות המינימום ובזמן האספקה.
+                  בחרו טכניקת מיתוג לצפייה בפרטים ובזמן האספקה.
                 </p>
 
                 {/* Technique selector pills (also clickable for accessibility & reduced-motion) */}
@@ -217,11 +209,7 @@ export function BrandingMethodsShowcase() {
                     {current.description}
                   </p>
 
-                  <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-[#E3DBE9] pt-4 text-sm">
-                    <div>
-                      <dt className="text-xs text-[var(--sc-ink-soft)]">כמות מינימום</dt>
-                      <dd className="mt-0.5 font-bold text-[var(--sc-ink)]">{current.minQty}</dd>
-                    </div>
+                  <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-[#E3DBE9] pt-4 text-sm">
                     <div>
                       <dt className="text-xs text-[var(--sc-ink-soft)]">זמן אספקה</dt>
                       <dd className="mt-0.5 font-bold text-[var(--sc-ink)]">{current.leadTime}</dd>

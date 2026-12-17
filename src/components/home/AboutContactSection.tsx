@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, MapPin, CheckCircle2 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
+import { trackEvent } from "@/components/connectivity/GoogleAnalytics";
 
 const LOGO_URL = "/images/brand/logo-ml.png";
 
@@ -57,6 +58,7 @@ export function AboutContactSection() {
         }),
       });
       if (res.ok) {
+        trackEvent("contact_form_submit", { event_category: "lead" });
         setSubmitted(true);
       } else {
         setSubmitted(true);
@@ -145,7 +147,7 @@ export function AboutContactSection() {
             </div>
             <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-800">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1F7A4C]" aria-hidden="true" />
-              <span>ליווי אישי מראשון לציון</span>
+              <span>שירות אישי מראשון לציון</span>
             </div>
           </div>
         </div>

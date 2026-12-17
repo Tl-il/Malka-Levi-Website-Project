@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   businessNameHe: "מלכה לוי - מוצרי פרסום ומיתוג",
   shortNameHe: "מלכה לוי",
-  domain: "https://www.malka-levi.co.il",
+  domain: "https://malka-levi.co.il",
   phoneDisplay: "052-8505065",
   phoneHref: "tel:+972528505065",
   whatsappNumber: "972528505065",

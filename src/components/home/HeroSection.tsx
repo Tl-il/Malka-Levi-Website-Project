@@ -100,7 +100,7 @@ export function HeroSection() {
               </h1>
               <p className="text-base sm:text-lg text-[var(--sc-ink-soft)] leading-relaxed max-w-[58ch] mb-8">
                 מעל 20 שנות ניסיון במיתוג לעסקים, ארגונים, ועדי עובדים וקבלנים. בקבוקים תרמיים,
-                טקסטיל, תיקים, צידניות, מוצרי USB ומתנות חג עם הלוגו שלכם, בליווי אישי מהדוגמה ועד האספקה.
+                טקסטיל, תיקים, צידניות, מוצרי USB ומתנות חג עם הלוגו שלכם, בטיפול אישי מהדוגמה ועד האספקה.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5">

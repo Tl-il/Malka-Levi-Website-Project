@@ -4,6 +4,12 @@ import { SITE_CONFIG } from "@/data/site-config";
 export const metadata: Metadata = {
   title: "הצהרת נגישות",
   description: `הצהרת נגישות של אתר ${SITE_CONFIG.businessNameHe} בהתאם לתקן ישראלי ת״י 5568 ו-WCAG 2.1 ברמה AA.`,
+  alternates: {
+    canonical: "/accessibility",
+  },
+  openGraph: {
+    url: "/accessibility",
+  },
 };
 
 export default function AccessibilityPage() {

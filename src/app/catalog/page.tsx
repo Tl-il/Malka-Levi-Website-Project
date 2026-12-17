@@ -8,6 +8,12 @@ export const metadata: Metadata = {
   title: "קטלוג מוצרי פרסום ומתנות ממותגות",
   description:
     "קטלוג מוצרי הפרסום המלא של מלכה לוי: בקבוקים, טקסטיל, תיקים, צידניות, אביזרי משרד, מוצרי USB ומתנות חג לעסקים.",
+  alternates: {
+    canonical: "/catalog",
+  },
+  openGraph: {
+    url: "/catalog",
+  },
 };
 
 export default async function CatalogPage({

@@ -4,6 +4,12 @@ import { SITE_CONFIG } from "@/data/site-config";
 export const metadata: Metadata = {
   title: "מדיניות פרטיות",
   description: `מדיניות הפרטיות של ${SITE_CONFIG.businessNameHe} בהתאם לחוק הגנת הפרטיות (תיקון 13).`,
+  alternates: {
+    canonical: "/privacy-policy",
+  },
+  openGraph: {
+    url: "/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

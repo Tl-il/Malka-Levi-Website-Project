@@ -4,6 +4,12 @@ import { SITE_CONFIG } from "@/data/site-config";
 export const metadata: Metadata = {
   title: "תקנון ותנאי שימוש",
   description: `תקנון ותנאי שימוש באתר ${SITE_CONFIG.businessNameHe}.`,
+  alternates: {
+    canonical: "/terms",
+  },
+  openGraph: {
+    url: "/terms",
+  },
 };
 
 export default function TermsPage() {

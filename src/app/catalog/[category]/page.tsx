@@ -29,6 +29,9 @@ export async function generateMetadata({
     alternates: {
       canonical: `/catalog/${cat.slug}`,
     },
+    openGraph: {
+      url: `/catalog/${cat.slug}`,
+    },
   };
 }
 

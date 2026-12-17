@@ -151,7 +151,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
           {/* Quantity Stepper */}
           <div>
             <p className="mb-1.5 text-xs font-bold text-[#171321]">
-              כמות להצעת מחיר (מינימום {product.minOrderQty} יח׳)
+              כמות להצעת מחיר
             </p>
             <div className="inline-flex items-center rounded-lg border border-purple-200 bg-white">
               <button

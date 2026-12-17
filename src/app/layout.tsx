@@ -9,6 +9,7 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { QuoteCartProvider } from "@/context/QuoteCartContext";
 import { AccessibilityToolbar } from "@/components/accessibility/AccessibilityToolbar";
 import { CookieConsentBanner } from "@/components/connectivity/CookieConsentBanner";
+import { GoogleAnalytics } from "@/components/connectivity/GoogleAnalytics";
 
 const heebo = Heebo({
   subsets: ["hebrew", "latin"],
@@ -105,6 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <MobileBottomBar />
           <AccessibilityToolbar />
           <CookieConsentBanner />
+          <GoogleAnalytics />
         </QuoteCartProvider>
         <div className="hidden md:block">
           <WhatsAppFloat />

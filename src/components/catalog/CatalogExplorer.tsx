@@ -162,7 +162,6 @@ export function CatalogExplorer({
             >
               <option value="default">מיון: מומלצים</option>
               <option value="name_asc">שם: א-ת</option>
-              <option value="min_qty">כמות מינימום</option>
             </select>
           </div>
         </div>

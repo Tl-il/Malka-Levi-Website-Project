@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Trash2, Plus, Minus, MessageCircle, Send, Upload, CheckCircle2 } from "lucide-react";
 import { useQuoteCart } from "@/context/QuoteCartContext";
+import { trackEvent } from "@/components/connectivity/GoogleAnalytics";
 import { BRANDING_METHOD_LABELS } from "@/data/catalog";
 import { SITE_CONFIG } from "@/data/site-config";
 
@@ -88,6 +89,10 @@ export default function QuotePage() {
         }),
       });
       if (res.ok) {
+        trackEvent("quote_form_submit", {
+          event_category: "lead",
+          items_count: items.length,
+        });
         clearCart();
         setSubmitted(true);
       }
@@ -105,7 +110,7 @@ export default function QuotePage() {
             בקשת הצעת המחיר נשלחה בהצלחה!
           </h1>
           <p className="mt-2 text-sm text-emerald-800">
-            נחזור אליכם בהקדם עם הצעה מסודרת והדמיה גרפית.
+            נחזור אליכם בהקדם עם הצעה מסודרת ואישור גרפי לפני ייצור.
           </p>
           <Link
             href="/catalog"

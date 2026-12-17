@@ -33,6 +33,7 @@ export async function generateMetadata({
       canonical: `/product/${product.slug}`,
     },
     openGraph: {
+      url: `/product/${product.slug}`,
       title,
       description,
       images: primaryImage
