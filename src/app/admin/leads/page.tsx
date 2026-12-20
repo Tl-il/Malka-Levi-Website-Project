@@ -139,7 +139,15 @@ export default function AdminLeadsPage() {
                       {lead.type === "quote" ? "בקשת הצעת מחיר" : "צור קשר"}
                     </span>
                     <span className="text-xs text-slate-500">
-                      {new Date(lead.created_at).toLocaleString("he-IL")}
+                      {new Intl.DateTimeFormat("he-IL", {
+                        timeZone: "Asia/Jerusalem",
+                        weekday: "long",
+                        year: "numeric",
+                        month: "2-digit",
+                        day: "2-digit",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      }).format(new Date(lead.created_at))}
                     </span>
                   </div>
                   <h2 className="mt-2 text-lg font-bold text-[#171321]">

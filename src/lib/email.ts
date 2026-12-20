@@ -29,9 +29,20 @@ export async function dispatchLeadNotifications(payload: LeadEmailPayload) {
           .join("")}</ul>`
       : "";
 
+  const formattedDateTime = new Intl.DateTimeFormat("he-IL", {
+    timeZone: "Asia/Jerusalem",
+    weekday: "long",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date());
+
   const html = `
     <div dir="rtl" style="font-family: Arial, sans-serif; color: #171321; line-height: 1.6;">
       <h2 style="color: #4A1D6E;">${subject}</h2>
+      <p><strong>תאריך ושעה:</strong> ${formattedDateTime}</p>
       <p><strong>שם מלא:</strong> ${payload.fullName}</p>
       ${payload.companyName ? `<p><strong>חברה / ארגון:</strong> ${payload.companyName}</p>` : ""}
       <p><strong>טלפון:</strong> ${payload.phone}</p>
