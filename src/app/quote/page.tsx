@@ -278,7 +278,7 @@ export default function QuotePage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold">צירוף לוגו (אופציונלי — SVG, PDF, PNG, JPG עד 10MB)</label>
+              <label className="mb-1 block text-xs font-bold">צירוף לוגו (אופציונלי - SVG, PDF, PNG, JPG עד 10MB)</label>
               <label className="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-purple-300 bg-[#F7F4FA] px-3 text-xs font-semibold text-[#4A1D6E]">
                 <Upload className="h-4 w-4" aria-hidden="true" />
                 <span>{logoFileName || "בחר קובץ לוגו"}</span>

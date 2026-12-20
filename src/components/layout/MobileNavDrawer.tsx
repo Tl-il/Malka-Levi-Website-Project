@@ -34,7 +34,7 @@ export function MobileNavDrawer({ currentPath }: MobileNavDrawerProps) {
         >
           <div className="flex items-center justify-between border-b border-purple-100 px-4 py-3">
             <Dialog.Title className="text-base font-bold text-[#4A1D6E]">
-              {SITE_CONFIG.shortNameHe} — תפריט
+              {SITE_CONFIG.shortNameHe} - תפריט
             </Dialog.Title>
             <Dialog.Close asChild>
               <button

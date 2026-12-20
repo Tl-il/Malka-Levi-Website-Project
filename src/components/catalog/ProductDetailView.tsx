@@ -186,7 +186,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
                 className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#168A43] px-6 text-sm font-bold text-white transition-colors hover:bg-[#127337]"
               >
                 <Check className="h-5 w-5" aria-hidden="true" />
-                <span>בסל ההצעה ({cartItem.quantity} יח׳) — לצפייה בסל</span>
+                <span>בסל ההצעה ({cartItem.quantity} יח׳) - לצפייה בסל</span>
               </Link>
             ) : (
               <button

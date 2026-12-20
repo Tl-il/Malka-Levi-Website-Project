@@ -33,37 +33,7 @@ export default function AdminLeadsPage() {
   useEffect(() => {
     async function load() {
       if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
-        setLeads([
-          {
-            id: "mock-lead-1",
-            type: "quote",
-            full_name: "דנה כהן",
-            company_name: "טק-סולושנס בע״מ",
-            phone: "054-1234567",
-            email: "dana@techsolutions.co.il",
-            message: "נשמח להצעת מחיר כולל חריטת לייזר על הבקבוקים.",
-            items_json: [
-              { sku: "HP0042", nameHe: "בקבוק תרמי נירוסטה בולט 500 מ״ל", quantity: 100 },
-              { sku: "OF0001", nameHe: "מחברת מנהלים A5 כריכה קשה + עט", quantity: 100 },
-            ],
-            logo_file_path: null,
-            status: "new",
-            created_at: new Date().toISOString(),
-          },
-          {
-            id: "mock-lead-2",
-            type: "contact",
-            full_name: "אבי לוי",
-            company_name: "ועד עובדים צפון",
-            phone: "052-7654321",
-            email: null,
-            message: "מתעניינים במארזי מתנה לחג ל-250 עובדים.",
-            items_json: [],
-            logo_file_path: null,
-            status: "in_progress",
-            created_at: new Date(Date.now() - 86400000).toISOString(),
-          },
-        ]);
+        setLeads([]);
         setLoading(false);
         return;
       }
@@ -159,7 +129,7 @@ export default function AdminLeadsPage() {
                   </div>
                   <h2 className="mt-2 text-lg font-bold text-[#171321]">
                     {lead.full_name}
-                    {lead.company_name ? ` — ${lead.company_name}` : ""}
+                    {lead.company_name ? ` - ${lead.company_name}` : ""}
                   </h2>
                   <div className="mt-1 flex flex-wrap gap-4 text-sm text-slate-600">
                     {lead.phone && (
@@ -227,7 +197,7 @@ export default function AdminLeadsPage() {
                   <ul className="space-y-1 text-sm">
                     {lead.items_json.map((item, idx) => (
                       <li key={idx}>
-                        • <span className="font-mono font-bold">{item.sku}</span> — {item.nameHe} (כמות: {item.quantity})
+                        • <span className="font-mono font-bold">{item.sku}</span> - {item.nameHe} (כמות: {item.quantity})
                       </li>
                     ))}
                   </ul>

@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { SITE_CONFIG } from "@/data/site-config";
+import { getEnvVar } from "./env";
 
 interface LeadEmailPayload {
   type: "contact" | "quote";
@@ -13,19 +14,19 @@ interface LeadEmailPayload {
 }
 
 export async function dispatchLeadNotifications(payload: LeadEmailPayload) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.LEADS_TO_EMAIL || SITE_CONFIG.email;
-  const webhookUrl = process.env.CRM_WEBHOOK_URL;
+  const apiKey = await getEnvVar("RESEND_API_KEY");
+  const toEmail = (await getEnvVar("LEADS_TO_EMAIL")) || SITE_CONFIG.email;
+  const webhookUrl = await getEnvVar("CRM_WEBHOOK_URL");
 
   const subject =
     payload.type === "quote"
-      ? `בקשת הצעת מחיר חדשה מהאתר — ${payload.fullName}`
-      : `פנייה חדשה מטופס צור קשר — ${payload.fullName}`;
+      ? `בקשת הצעת מחיר חדשה מהאתר - ${payload.fullName}`
+      : `פנייה חדשה מטופס צור קשר - ${payload.fullName}`;
 
   const itemsHtml =
     payload.items && payload.items.length > 0
       ? `<h3>מוצרים מבוקשים:</h3><ul>${payload.items
-          .map((i) => `<li><strong>${i.sku}</strong> — ${i.nameHe} (כמות: ${i.quantity})</li>`)
+          .map((i) => `<li><strong>${i.sku}</strong> - ${i.nameHe} (כמות: ${i.quantity})</li>`)
           .join("")}</ul>`
       : "";
 
@@ -67,7 +68,7 @@ export async function dispatchLeadNotifications(payload: LeadEmailPayload) {
         await resend.emails.send({
           from: "מלכה לוי מוצרי פרסום <leads@malka-levi.co.il>",
           to: [payload.email],
-          subject: "פנייתך התקבלה — מלכה לוי מוצרי פרסום ומיתוג",
+          subject: "פנייתך התקבלה - מלכה לוי מוצרי פרסום ומיתוג",
           html: `
             <div dir="rtl" style="font-family: Arial, sans-serif; color: #171321; line-height: 1.6;">
               <h2 style="color: #4A1D6E;">שלום ${payload.fullName},</h2>
