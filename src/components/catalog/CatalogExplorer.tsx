@@ -103,7 +103,7 @@ export function CatalogExplorer({
                 setQuery(e.target.value);
                 setVisibleCount(PAGE_SIZE);
               }}
-              placeholder="חיפוש מיידי לפי שם מוצר או מק״ט (למשל ML-USB-01)..."
+              placeholder="חיפוש מיידי לפי שם מוצר..."
               aria-label="חיפוש בקטלוג"
               className="h-11 w-full rounded-lg border border-purple-200 bg-[#F7F4FA]/50 ps-10 pe-3 text-sm text-[#171321] focus:border-[#4A1D6E] focus:bg-white focus:outline-none"
             />

@@ -45,7 +45,7 @@ export function ProductLightbox({
 
   const productUrl = `${SITE_CONFIG.domain}/product/${product.slug}`;
   const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(
-    `${product.nameHe} (${product.sku}) - ${productUrl}`
+    `${product.nameHe} - ${productUrl}`
   )}`;
   const mailShareUrl = `mailto:?subject=${encodeURIComponent(
     `${product.nameHe} | ${SITE_CONFIG.shortNameHe}`
@@ -75,9 +75,6 @@ export function ProductLightbox({
               <Dialog.Title className="text-base font-bold text-[#171321] sm:text-lg">
                 {product.nameHe}
               </Dialog.Title>
-              <Dialog.Description className="font-mono text-xs font-bold text-[#4A1D6E]">
-                מק״ט: {product.sku}
-              </Dialog.Description>
             </div>
             <Dialog.Close asChild>
               <button

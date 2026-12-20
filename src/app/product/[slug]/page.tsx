@@ -21,8 +21,12 @@ export async function generateMetadata({
 
   const cat = getCategoryBySlug(product.categorySlug);
   const categoryLabel = cat ? ` | ${cat.nameHe}` : "";
-  const title = `${product.nameHe} (מק״ט ${product.sku})${categoryLabel}`;
-  const description = `${product.shortDescriptionHe} זמין למיתוג עם לוגו החברה לעסקים וארגונים. בקשו הצעת מחיר מהירה.`;
+  const title = `${product.nameHe}${categoryLabel}`;
+  const rawDescription = `${product.nameHe} מבית מלכה לוי, מתאים למיתוג עם לוגו לעסקים וארגונים מקטגוריית ${cat?.nameHe || "מוצרי פרסום"}. בקשו הצעת מחיר מהירה.`;
+  const description =
+    rawDescription.length > 155
+      ? `${rawDescription.slice(0, 152).trimEnd()}...`
+      : rawDescription;
 
   const primaryImage = product.images[0]?.url;
 

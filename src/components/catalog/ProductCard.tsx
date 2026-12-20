@@ -45,9 +45,6 @@ export function ProductCard({ product }: ProductCardProps) {
               />
             </Link>
           )}
-          <span className="absolute top-3 start-3 rounded-md bg-[#F7F4FA] px-2 py-0.5 font-mono text-xs font-bold text-[#4A1D6E]">
-            {product.sku}
-          </span>
         </div>
 
         <div className="flex flex-1 flex-col border-t border-purple-50 p-4">

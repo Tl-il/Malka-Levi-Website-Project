@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/data/site-config";
 export const metadata: Metadata = {
   title: "צור קשר",
   description:
-    "מוקד יצירת קשר מהירה עם מלכה לוי מוצרי פרסום ומיתוג — טלפון 052-8505065, וואטסאפ, דוא״ל וטופס הצעת מחיר.",
+    "מוקד יצירת קשר מהירה עם מלכה לוי מוצרי פרסום ומיתוג - טלפון 052-8505065, וואטסאפ, דוא״ל וטופס הצעת מחיר.",
   alternates: {
     canonical: "/contact",
   },

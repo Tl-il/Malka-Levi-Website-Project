@@ -26,7 +26,7 @@ export default function QuotePage() {
 
   const buildWhatsAppUrl = () => {
     const lines = items.map(
-      (i) => `• ${i.nameHe} (מק״ט ${i.sku}) — כמות: ${i.quantity} יח׳`
+      (i) => `• ${i.nameHe}`
     );
     const text = `שלום מלכה לוי, אשמח לקבל הצעת מחיר עבור המוצרים הבאים:\n${lines.join("\n")}${
       fullName ? `\n\nשם: ${fullName}` : ""

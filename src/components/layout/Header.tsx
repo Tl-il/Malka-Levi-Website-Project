@@ -177,7 +177,7 @@ export function Header() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="חפש מוצר או מק״ט (למשל ML-USB-01)..."
+                placeholder="חפש מוצר בקטלוג..."
                 aria-label="חיפוש מוצר או מק״ט"
                 autoFocus
                 className="h-11 flex-1 rounded-lg border border-purple-200 bg-white px-3 text-sm text-[#171321] placeholder:text-slate-500 focus:border-[#4A1D6E] focus:outline-none"

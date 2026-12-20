@@ -27,7 +27,7 @@ export function buildQuoteCartWhatsAppUrl(items: QuoteCartItem[], companyName?: 
     ...items.map((item, idx) => {
       const method = item.brandingMethod ? ` | מיתוג: ${BRANDING_LABELS_HE[item.brandingMethod]}` : "";
       const color = item.selectedColorHe ? ` | צבע: ${item.selectedColorHe}` : "";
-      return `${idx + 1}. ${item.nameHe} (מק"ט: ${item.sku}) - כמות: ${item.quantity}${color}${method}`;
+      return `${idx + 1}. ${item.nameHe}${color}${method}`;
     }),
   ];
   return buildWhatsAppUrl(lines.join("\n"));

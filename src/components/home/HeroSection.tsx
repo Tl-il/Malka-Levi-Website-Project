@@ -153,7 +153,7 @@ export function HeroSection() {
                         {activeSlide.subtitle}
                       </p>
                     </Link>
-                    <div className="mt-2 flex items-center gap-1.5" role="group" aria-label="בחירת מוצר דגל">
+                    <div className="mt-1 flex items-center gap-1" role="group" aria-label="בחירת מוצר דגל">
                       {HERO_SLIDES.map((s, idx) => (
                         <button
                           key={s.href}
@@ -161,10 +161,14 @@ export function HeroSection() {
                           onClick={() => setSlideIndex(idx)}
                           aria-label={`הצג ${s.title}`}
                           aria-pressed={idx === slideIndex}
-                          className={`h-2 rounded-full transition-all ${
-                            idx === slideIndex ? "w-5 bg-[#4A1D6E]" : "w-2 bg-purple-200"
-                          }`}
-                        />
+                          className="inline-flex min-h-[36px] min-w-[28px] items-center justify-center"
+                        >
+                          <span
+                            className={`h-2 rounded-full transition-all ${
+                              idx === slideIndex ? "w-5 bg-[#4A1D6E]" : "w-2 bg-purple-300"
+                            }`}
+                          />
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -223,7 +227,7 @@ export function HeroSection() {
                   <p className="text-xs text-slate-700 mt-0.5">{activeSlide.subtitle}</p>
                 </div>
               </Link>
-              <div className="mt-1.5 flex items-center justify-center gap-1.5 pb-1" role="group" aria-label="בחירת מוצר דגל">
+              <div className="mt-1 flex items-center justify-center gap-1 pb-1" role="group" aria-label="בחירת מוצר דגל">
                 {HERO_SLIDES.map((s, idx) => (
                   <button
                     key={s.href}
@@ -231,10 +235,14 @@ export function HeroSection() {
                     onClick={() => setSlideIndex(idx)}
                     aria-label={`הצג ${s.title}`}
                     aria-pressed={idx === slideIndex}
-                    className={`h-2 rounded-full transition-all ${
-                      idx === slideIndex ? "w-5 bg-[#4A1D6E]" : "w-2 bg-purple-200 hover:bg-purple-300"
-                    }`}
-                  />
+                    className="inline-flex min-h-[36px] min-w-[28px] items-center justify-center"
+                  >
+                    <span
+                      className={`h-2 rounded-full transition-all ${
+                        idx === slideIndex ? "w-5 bg-[#4A1D6E]" : "w-2 bg-purple-300 hover:bg-purple-400"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>

@@ -27,7 +27,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
   const cartItem = items.find((i) => i.productId === product.id);
 
   const primaryImg = product.images[0];
-  const whatsappText = `שלום מלכה לוי, אשמח להצעת מחיר עבור: ${product.nameHe} (מק״ט ${product.sku}), כמות: ${quantity} יח׳${
+  const whatsappText = `שלום מלכה לוי, אשמח להצעת מחיר עבור: ${product.nameHe}${
     selectedColor ? `, צבע: ${selectedColor}` : ""
   }${selectedMethod ? `, שיטת מיתוג: ${BRANDING_METHOD_LABELS[selectedMethod]}` : ""}.`;
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
@@ -77,9 +77,6 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
         {/* Product Info & Quote Controls */}
         <div className="space-y-5 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-[#F7F4FA] px-3 py-1 font-mono text-xs font-bold text-[#4A1D6E]">
-              מק״ט: {product.sku}
-            </span>
             <span className="rounded-md bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
               אספקה: {product.leadTimeDaysHe}
             </span>

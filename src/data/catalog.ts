@@ -64,7 +64,7 @@ const ALL_GENERATED_PRODUCTS: Product[] = (() => {
       sku,
       nameHe: cleanName,
       categorySlug: item.categorySlug,
-      shortDescriptionHe: `${cleanName} — מוצר מיתוג מקטגוריית ${catNameHe} מבית מלכה לוי, זמין עם הדפסת לוגו לעסקים וארגונים.`,
+      shortDescriptionHe: `${cleanName}, מוצר מיתוג מקטגוריית ${catNameHe} מבית מלכה לוי, זמין עם הדפסת לוגו לעסקים וארגונים.`,
       descriptionHe: `מוצר פרסום ומיתוג מקצועי מקטגוריית ${catNameHe} מבית מלכה לוי. כולל אישור גרפי לפני ייצור ואספקה לכל הארץ.`,
       images: [{ url: item.imageUrl, altHe: cleanName, isPrimary: true }],
       colors: [
