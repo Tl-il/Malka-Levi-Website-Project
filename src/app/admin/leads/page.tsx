@@ -6,7 +6,7 @@ import { MessageCircle, Download, Phone, Mail, Trash2 } from "lucide-react";
 
 interface LeadRow {
   id: string;
-  type: "contact" | "quote";
+  lead_type: "contact" | "quote";
   full_name: string;
   company_name: string | null;
   phone: string | null;
@@ -32,26 +32,27 @@ export default function AdminLeadsPage() {
 
   useEffect(() => {
     async function load() {
-      if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
-        setLeads([]);
-        setLoading(false);
-        return;
+      try {
+        const res = await fetch("/api/admin/leads");
+        if (res.ok) {
+          const data = (await res.json()) as { leads?: LeadRow[] };
+          if (data.leads) setLeads(data.leads);
+        }
+      } catch {
+        // Handled by empty state
       }
-      const supabase = createClient();
-      const { data } = await supabase
-        .from("leads")
-        .select("*")
-        .order("created_at", { ascending: false });
-      if (data) setLeads(data as LeadRow[]);
       setLoading(false);
     }
     load();
   }, []);
 
   const updateStatus = async (id: string, status: LeadRow["status"]) => {
-    const supabase = createClient();
-    await supabase.from("leads").update({ status }).eq("id", id);
     setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, status } : l)));
+    await fetch("/api/admin/leads", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status }),
+    });
   };
 
   const downloadLogo = async (path: string) => {
@@ -69,8 +70,11 @@ export default function AdminLeadsPage() {
   const deleteLead = async (id: string) => {
     if (!window.confirm("האם למחוק פנייה זו לצמיתות?")) return;
     setLeads((prev) => prev.filter((l) => l.id !== id));
-    const supabase = createClient();
-    await supabase.from("leads").delete().eq("id", id);
+    await fetch("/api/admin/leads", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
   };
 
   const formatWhatsAppReply = (lead: LeadRow) => {
@@ -108,12 +112,12 @@ export default function AdminLeadsPage() {
                   <div className="flex items-center gap-2">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                        lead.type === "quote"
+                        lead.lead_type === "quote"
                           ? "bg-[#4A1D6E] text-white"
                           : "bg-[#F7F4FA] text-[#4A1D6E]"
                       }`}
                     >
-                      {lead.type === "quote" ? "בקשת הצעת מחיר" : "צור קשר"}
+                      {lead.lead_type === "quote" ? "בקשת הצעת מחיר" : "צור קשר"}
                     </span>
                     <span className="text-xs text-slate-500">
                       {new Intl.DateTimeFormat("he-IL", {

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { dispatchLeadNotifications } from "@/lib/email";
+import { insertLeadToNeon } from "@/lib/leads-db";
 
 const quoteSchema = z.object({
   fullName: z.string().trim().min(2, "נא להזין שם מלא."),
@@ -38,32 +39,48 @@ export async function POST(req: Request) {
 
     const data = parsed.data;
 
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      const { createAdminClient } = await import("@/lib/supabase/admin");
-      const supabase = createAdminClient();
-      await supabase.from("leads").insert({
-        type: "quote",
-        full_name: data.fullName,
-        company_name: data.companyName || null,
+    let dbOk = false;
+    try {
+      const dbRes = await insertLeadToNeon({
+        leadType: "quote",
+        fullName: data.fullName,
+        companyName: data.companyName,
         phone: data.phone,
-        email: data.email || null,
-        message: data.message || null,
-        items_json: data.items,
-        status: "new",
-        source_url: req.headers.get("referer") || null,
+        email: data.email || undefined,
+        message: data.message,
+        items: data.items,
       });
+      dbOk = dbRes.ok;
+      if (!dbRes.ok) {
+        console.error("[/api/quote] Neon insert failed:", dbRes.error);
+      }
+    } catch (err) {
+      console.error("[/api/quote] Neon exception:", err);
     }
 
-    await dispatchLeadNotifications({
-      type: "quote",
-      fullName: data.fullName,
-      companyName: data.companyName,
-      phone: data.phone,
-      email: data.email || undefined,
-      message: data.message,
-      items: data.items,
-      sourceUrl: req.headers.get("referer") || undefined,
-    });
+    let emailOk = false;
+    try {
+      const emailRes = await dispatchLeadNotifications({
+        type: "quote",
+        fullName: data.fullName,
+        companyName: data.companyName,
+        phone: data.phone,
+        email: data.email || undefined,
+        message: data.message,
+        items: data.items,
+        sourceUrl: req.headers.get("referer") || undefined,
+      });
+      emailOk = emailRes.ok;
+    } catch (err) {
+      console.error("[/api/quote] Email exception:", err);
+    }
+
+    if (!dbOk && !emailOk) {
+      return NextResponse.json(
+        { error: "אירעה שגיאה בשמירת בקשת הצעת המחיר. נסו שוב או פנו אלינו בוואטסאפ." },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({ ok: true });
   } catch {

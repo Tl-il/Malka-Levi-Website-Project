@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { dispatchLeadNotifications } from "@/lib/email";
+import { insertLeadToNeon } from "@/lib/leads-db";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 
@@ -47,30 +48,46 @@ export async function POST(req: Request) {
 
     const data = parsed.data;
 
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      const { createAdminClient } = await import("@/lib/supabase/admin");
-      const supabase = createAdminClient();
-      await supabase.from("leads").insert({
-        type: "contact",
-        full_name: data.fullName,
-        company_name: data.companyName || null,
+    let dbOk = false;
+    try {
+      const dbRes = await insertLeadToNeon({
+        leadType: "contact",
+        fullName: data.fullName,
+        companyName: data.companyName,
         phone: data.phone,
-        email: data.email || null,
-        message: data.message || null,
-        status: "new",
-        source_url: req.headers.get("referer") || null,
+        email: data.email || undefined,
+        message: data.message,
       });
+      dbOk = dbRes.ok;
+      if (!dbRes.ok) {
+        console.error("[/api/contact] Neon insert failed:", dbRes.error);
+      }
+    } catch (err) {
+      console.error("[/api/contact] Neon exception:", err);
     }
 
-    await dispatchLeadNotifications({
-      type: "contact",
-      fullName: data.fullName,
-      companyName: data.companyName,
-      phone: data.phone,
-      email: data.email || undefined,
-      message: data.message,
-      sourceUrl: req.headers.get("referer") || undefined,
-    });
+    let emailOk = false;
+    try {
+      const emailRes = await dispatchLeadNotifications({
+        type: "contact",
+        fullName: data.fullName,
+        companyName: data.companyName,
+        phone: data.phone,
+        email: data.email || undefined,
+        message: data.message,
+        sourceUrl: req.headers.get("referer") || undefined,
+      });
+      emailOk = emailRes.ok;
+    } catch (err) {
+      console.error("[/api/contact] Email exception:", err);
+    }
+
+    if (!dbOk && !emailOk) {
+      return NextResponse.json(
+        { error: "אירעה שגיאה בשמירת הפנייה ובשליחת ההתראה. נסו שוב או פנו אלינו בוואטסאפ." },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({ ok: true });
   } catch {

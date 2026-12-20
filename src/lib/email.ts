@@ -13,7 +13,9 @@ interface LeadEmailPayload {
   sourceUrl?: string;
 }
 
-export async function dispatchLeadNotifications(payload: LeadEmailPayload) {
+export async function dispatchLeadNotifications(
+  payload: LeadEmailPayload
+): Promise<{ ok: boolean; error?: string }> {
   const apiKey = await getEnvVar("RESEND_API_KEY");
   const toEmail = (await getEnvVar("LEADS_TO_EMAIL")) || SITE_CONFIG.email;
   const webhookUrl = await getEnvVar("CRM_WEBHOOK_URL");
@@ -54,15 +56,24 @@ export async function dispatchLeadNotifications(payload: LeadEmailPayload) {
     </div>
   `;
 
+  let emailOk = false;
+  let emailError: string | undefined;
+
   if (apiKey) {
     try {
       const resend = new Resend(apiKey);
-      await resend.emails.send({
+      const sendRes = await resend.emails.send({
         from: "מלכה לוי אתר <leads@malka-levi.co.il>",
         to: [toEmail],
         subject,
         html,
       });
+      if (sendRes.error) {
+        emailError = sendRes.error.message;
+        console.error("[Resend] primary email error:", sendRes.error);
+      } else {
+        emailOk = true;
+      }
 
       if (payload.email) {
         await resend.emails.send({
@@ -78,9 +89,13 @@ export async function dispatchLeadNotifications(payload: LeadEmailPayload) {
           `,
         });
       }
-    } catch {
-      // Fail gracefully if Resend is not yet verified in dev
+    } catch (err) {
+      emailError = err instanceof Error ? err.message : "Unknown Resend error";
+      console.error("[Resend] exception:", err);
     }
+  } else {
+    emailError = "RESEND_API_KEY is not configured";
+    console.error("[Resend] RESEND_API_KEY is missing");
   }
 
   if (webhookUrl) {
@@ -90,8 +105,10 @@ export async function dispatchLeadNotifications(payload: LeadEmailPayload) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-    } catch {
-      // Non-blocking webhook
+    } catch (err) {
+      console.error("[CRM Webhook] error:", err);
     }
   }
+
+  return { ok: emailOk, error: emailError };
 }
