@@ -25,7 +25,8 @@ export default function AdminLoginPage() {
       });
 
       if (!res.ok) {
-        setError("פרטי ההתחברות שגויים. אנא בדוק את האימייל והסיסמה.");
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setError(data.error || "פרטי ההתחברות שגויים. אנא בדוק את האימייל והסיסמה.");
         setLoading(false);
         return;
       }

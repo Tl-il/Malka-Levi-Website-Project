@@ -1,12 +1,21 @@
 import { NextResponse } from "next/server";
 import {
   ADMIN_SESSION_COOKIE,
+  getMissingAdminEnvVars,
   signAdminSession,
   verifyAdminCredentials,
 } from "@/lib/admin-auth";
 
 export async function POST(request: Request) {
   try {
+    const missing = await getMissingAdminEnvVars();
+    if (missing.length > 0) {
+      return NextResponse.json(
+        { error: `חסרה הגדרת ${missing.join(", ")} בסביבת השרת` },
+        { status: 503 }
+      );
+    }
+
     const body = (await request.json()) as { email?: string; password?: string };
     const email = body.email?.trim() ?? "";
     const password = body.password ?? "";
@@ -18,7 +27,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!verifyAdminCredentials(email, password)) {
+    if (!(await verifyAdminCredentials(email, password))) {
       return NextResponse.json(
         { error: "פרטי ההתחברות שגויים" },
         { status: 401 }
@@ -28,7 +37,7 @@ export async function POST(request: Request) {
     const token = await signAdminSession(email);
     if (!token) {
       return NextResponse.json(
-        { error: "שירות האימות אינו מוגדר (חסר SESSION_SECRET)" },
+        { error: "חסרה הגדרת SESSION_SECRET בסביבת השרת" },
         { status: 503 }
       );
     }

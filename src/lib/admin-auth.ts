@@ -1,3 +1,5 @@
+import { getEnvVar } from "./env";
+
 export const ADMIN_SESSION_COOKIE = "ml_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
@@ -47,18 +49,26 @@ async function getHmacKey(secret: string): Promise<CryptoKey> {
   );
 }
 
-export function verifyAdminCredentials(email: string, password: string): boolean {
-  const expectedEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  const expectedPassword = process.env.ADMIN_PASSWORD;
+export async function getMissingAdminEnvVars(): Promise<string[]> {
+  const missing: string[] = [];
+  if (!(await getEnvVar("ADMIN_EMAIL"))?.trim()) missing.push("ADMIN_EMAIL");
+  if (!(await getEnvVar("ADMIN_PASSWORD"))?.trim()) missing.push("ADMIN_PASSWORD");
+  if (!(await getEnvVar("SESSION_SECRET"))?.trim()) missing.push("SESSION_SECRET");
+  return missing;
+}
+
+export async function verifyAdminCredentials(email: string, password: string): Promise<boolean> {
+  const expectedEmail = (await getEnvVar("ADMIN_EMAIL"))?.trim().toLowerCase();
+  const expectedPassword = (await getEnvVar("ADMIN_PASSWORD"))?.trim();
   if (!expectedEmail || !expectedPassword) return false;
 
   const emailMatch = timingSafeEqualStr(email.trim().toLowerCase(), expectedEmail);
-  const passMatch = timingSafeEqualStr(password, expectedPassword);
+  const passMatch = timingSafeEqualStr(password.trim(), expectedPassword);
   return emailMatch && passMatch;
 }
 
 export async function signAdminSession(email: string): Promise<string | null> {
-  const secret = process.env.SESSION_SECRET?.trim();
+  const secret = (await getEnvVar("SESSION_SECRET"))?.trim();
   if (!secret) return null;
 
   const payload: SessionPayload = {
@@ -78,7 +88,7 @@ export async function signAdminSession(email: string): Promise<string | null> {
 
 export async function verifyAdminSession(token: string | undefined): Promise<SessionPayload | null> {
   if (!token) return null;
-  const secret = process.env.SESSION_SECRET?.trim();
+  const secret = (await getEnvVar("SESSION_SECRET"))?.trim();
   if (!secret) return null;
 
   const parts = token.split(".");
@@ -102,7 +112,7 @@ export async function verifyAdminSession(token: string | undefined): Promise<Ses
     if (!payload.email || !payload.exp) return null;
     if (payload.exp < Math.floor(Date.now() / 1000)) return null;
 
-    const expectedEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+    const expectedEmail = (await getEnvVar("ADMIN_EMAIL"))?.trim().toLowerCase();
     if (expectedEmail && payload.email.toLowerCase() !== expectedEmail) {
       return null;
     }
