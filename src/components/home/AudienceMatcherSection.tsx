@@ -105,9 +105,7 @@ export function AudienceMatcherSection() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
                   />
-                  <span className="absolute top-3 start-3 rounded-md bg-[#F7F4FA] px-2 py-0.5 font-mono text-xs font-bold text-[#4A1D6E]">
-                    {product.sku}
-                  </span>
+                  <span className="sr-only">{product.nameHe}</span>
                 </div>
 
                 <div className="flex flex-1 flex-col border-t border-purple-50 p-4">

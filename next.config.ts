@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
       { source: "/שונות", destination: "/catalog/misc-gifts", permanent: true },
       { source: "/%D7%A9%D7%95%D7%A0%D7%95%D7%AA", destination: "/catalog/misc-gifts", permanent: true },
       { source: "/home", destination: "/", permanent: true },
-      { source: "/blog/:path*", destination: "/blog", permanent: true },
+      { source: "/blog/:path+", destination: "/blog", permanent: true },
       { source: "/post/:path*", destination: "/blog", permanent: true },
       { source: "/posts/:path*", destination: "/blog", permanent: true },
       { source: "/feed", destination: "/", permanent: true },

@@ -163,7 +163,6 @@ export default function QuotePage() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-mono text-xs font-bold text-[#4A1D6E]">{item.sku}</p>
                     <h2 className="truncate text-sm font-bold text-[#171321]">{item.nameHe}</h2>
                     {(item.selectedColorHe || item.brandingMethod) && (
                       <div className="mt-1 flex flex-wrap gap-2 text-xs text-slate-600">
