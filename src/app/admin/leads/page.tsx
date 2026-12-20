@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { MessageCircle, Download, Phone, Mail } from "lucide-react";
+import { MessageCircle, Download, Phone, Mail, Trash2 } from "lucide-react";
 
 interface LeadRow {
   id: string;
@@ -94,6 +94,13 @@ export default function AdminLeadsPage() {
     } else {
       alert("לא ניתן להפיק קישור הורדה לקובץ.");
     }
+  };
+
+  const deleteLead = async (id: string) => {
+    if (!window.confirm("האם למחוק פנייה זו לצמיתות?")) return;
+    setLeads((prev) => prev.filter((l) => l.id !== id));
+    const supabase = createClient();
+    await supabase.from("leads").delete().eq("id", id);
   };
 
   const formatWhatsAppReply = (lead: LeadRow) => {
@@ -195,6 +202,16 @@ export default function AdminLeadsPage() {
                       <span>מענה בוואטסאפ</span>
                     </a>
                   )}
+
+                  <button
+                    type="button"
+                    onClick={() => deleteLead(lead.id)}
+                    aria-label={`מחק פנייה של ${lead.full_name}`}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3.5 text-sm font-semibold text-red-700 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    <span>מחק</span>
+                  </button>
                 </div>
               </div>
 
