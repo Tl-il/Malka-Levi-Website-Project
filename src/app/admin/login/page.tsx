@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 import { SITE_CONFIG } from "@/data/site-config";
 import { Lock, Mail } from "lucide-react";
 
@@ -19,13 +18,13 @@ export default function AdminLoginPage() {
     setLoading(true);
 
     try {
-      const supabase = createClient();
-      const { error: authError } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), password }),
       });
 
-      if (authError) {
+      if (!res.ok) {
         setError("פרטי ההתחברות שגויים. אנא בדוק את האימייל והסיסמה.");
         setLoading(false);
         return;
