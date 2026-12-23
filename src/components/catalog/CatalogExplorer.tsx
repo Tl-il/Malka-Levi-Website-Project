@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import * as Accordion from "@radix-ui/react-accordion";
 import Fuse from "fuse.js";
 import { Search, ChevronDown } from "lucide-react";
@@ -85,6 +85,19 @@ export function CatalogExplorer({
   }, [fuse, products, query, brandingFilter, audienceFilter, sortBy]);
 
   const visibleProducts = filtered.slice(0, visibleCount);
+
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2 || filtered.length > 0) return;
+    const timer = setTimeout(() => {
+      fetch("/api/search-log", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: q, results_count: 0 }),
+      }).catch(() => {});
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [query, filtered.length]);
 
   return (
     <div className="space-y-8">
