@@ -52,16 +52,27 @@ export default function AdminProductsPage() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "ok" | "error"; text: string } | null>(null);
+  const [brandingOptions, setBrandingOptions] = useState<string[]>([...ADMIN_BRANDING_OPTIONS]);
 
   const loadData = async () => {
     setLoading(true);
     try {
-      const [prodRes, catRes] = await Promise.all([
+      const [prodRes, catRes, brandRes] = await Promise.all([
         fetch("/api/admin/products", { cache: "no-store" }),
         fetch("/api/admin/categories", { cache: "no-store" }),
+        fetch("/api/admin/branding", { cache: "no-store" }),
       ]);
       const prodData = (await prodRes.json()) as { products?: ProductRow[]; error?: string };
       const catData = (await catRes.json()) as { categories?: CategoryRow[]; error?: string };
+      const brandData = (await brandRes.json()) as {
+        methods?: Array<{ label_he: string; is_active: boolean }>;
+      };
+      if (brandData.methods && brandData.methods.length > 0) {
+        const activeLabels = brandData.methods
+          .filter((m) => m.is_active)
+          .map((m) => m.label_he);
+        if (activeLabels.length > 0) setBrandingOptions(activeLabels);
+      }
 
       if (catData.categories && catData.categories.length > 0) {
         setCategories(catData.categories);
@@ -524,7 +535,7 @@ export default function AdminProductsPage() {
                   שיטות מיתוג / הדפסה
                 </label>
                 <div className="flex flex-wrap gap-2">
-                  {ADMIN_BRANDING_OPTIONS.map((method) => {
+                  {brandingOptions.map((method) => {
                     const currentMethods = (editing.branding_methods || []).map(
                       (m) => BRANDING_METHOD_LABELS[m as BrandingMethod] ?? m
                     );
