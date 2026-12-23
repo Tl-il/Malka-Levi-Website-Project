@@ -135,11 +135,23 @@ export async function POST(req: Request) {
     }
 
     if (entity === "faqs") {
-      await sql`
-        INSERT INTO faqs (question, answer, page_scope, sort_order, is_active)
-        VALUES (${String(data.question)}, ${String(data.answer)}, ${String(data.page_scope || "all")}, ${Number(data.sort_order) || 0}, ${data.is_active !== false})
-      `;
-      await logAudit("faqs", String(data.question), "create", `נוספה שאלה נפוצה`);
+      if (data.id && /^[0-9a-f-]{36}$/i.test(String(data.id))) {
+        await sql`
+          UPDATE faqs SET
+            question = ${String(data.question)},
+            answer = ${String(data.answer)},
+            page_scope = ${String(data.page_scope || "all")},
+            sort_order = ${Number(data.sort_order) || 0}
+          WHERE id = ${String(data.id)}::uuid
+        `;
+        await logAudit("faqs", String(data.id), "update", `עודכנה שאלה נפוצה`);
+      } else {
+        await sql`
+          INSERT INTO faqs (question, answer, page_scope, sort_order, is_active)
+          VALUES (${String(data.question)}, ${String(data.answer)}, ${String(data.page_scope || "all")}, ${Number(data.sort_order) || 0}, ${data.is_active !== false})
+        `;
+        await logAudit("faqs", String(data.question), "create", `נוספה שאלה נפוצה`);
+      }
       return NextResponse.json({ ok: true });
     }
 
