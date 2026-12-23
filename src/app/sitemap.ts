@@ -45,5 +45,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     blogRoutes = [];
   }
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...blogRoutes];
+  let campaignRoutes: MetadataRoute.Sitemap = [];
+  try {
+    const { getCmsSql } = await import("@/lib/cms-db");
+    const sql = await getCmsSql();
+    const campaigns = (await sql`
+      SELECT slug FROM campaigns WHERE is_active = true
+    `) as Array<{ slug: string }>;
+    campaignRoutes = campaigns.map((c) => ({
+      url: `${base}/campaign/${c.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.75,
+    }));
+  } catch {
+    campaignRoutes = [];
+  }
+
+  return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...blogRoutes, ...campaignRoutes];
 }

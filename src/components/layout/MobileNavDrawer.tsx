@@ -117,6 +117,16 @@ export function MobileNavDrawer({ currentPath }: MobileNavDrawerProps) {
               <li>
                 <Dialog.Close asChild>
                   <Link
+                    href="/blog"
+                    className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#171321] hover:bg-[#F7F4FA]"
+                  >
+                    מאמרים
+                  </Link>
+                </Dialog.Close>
+              </li>
+              <li>
+                <Dialog.Close asChild>
+                  <Link
                     href="/contact"
                     className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#171321] hover:bg-[#F7F4FA]"
                   >
