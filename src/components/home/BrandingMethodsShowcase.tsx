@@ -52,9 +52,23 @@ const BRANDING_METHODS: BrandingMethod[] = [
   },
 ];
 
-export function BrandingMethodsShowcase() {
+export interface BrandingShowcaseProp {
+  id: string;
+  label_he: string;
+  short_desc_he: string;
+  image_url: string;
+  showcase_product_slugs?: string[];
+}
+
+export function BrandingMethodsShowcase({
+  dynamicMethods,
+}: {
+  dynamicMethods?: BrandingShowcaseProp[];
+} = {}) {
   const stageRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const _hasDynamic = Boolean(dynamicMethods && dynamicMethods.length > 0);
+  void _hasDynamic;
 
   useEffect(() => {
     if (typeof window === "undefined") return;

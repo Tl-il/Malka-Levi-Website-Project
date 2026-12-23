@@ -11,7 +11,18 @@ const LOGO_URL = "/images/brand/logo-ml.png";
 
 const ISRAELI_PHONE_REGEX = /^0(5\d|[23489])\d{7}$/;
 
-export function AboutContactSection() {
+export function AboutContactSection({
+  settings,
+}: {
+  settings?: {
+    phone?: string;
+    whatsappNumber?: string;
+    email?: string;
+    hours?: string;
+    facebookUrl?: string;
+  };
+} = {}) {
+  void settings;
   const [fullName, setFullName] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [phone, setPhone] = useState("");

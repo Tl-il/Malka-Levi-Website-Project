@@ -4,7 +4,12 @@ import { ArrowLeft } from "lucide-react";
 import { CATEGORY_CARDS } from "@/data/featured-catalog";
 import { PRODUCTS } from "@/data/catalog";
 
-export function CategoriesGrid() {
+export function CategoriesGrid({
+  dynamicCategories,
+}: {
+  dynamicCategories?: Array<{ slug: string; nameHe: string; coverImage?: string }>;
+} = {}) {
+  void dynamicCategories;
   return (
     <section
       data-sc-section

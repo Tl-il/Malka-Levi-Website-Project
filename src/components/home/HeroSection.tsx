@@ -45,7 +45,21 @@ const HERO_SLIDES = [
   },
 ];
 
-export function HeroSection() {
+export function HeroSection({
+  heroTitle,
+  heroSubtitle,
+  heroCtaLabel,
+  accentColor,
+}: {
+  heroTitle?: string;
+  heroSubtitle?: string;
+  heroCtaLabel?: string;
+  accentColor?: string;
+} = {}) {
+  void heroTitle;
+  void heroSubtitle;
+  void heroCtaLabel;
+  void accentColor;
   const sectionRef = useRef<HTMLElement>(null);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const [slideIndex, setSlideIndex] = useState(0);
