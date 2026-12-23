@@ -19,6 +19,9 @@ interface ProductDetailViewProps {
 export function ProductDetailView({ product, relatedProducts }: ProductDetailViewProps) {
   const [quantity, setQuantity] = useState(product.minOrderQty);
   const [selectedColor, setSelectedColor] = useState(product.colors[0]?.nameHe || "");
+  const [selectedImageUrl, setSelectedImageUrl] = useState<string>(
+    () => getProductImageForColor(product, product.colors[0]?.nameHe || "").url
+  );
   const [selectedMethod, setSelectedMethod] = useState<BrandingMethod | "">(
     product.brandingMethods[0] || ""
   );
@@ -26,7 +29,27 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
   const { items, addItem } = useQuoteCart();
   const cartItem = items.find((i) => i.productId === product.id);
 
-  const primaryImg = getProductImageForColor(product, selectedColor);
+  const activeImage =
+    product.images.find((img) => img.url === selectedImageUrl) ||
+    getProductImageForColor(product, selectedColor);
+
+  const handleSelectColor = (colorNameHe: string) => {
+    setSelectedColor(colorNameHe);
+    const colorImg = getProductImageForColor(product, colorNameHe);
+    setSelectedImageUrl(colorImg.url);
+  };
+
+  const handleSelectThumbnail = (url: string) => {
+    setSelectedImageUrl(url);
+    if (product.colorImages) {
+      const matchedColor = Object.entries(product.colorImages).find(
+        ([, imgUrl]) => imgUrl === url
+      )?.[0];
+      if (matchedColor) {
+        setSelectedColor(matchedColor);
+      }
+    }
+  };
   const whatsappText = `שלום מלכה לוי, אשמח להצעת מחיר עבור: ${product.nameHe}${
     selectedColor ? `, צבע: ${selectedColor}` : ""
   }${selectedMethod ? `, שיטת מיתוג: ${BRANDING_METHOD_LABELS[selectedMethod]}` : ""}.`;
@@ -40,7 +63,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
       slug: product.slug,
       sku: product.sku,
       nameHe: product.nameHe,
-      imageUrl: primaryImg?.url || "",
+      imageUrl: activeImage.url,
       quantity,
       selectedColorHe: selectedColor || undefined,
       brandingMethod: selectedMethod || undefined,
@@ -53,15 +76,22 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
         {/* Studio Gallery */}
         <div className="lg:col-span-5">
           <div className="relative aspect-square overflow-hidden rounded-xl border border-purple-100 bg-[#FAFAFC] p-6">
-            {primaryImg && (
-              <Image
-                src={primaryImg.url}
-                alt={primaryImg.altHe}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-contain p-4"
-              />
+            {activeImage.url && (
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label={`הגדלת תמונה: ${activeImage.altHe}`}
+                className="block h-full w-full cursor-zoom-in"
+              >
+                <Image
+                  src={activeImage.url}
+                  alt={activeImage.altHe}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-contain p-4"
+                />
+              </button>
             )}
             <button
               type="button"
@@ -72,6 +102,40 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
               <Maximize2 className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
+
+          {product.images.length >= 2 && (
+            <div
+              className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-5"
+              role="group"
+              aria-label="תמונות נוספות של המוצר"
+            >
+              {product.images.map((img) => {
+                const isActive = activeImage.url === img.url;
+                return (
+                  <button
+                    key={img.url}
+                    type="button"
+                    onClick={() => handleSelectThumbnail(img.url)}
+                    aria-label={img.altHe}
+                    aria-pressed={isActive}
+                    className={`relative aspect-square overflow-hidden rounded-lg border bg-[#FAFAFC] p-1 transition-all ${
+                      isActive
+                        ? "border-[#4A1D6E] ring-2 ring-[#4A1D6E] ring-offset-1"
+                        : "border-purple-100 hover:border-purple-300"
+                    }`}
+                  >
+                    <Image
+                      src={img.url}
+                      alt={img.altHe}
+                      fill
+                      sizes="96px"
+                      className="object-contain p-1"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Product Info & Quote Controls */}
@@ -101,7 +165,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
                   <button
                     key={c.nameHe}
                     type="button"
-                    onClick={() => setSelectedColor(c.nameHe)}
+                    onClick={() => handleSelectColor(c.nameHe)}
                     aria-label={c.nameHe}
                     aria-pressed={selectedColor === c.nameHe}
                     className={`flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3.5 text-xs font-medium ${
