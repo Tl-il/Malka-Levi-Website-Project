@@ -1,6 +1,7 @@
 import type { BrandingMethod, Product } from "@/types";
 import { LEGACY_CATEGORIES } from "./site-config";
 import migratedProducts from "../../db/migrated-products.json";
+import batch2Products from "./batch2-products.json";
 
 export const BRANDING_METHOD_LABELS: Record<BrandingMethod, string> = {
   laser_engraving: "חריטת לייזר",
@@ -339,7 +340,7 @@ const NEW_CATALOG_PRODUCTS: Product[] = [
 
 const ALL_GENERATED_PRODUCTS: Product[] = (() => {
   const map = new Map<string, Product>();
-  for (const newProd of NEW_CATALOG_PRODUCTS) {
+  for (const newProd of [...NEW_CATALOG_PRODUCTS, ...(batch2Products as unknown as Product[])]) {
     map.set(newProd.sku, newProd);
   }
   const featuredCategories = new Set<string>();

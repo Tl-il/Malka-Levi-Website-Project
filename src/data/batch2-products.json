@@ -1,0 +1,774 @@
+[
+  {
+    "id": "new-telescopic-camping-lantern",
+    "slug": "telescopic-camping-lantern",
+    "sku": "telescopic-camping-lantern",
+    "nameHe": "פנס קמפינג טלסקופי נפתח",
+    "categorySlug": "misc-gifts",
+    "shortDescriptionHe": "פנס קמפינג טלסקופי קומפקטי הנפתח לתאורת 360 מעלות ונסגר לגודל כיס, עם ידיות נשיאה ותלייה מתקפלות.",
+    "descriptionHe": "פנס קמפינג טלסקופי קומפקטי הנפתח לתאורת 360 מעלות ונסגר לגודל כיס, עם ידיות נשיאה ותלייה מתקפלות. כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.",
+    "metaDescriptionHe": "פנס קמפינג טלסקופי מתקפל למיתוג עם לוגו, מתנה שימושית לימי גיבוש, טיולי חברה, חיילים ופעילויות שטח.",
+    "images": [
+      {
+        "url": "/images/catalog/misc-gifts/telescopic-camping-lantern/telescopic-lantern-open-closed.webp",
+        "altHe": "פנס קמפינג טלסקופי במצב פתוח וסגור למיתוג",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/catalog/misc-gifts/telescopic-camping-lantern/telescopic-lantern-closed.webp",
+        "altHe": "פנס קמפינג טלסקופי סגור בצבע אפור מטאלי",
+        "isPrimary": false
+      }
+    ],
+    "colors": [
+      {
+        "nameHe": "אפור מטאלי",
+        "hex": "#5a5d61"
+      }
+    ],
+    "colorImages": {
+      "אפור מטאלי": "/images/catalog/misc-gifts/telescopic-camping-lantern/telescopic-lantern-closed.webp"
+    },
+    "brandingMethods": [
+      "laser_engraving",
+      "pad_print"
+    ],
+    "minOrderQty": 1,
+    "leadTimeDaysHe": "7-10 ימי עסקים",
+    "specs": {
+      "קטגוריה": "שונות ומתנות",
+      "אספקה": "כל הארץ"
+    },
+    "audienceTags": [
+      "עובדים ורווחה",
+      "לקוחות וחגים"
+    ],
+    "isFeatured": true,
+    "isActive": true
+  },
+  {
+    "id": "new-foldable-race-backpack",
+    "slug": "foldable-race-backpack",
+    "sku": "foldable-race-backpack",
+    "nameHe": "תיק גב מתקפל קומפקטי דגם רייס",
+    "categorySlug": "bags-luggage",
+    "shortDescriptionHe": "תיק גב קל משקל המתקפל לתוך נרתיק נשיאה תואם, מתאים לטיולים, כנסים, נופש חברה וחלוקה לעובדים.",
+    "descriptionHe": "תיק גב קל משקל המתקפל לתוך נרתיק נשיאה תואם, מתאים לטיולים, כנסים, נופש חברה וחלוקה לעובדים. כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.",
+    "metaDescriptionHe": "תיק גב מתקפל וקל משקל למיתוג עם לוגו במבחר צבעים בולטים, כולל נרתיק אחסון תואם לנשיאה נוחה.",
+    "images": [
+      {
+        "url": "/images/catalog/bags-luggage/foldable-race-backpack/foldable-backpack-all-colors.webp",
+        "altHe": "תיק גב מתקפל במבחר צבעים כולל נרתיקי קיפול",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/catalog/bags-luggage/foldable-race-backpack/foldable-backpack-black.webp",
+        "altHe": "תיק גב מתקפל שחור עם נרתיק נשיאה תואם",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bags-luggage/foldable-race-backpack/foldable-backpack-blue.webp",
+        "altHe": "תיק גב מתקפל בצבע כחול רויאל למיתוג",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bags-luggage/foldable-race-backpack/foldable-backpack-blue-angle.webp",
+        "altHe": "תיק גב מתקפל כחול רויאל במבט צד",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bags-luggage/foldable-race-backpack/foldable-backpack-lime.webp",
+        "altHe": "תיק גב מתקפל בצבע ירוק בהיר למיתוג",
+        "isPrimary": false
+      }
+    ],
+    "colors": [
+      {
+        "nameHe": "כחול רויאל",
+        "hex": "#1d63b8"
+      },
+      {
+        "nameHe": "שחור",
+        "hex": "#1f2328"
+      },
+      {
+        "nameHe": "אדום קורל",
+        "hex": "#f15b4e"
+      },
+      {
+        "nameHe": "ירוק בהיר",
+        "hex": "#7ed957"
+      },
+      {
+        "nameHe": "אפור",
+        "hex": "#8e969d"
+      }
+    ],
+    "colorImages": {
+      "כחול רויאל": "/images/catalog/bags-luggage/foldable-race-backpack/foldable-backpack-blue.webp",
+      "שחור": "/images/catalog/bags-luggage/foldable-race-backpack/foldable-backpack-black.webp",
+      "ירוק בהיר": "/images/catalog/bags-luggage/foldable-race-backpack/foldable-backpack-lime.webp"
+    },
+    "brandingMethods": [
+      "screen_print",
+      "dtf_print"
+    ],
+    "minOrderQty": 1,
+    "leadTimeDaysHe": "7-10 ימי עסקים",
+    "specs": {
+      "קטגוריה": "תיקים ומזוודות",
+      "אספקה": "כל הארץ"
+    },
+    "audienceTags": [
+      "עובדים ורווחה",
+      "לקוחות וחגים"
+    ],
+    "isFeatured": true,
+    "isActive": true
+  },
+  {
+    "id": "new-romantic-portable-lamp",
+    "slug": "romantic-portable-lamp",
+    "sku": "romantic-portable-lamp",
+    "nameHe": "מנורת אווירה נטענת עם ידית נשיאה",
+    "categorySlug": "usb-electronics",
+    "shortDescriptionHe": "מנורת אווירה ניידת ונטענת עם תאורה נעימה וידית חבל מעוצבת לנשיאה ותלייה בבית, במרפסת ובאירוח חוץ.",
+    "descriptionHe": "מנורת אווירה ניידת ונטענת עם תאורה נעימה וידית חבל מעוצבת לנשיאה ותלייה בבית, במרפסת ובאירוח חוץ. כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.",
+    "metaDescriptionHe": "מנורת אווירה נטענת עם ידית נשיאה למיתוג עם לוגו בשחור, תכלת ורוד פסטל, מתנה מקורית לעובדים ולחגים.",
+    "images": [
+      {
+        "url": "/images/catalog/usb-electronics/romantic-portable-lamp/romantic-lamp-all-colors.webp",
+        "altHe": "מנורת אווירה נטענת בשחור, תכלת ורוד פסטל",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/catalog/usb-electronics/romantic-portable-lamp/romantic-lamp-black.webp",
+        "altHe": "מנורת אווירה נטענת בגימור שחור למיתוג",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/usb-electronics/romantic-portable-lamp/romantic-lamp-blue.webp",
+        "altHe": "מנורת אווירה נטענת בגימור תכלת למיתוג",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/usb-electronics/romantic-portable-lamp/romantic-lamp-pink.webp",
+        "altHe": "מנורת אווירה נטענת בגימור ורוד פסטל למיתוג",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/usb-electronics/romantic-portable-lamp/romantic-lamp-lifestyle.webp",
+        "altHe": "מנורת אווירה נטענת דולקת באור חם",
+        "isPrimary": false
+      }
+    ],
+    "colors": [
+      {
+        "nameHe": "שחור",
+        "hex": "#222426"
+      },
+      {
+        "nameHe": "תכלת",
+        "hex": "#9dc6cc"
+      },
+      {
+        "nameHe": "ורוד פסטל",
+        "hex": "#d9b5bb"
+      }
+    ],
+    "colorImages": {
+      "שחור": "/images/catalog/usb-electronics/romantic-portable-lamp/romantic-lamp-black.webp",
+      "תכלת": "/images/catalog/usb-electronics/romantic-portable-lamp/romantic-lamp-blue.webp",
+      "ורוד פסטל": "/images/catalog/usb-electronics/romantic-portable-lamp/romantic-lamp-pink.webp"
+    },
+    "brandingMethods": [
+      "pad_print",
+      "screen_print"
+    ],
+    "minOrderQty": 1,
+    "leadTimeDaysHe": "7-10 ימי עסקים",
+    "specs": {
+      "קטגוריה": "מוצרי חשמל / USB",
+      "אספקה": "כל הארץ"
+    },
+    "audienceTags": [
+      "עובדים ורווחה",
+      "לקוחות וחגים"
+    ],
+    "isFeatured": true,
+    "isActive": true
+  },
+  {
+    "id": "new-canva-laptop-backpack",
+    "slug": "canva-laptop-backpack",
+    "sku": "canva-laptop-backpack",
+    "nameHe": "תיק גב מקנבס למחשב נייד דגם קנבה",
+    "categorySlug": "bags-luggage",
+    "shortDescriptionHe": "תיק גב קלאסי מבד קנבס עמיד עם תא מרופד למחשב נייד, כיס קדמי שימושי וגב מרופד עם רצועות כתף נוחות.",
+    "descriptionHe": "תיק גב קלאסי מבד קנבס עמיד עם תא מרופד למחשב נייד, כיס קדמי שימושי וגב מרופד עם רצועות כתף נוחות. כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.",
+    "metaDescriptionHe": "תיק גב מקנבס למחשב נייד למיתוג עם לוגו בשחור ובז׳ טבעי, מתנה מבוקשת לעובדים, סטודנטים וכנסים.",
+    "images": [
+      {
+        "url": "/images/catalog/bags-luggage/canva-laptop-backpack/canva-backpack-all-colors.webp",
+        "altHe": "תיק גב מקנבס למחשב נייד בשחור ובז׳ טבעי",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/catalog/bags-luggage/canva-laptop-backpack/canva-backpack-black.webp",
+        "altHe": "תיק גב מקנבס למחשב נייד בצבע שחור",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bags-luggage/canva-laptop-backpack/canva-backpack-black-back.webp",
+        "altHe": "גב מרופד של תיק קנבה שחור",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bags-luggage/canva-laptop-backpack/canva-backpack-beige.webp",
+        "altHe": "תיק גב מקנבס למחשב נייד בצבע בז׳ טבעי",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bags-luggage/canva-laptop-backpack/canva-backpack-beige-back.webp",
+        "altHe": "גב מרופד של תיק קנבה בז׳ טבעי",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bags-luggage/canva-laptop-backpack/canva-backpack-laptop-compartment.webp",
+        "altHe": "תא פנימי מרופד למחשב נייד בתיק גב קנבה",
+        "isPrimary": false
+      }
+    ],
+    "colors": [
+      {
+        "nameHe": "שחור",
+        "hex": "#1d1f21"
+      },
+      {
+        "nameHe": "בז׳ טבעי",
+        "hex": "#e8e2d5"
+      }
+    ],
+    "colorImages": {
+      "שחור": "/images/catalog/bags-luggage/canva-laptop-backpack/canva-backpack-black.webp",
+      "בז׳ טבעי": "/images/catalog/bags-luggage/canva-laptop-backpack/canva-backpack-beige.webp"
+    },
+    "brandingMethods": [
+      "embroidery",
+      "dtf_print",
+      "screen_print"
+    ],
+    "minOrderQty": 1,
+    "leadTimeDaysHe": "7-10 ימי עסקים",
+    "specs": {
+      "קטגוריה": "תיקים ומזוודות",
+      "אספקה": "כל הארץ"
+    },
+    "audienceTags": [
+      "עובדים ורווחה",
+      "לקוחות וחגים"
+    ],
+    "isFeatured": true,
+    "isActive": true
+  },
+  {
+    "id": "new-packa-rolltop-backpack",
+    "slug": "packa-rolltop-backpack",
+    "sku": "packa-rolltop-backpack",
+    "nameHe": "תיק גב רול-טופ מקנבס דגם פקה",
+    "categorySlug": "bags-luggage",
+    "shortDescriptionHe": "תיק גב אופנתי בסגנון רול-טופ מבד קנבס עבה, עם אבזם סגירה קדמי, כיסים חיצוניים וידיות נשיאה עליונות.",
+    "descriptionHe": "תיק גב אופנתי בסגנון רול-טופ מבד קנבס עבה, עם אבזם סגירה קדמי, כיסים חיצוניים וידיות נשיאה עליונות. כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.",
+    "metaDescriptionHe": "תיק גב רול-טופ מקנבס למיתוג עם לוגו בשחור ובז׳ טבעי, בחירה מעוצבת למתנות עובדים ואירועי חברה.",
+    "images": [
+      {
+        "url": "/images/catalog/bags-luggage/packa-rolltop-backpack/packa-backpack-all-colors.webp",
+        "altHe": "תיק גב רול-טופ מקנבס בשחור ובז׳ טבעי",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/catalog/bags-luggage/packa-rolltop-backpack/packa-backpack-black.webp",
+        "altHe": "תיק גב רול-טופ מקנבס בצבע שחור למיתוג",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bags-luggage/packa-rolltop-backpack/packa-backpack-beige.webp",
+        "altHe": "תיק גב רול-טופ מקנבס בצבע בז׳ טבעי למיתוג",
+        "isPrimary": false
+      }
+    ],
+    "colors": [
+      {
+        "nameHe": "שחור",
+        "hex": "#1d1f21"
+      },
+      {
+        "nameHe": "בז׳ טבעי",
+        "hex": "#e8e2d5"
+      }
+    ],
+    "colorImages": {
+      "שחור": "/images/catalog/bags-luggage/packa-rolltop-backpack/packa-backpack-black.webp",
+      "בז׳ טבעי": "/images/catalog/bags-luggage/packa-rolltop-backpack/packa-backpack-beige.webp"
+    },
+    "brandingMethods": [
+      "embroidery",
+      "dtf_print",
+      "screen_print"
+    ],
+    "minOrderQty": 1,
+    "leadTimeDaysHe": "7-10 ימי עסקים",
+    "specs": {
+      "קטגוריה": "תיקים ומזוודות",
+      "אספקה": "כל הארץ"
+    },
+    "audienceTags": [
+      "עובדים ורווחה",
+      "לקוחות וחגים"
+    ],
+    "isFeatured": true,
+    "isActive": true
+  },
+  {
+    "id": "new-arigato-thermo-bottle",
+    "slug": "arigato-thermo-bottle",
+    "sku": "arigato-thermo-bottle",
+    "nameHe": "בקבוק תרמי במארז גליל קראפט דגם אריגטו",
+    "categorySlug": "bottles-mugs",
+    "shortDescriptionHe": "בקבוק תרמי מנירוסטה בעיצוב נקי ומינימליסטי, מגיע ארוז בגליל קראפט יוקרתי ומוכן להענקה לעובדים וללקוחות.",
+    "descriptionHe": "בקבוק תרמי מנירוסטה בעיצוב נקי ומינימליסטי, מגיע ארוז בגליל קראפט יוקרתי ומוכן להענקה לעובדים וללקוחות. כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.",
+    "metaDescriptionHe": "בקבוק תרמי מנירוסטה במארז גליל קראפט למיתוג בחריטה או הדפסה, בצבעים שחור, כחול נייבי, כסוף ולבן.",
+    "images": [
+      {
+        "url": "/images/catalog/bottles-mugs/arigato-thermo-bottle/arigato-bottle-all-colors.webp",
+        "altHe": "בקבוק תרמי מנירוסטה במארז גליל קראפט במבחר צבעים",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/catalog/bottles-mugs/arigato-thermo-bottle/arigato-bottle-navy.webp",
+        "altHe": "בקבוק תרמי כחול נייבי במארז גליל קראפט",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bottles-mugs/arigato-thermo-bottle/arigato-bottle-black.webp",
+        "altHe": "בקבוק תרמי שחור מט במארז גליל קראפט",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bottles-mugs/arigato-thermo-bottle/arigato-bottle-silver.webp",
+        "altHe": "בקבוק תרמי כסוף מוברש במארז גליל קראפט",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bottles-mugs/arigato-thermo-bottle/arigato-bottle-white.webp",
+        "altHe": "בקבוק תרמי לבן במארז גליל קראפט למיתוג",
+        "isPrimary": false
+      }
+    ],
+    "colors": [
+      {
+        "nameHe": "כחול נייבי",
+        "hex": "#1a355b"
+      },
+      {
+        "nameHe": "שחור",
+        "hex": "#1f2022"
+      },
+      {
+        "nameHe": "כסוף",
+        "hex": "#b7bcc2"
+      },
+      {
+        "nameHe": "לבן",
+        "hex": "#f2f2f2"
+      }
+    ],
+    "colorImages": {
+      "כחול נייבי": "/images/catalog/bottles-mugs/arigato-thermo-bottle/arigato-bottle-navy.webp",
+      "שחור": "/images/catalog/bottles-mugs/arigato-thermo-bottle/arigato-bottle-black.webp",
+      "כסוף": "/images/catalog/bottles-mugs/arigato-thermo-bottle/arigato-bottle-silver.webp",
+      "לבן": "/images/catalog/bottles-mugs/arigato-thermo-bottle/arigato-bottle-white.webp"
+    },
+    "brandingMethods": [
+      "laser_engraving",
+      "screen_print",
+      "screen_print"
+    ],
+    "minOrderQty": 1,
+    "leadTimeDaysHe": "7-10 ימי עסקים",
+    "specs": {
+      "קטגוריה": "בקבוקים וכוסות",
+      "אספקה": "כל הארץ"
+    },
+    "audienceTags": [
+      "עובדים ורווחה",
+      "לקוחות וחגים"
+    ],
+    "isFeatured": true,
+    "isActive": true
+  },
+  {
+    "id": "new-macchiato-thermo-cup",
+    "slug": "macchiato-thermo-cup",
+    "sku": "macchiato-thermo-cup",
+    "nameHe": "כוס תרמית עם רצועת נשיאה דגם מקיאטו",
+    "categorySlug": "bottles-mugs",
+    "shortDescriptionHe": "כוס תרמית מעוצבת לנשיאה יומיומית למשרד ולרכב, עם מכסה ננעל ורצועת יד נוחה בגוונים מודרניים.",
+    "descriptionHe": "כוס תרמית מעוצבת לנשיאה יומיומית למשרד ולרכב, עם מכסה ננעל ורצועת יד נוחה בגוונים מודרניים. כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.",
+    "metaDescriptionHe": "כוס תרמית עם רצועת נשיאה למיתוג עם לוגו במבחר צבעים טרנדיים, מתנה מבוקשת לעובדים ולפגישות.",
+    "images": [
+      {
+        "url": "/images/catalog/bottles-mugs/macchiato-thermo-cup/macchiato-cup-all-colors.webp",
+        "altHe": "כוס תרמית עם רצועת נשיאה במבחר צבעים למיתוג",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/catalog/bottles-mugs/macchiato-thermo-cup/macchiato-cup-beige.webp",
+        "altHe": "כוס תרמית בצבע בז׳ עם רצועת נשיאה",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bottles-mugs/macchiato-thermo-cup/macchiato-cup-black.webp",
+        "altHe": "כוס תרמית בצבע שחור עם רצועת נשיאה",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bottles-mugs/macchiato-thermo-cup/macchiato-cup-navy.webp",
+        "altHe": "כוס תרמית בצבע כחול נייבי עם רצועת נשיאה",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bottles-mugs/macchiato-thermo-cup/macchiato-cup-pink.webp",
+        "altHe": "כוס תרמית בצבע ורוד פסטל עם רצועת נשיאה",
+        "isPrimary": false
+      }
+    ],
+    "colors": [
+      {
+        "nameHe": "בז׳",
+        "hex": "#cfc1b6"
+      },
+      {
+        "nameHe": "שחור",
+        "hex": "#1e2022"
+      },
+      {
+        "nameHe": "כחול נייבי",
+        "hex": "#1a2b4c"
+      },
+      {
+        "nameHe": "ורוד פסטל",
+        "hex": "#e8b9c2"
+      },
+      {
+        "nameHe": "לבן",
+        "hex": "#f2f2f2"
+      }
+    ],
+    "colorImages": {
+      "בז׳": "/images/catalog/bottles-mugs/macchiato-thermo-cup/macchiato-cup-beige.webp",
+      "שחור": "/images/catalog/bottles-mugs/macchiato-thermo-cup/macchiato-cup-black.webp",
+      "כחול נייבי": "/images/catalog/bottles-mugs/macchiato-thermo-cup/macchiato-cup-navy.webp",
+      "ורוד פסטל": "/images/catalog/bottles-mugs/macchiato-thermo-cup/macchiato-cup-pink.webp"
+    },
+    "brandingMethods": [
+      "laser_engraving",
+      "screen_print",
+      "pad_print"
+    ],
+    "minOrderQty": 1,
+    "leadTimeDaysHe": "7-10 ימי עסקים",
+    "specs": {
+      "קטגוריה": "בקבוקים וכוסות",
+      "אספקה": "כל הארץ"
+    },
+    "audienceTags": [
+      "עובדים ורווחה",
+      "לקוחות וחגים"
+    ],
+    "isFeatured": true,
+    "isActive": true
+  },
+  {
+    "id": "new-wise-laptop-briefcase",
+    "slug": "wise-laptop-briefcase",
+    "sku": "wise-laptop-briefcase",
+    "nameHe": "תיק עסקים למחשב נייד עם רצועה לטרולי",
+    "categorySlug": "bags-luggage",
+    "shortDescriptionHe": "תיק צד ועסקים אלגנטי למחשב נייד, כולל כיס קדמי לרוכסן ורצועת הלבשה אחורית נוחה לטרולי ונסיעות עסקים.",
+    "descriptionHe": "תיק צד ועסקים אלגנטי למחשב נייד, כולל כיס קדמי לרוכסן ורצועת הלבשה אחורית נוחה לטרולי ונסיעות עסקים. כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.",
+    "metaDescriptionHe": "תיק עסקים למחשב נייד עם רצועה לטרולי למיתוג עם לוגו בכחול נייבי, שחור ואפור לכנסים ולעובדים.",
+    "images": [
+      {
+        "url": "/images/catalog/bags-luggage/wise-laptop-briefcase/wise-bag-all-colors.webp",
+        "altHe": "תיק עסקים למחשב נייד בכחול נייבי, שחור ואפור",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/catalog/bags-luggage/wise-laptop-briefcase/wise-bag-navy.webp",
+        "altHe": "תיק עסקים למחשב נייד בצבע כחול נייבי",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bags-luggage/wise-laptop-briefcase/wise-bag-black.webp",
+        "altHe": "תיק עסקים למחשב נייד בצבע שחור",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bags-luggage/wise-laptop-briefcase/wise-bag-grey.webp",
+        "altHe": "תיק עסקים למחשב נייד בצבע אפור",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bags-luggage/wise-laptop-briefcase/wise-bag-on-trolley.webp",
+        "altHe": "תיק עסקים למחשב נייד מולבש על טרולי",
+        "isPrimary": false
+      }
+    ],
+    "colors": [
+      {
+        "nameHe": "כחול נייבי",
+        "hex": "#28395b"
+      },
+      {
+        "nameHe": "שחור",
+        "hex": "#1f2022"
+      },
+      {
+        "nameHe": "אפור",
+        "hex": "#7e8287"
+      }
+    ],
+    "colorImages": {
+      "כחול נייבי": "/images/catalog/bags-luggage/wise-laptop-briefcase/wise-bag-navy.webp",
+      "שחור": "/images/catalog/bags-luggage/wise-laptop-briefcase/wise-bag-black.webp",
+      "אפור": "/images/catalog/bags-luggage/wise-laptop-briefcase/wise-bag-grey.webp"
+    },
+    "brandingMethods": [
+      "dtf_print",
+      "screen_print",
+      "embroidery"
+    ],
+    "minOrderQty": 1,
+    "leadTimeDaysHe": "7-10 ימי עסקים",
+    "specs": {
+      "קטגוריה": "תיקים ומזוודות",
+      "אספקה": "כל הארץ"
+    },
+    "audienceTags": [
+      "עובדים ורווחה",
+      "לקוחות וחגים"
+    ],
+    "isFeatured": true,
+    "isActive": true
+  },
+  {
+    "id": "new-thermo-beat-speaker-bottle",
+    "slug": "thermo-beat-speaker-bottle",
+    "sku": "thermo-beat-speaker-bottle",
+    "nameHe": "בקבוק תרמי עם רמקול בלוטות׳ ותאורת RGB",
+    "categorySlug": "bottles-mugs",
+    "shortDescriptionHe": "בקבוק תרמי חדשני המשלב רמקול בלוטות׳ מובנה ותאורת RGB צבעונית בבסיס, מתנת הייטק מקורית ומפתיעה.",
+    "descriptionHe": "בקבוק תרמי חדשני המשלב רמקול בלוטות׳ מובנה ותאורת RGB צבעונית בבסיס, מתנת הייטק מקורית ומפתיעה. כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.",
+    "metaDescriptionHe": "בקבוק תרמי עם רמקול בלוטות׳ ותאורת RGB למיתוג עם לוגו בשחור ולבן, מתנה מיוחדת לחברות הייטק ואירועים.",
+    "images": [
+      {
+        "url": "/images/catalog/bottles-mugs/thermo-beat-speaker-bottle/thermo-beat-all-colors.webp",
+        "altHe": "בקבוק תרמי עם רמקול בלוטות׳ ותאורת RGB בלבן ושחור",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/catalog/bottles-mugs/thermo-beat-speaker-bottle/thermo-beat-black.webp",
+        "altHe": "בקבוק תרמי שחור עם רמקול בלוטות׳ מובנה",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bottles-mugs/thermo-beat-speaker-bottle/thermo-beat-black-rgb.webp",
+        "altHe": "בקבוק תרמי שחור עם תאורת RGB דולקת בבסיס",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/bottles-mugs/thermo-beat-speaker-bottle/thermo-beat-white-lifestyle.webp",
+        "altHe": "בקבוק תרמי לבן עם רמקול ותאורה צבעונית",
+        "isPrimary": false
+      }
+    ],
+    "colors": [
+      {
+        "nameHe": "שחור",
+        "hex": "#18191b"
+      },
+      {
+        "nameHe": "לבן",
+        "hex": "#f2f2f2"
+      }
+    ],
+    "colorImages": {
+      "שחור": "/images/catalog/bottles-mugs/thermo-beat-speaker-bottle/thermo-beat-black.webp",
+      "לבן": "/images/catalog/bottles-mugs/thermo-beat-speaker-bottle/thermo-beat-white-lifestyle.webp"
+    },
+    "brandingMethods": [
+      "laser_engraving",
+      "screen_print",
+      "screen_print"
+    ],
+    "minOrderQty": 1,
+    "leadTimeDaysHe": "7-10 ימי עסקים",
+    "specs": {
+      "קטגוריה": "בקבוקים וכוסות",
+      "אספקה": "כל הארץ"
+    },
+    "audienceTags": [
+      "עובדים ורווחה",
+      "לקוחות וחגים"
+    ],
+    "isFeatured": true,
+    "isActive": true
+  },
+  {
+    "id": "new-snap-magsafe-wallet",
+    "slug": "snap-magsafe-wallet",
+    "sku": "snap-magsafe-wallet",
+    "nameHe": "ארנק כרטיסים מגנטי מתקפל לגב הטלפון",
+    "categorySlug": "usb-electronics",
+    "shortDescriptionHe": "ארנק כרטיסים נפתח דמוי עור הנצמד מגנטית לגב הטלפון, כולל תאי כרטיסים פנימיים ושדה מראה נוח.",
+    "descriptionHe": "ארנק כרטיסים נפתח דמוי עור הנצמד מגנטית לגב הטלפון, כולל תאי כרטיסים פנימיים ושדה מראה נוח. כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.",
+    "metaDescriptionHe": "ארנק כרטיסים מגנטי מתקפל לגב הטלפון למיתוג עם לוגו בשחור, כחול נייבי וחום למתנות טכנולוגיות לעובדים.",
+    "images": [
+      {
+        "url": "/images/catalog/usb-electronics/snap-magsafe-wallet/snap-wallet-all-colors.webp",
+        "altHe": "ארנק כרטיסים מגנטי מתקפל לגב הטלפון במבחר צבעים",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/catalog/usb-electronics/snap-magsafe-wallet/snap-wallet-black.webp",
+        "altHe": "ארנק כרטיסים מגנטי מתקפל בצבע שחור",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/usb-electronics/snap-magsafe-wallet/snap-wallet-navy.webp",
+        "altHe": "ארנק כרטיסים מגנטי מתקפל בצבע כחול נייבי",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/usb-electronics/snap-magsafe-wallet/snap-wallet-navy-open.webp",
+        "altHe": "ארנק כרטיסים מגנטי מתקפל פתוח במבט פנימי",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/usb-electronics/snap-magsafe-wallet/snap-wallet-brown.webp",
+        "altHe": "ארנק כרטיסים מגנטי מתקפל בצבע חום",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/usb-electronics/snap-magsafe-wallet/snap-wallet-brown-back.webp",
+        "altHe": "גב מגנטי של ארנק כרטיסים חום לטלפון",
+        "isPrimary": false
+      }
+    ],
+    "colors": [
+      {
+        "nameHe": "שחור",
+        "hex": "#1d1e20"
+      },
+      {
+        "nameHe": "כחול נייבי",
+        "hex": "#283f54"
+      },
+      {
+        "nameHe": "חום",
+        "hex": "#7f5838"
+      }
+    ],
+    "colorImages": {
+      "שחור": "/images/catalog/usb-electronics/snap-magsafe-wallet/snap-wallet-black.webp",
+      "כחול נייבי": "/images/catalog/usb-electronics/snap-magsafe-wallet/snap-wallet-navy.webp",
+      "חום": "/images/catalog/usb-electronics/snap-magsafe-wallet/snap-wallet-brown.webp"
+    },
+    "brandingMethods": [
+      "screen_print",
+      "laser_engraving",
+      "screen_print"
+    ],
+    "minOrderQty": 1,
+    "leadTimeDaysHe": "7-10 ימי עסקים",
+    "specs": {
+      "קטגוריה": "מוצרי חשמל / USB",
+      "אספקה": "כל הארץ"
+    },
+    "audienceTags": [
+      "עובדים ורווחה",
+      "לקוחות וחגים"
+    ],
+    "isFeatured": true,
+    "isActive": true
+  },
+  {
+    "id": "new-magno-magsafe-card-stand",
+    "slug": "magno-magsafe-card-stand",
+    "sku": "magno-magsafe-card-stand",
+    "nameHe": "מחזיק כרטיסים מגנטי עם מעמד מתקפל לטלפון",
+    "categorySlug": "usb-electronics",
+    "shortDescriptionHe": "מחזיק כרטיסים דק ומגנטי הנצמד לגב הטלפון ונפתח למעמד יציב לצפייה ושיחות וידאו, בעיצוב אלגנטי דמוי עור.",
+    "descriptionHe": "מחזיק כרטיסים דק ומגנטי הנצמד לגב הטלפון ונפתח למעמד יציב לצפייה ושיחות וידאו, בעיצוב אלגנטי דמוי עור. כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.",
+    "metaDescriptionHe": "מחזיק כרטיסים מגנטי עם מעמד מתקפל לטלפון למיתוג עם לוגו בשחור, כחול נייבי וחום קוניאק.",
+    "images": [
+      {
+        "url": "/images/catalog/usb-electronics/magno-magsafe-card-stand/magno-stand-all-colors.webp",
+        "altHe": "מחזיק כרטיסים מגנטי עם מעמד לטלפון במבחר צבעים",
+        "isPrimary": true
+      },
+      {
+        "url": "/images/catalog/usb-electronics/magno-magsafe-card-stand/magno-stand-black.webp",
+        "altHe": "מחזיק כרטיסים מגנטי עם מעמד בצבע שחור",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/usb-electronics/magno-magsafe-card-stand/magno-stand-navy.webp",
+        "altHe": "מחזיק כרטיסים מגנטי עם מעמד בצבע כחול נייבי",
+        "isPrimary": false
+      },
+      {
+        "url": "/images/catalog/usb-electronics/magno-magsafe-card-stand/magno-stand-brown.webp",
+        "altHe": "מחזיק כרטיסים מגנטי עם מעמד בצבע חום קוניאק",
+        "isPrimary": false
+      }
+    ],
+    "colors": [
+      {
+        "nameHe": "שחור",
+        "hex": "#1d1e20"
+      },
+      {
+        "nameHe": "כחול נייבי",
+        "hex": "#243b55"
+      },
+      {
+        "nameHe": "חום קוניאק",
+        "hex": "#8c4d29"
+      }
+    ],
+    "colorImages": {
+      "שחור": "/images/catalog/usb-electronics/magno-magsafe-card-stand/magno-stand-black.webp",
+      "כחול נייבי": "/images/catalog/usb-electronics/magno-magsafe-card-stand/magno-stand-navy.webp",
+      "חום קוניאק": "/images/catalog/usb-electronics/magno-magsafe-card-stand/magno-stand-brown.webp"
+    },
+    "brandingMethods": [
+      "screen_print",
+      "screen_print",
+      "laser_engraving"
+    ],
+    "minOrderQty": 1,
+    "leadTimeDaysHe": "7-10 ימי עסקים",
+    "specs": {
+      "קטגוריה": "מוצרי חשמל / USB",
+      "אספקה": "כל הארץ"
+    },
+    "audienceTags": [
+      "עובדים ורווחה",
+      "לקוחות וחגים"
+    ],
+    "isFeatured": true,
+    "isActive": true
+  }
+]
