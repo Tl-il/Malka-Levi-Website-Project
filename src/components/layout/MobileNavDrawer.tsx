@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { Menu, X, Phone, MessageCircle, ChevronLeft } from "lucide-react";
@@ -10,6 +11,18 @@ interface MobileNavDrawerProps {
 }
 
 export function MobileNavDrawer({ currentPath }: MobileNavDrawerProps) {
+  const [cmsNav, setCmsNav] = useState<Array<{ label_he: string; url: string }>>([]);
+
+  useEffect(() => {
+    fetch("/api/public/cms")
+      .then((r) => r.json())
+      .then((d: { navigation?: Array<{ location: string; label_he: string; url: string }> }) => {
+        if (d.navigation) {
+          setCmsNav(d.navigation.filter((n) => n.location === "mobile"));
+        }
+      })
+      .catch(() => {});
+  }, []);
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     SITE_CONFIG.whatsappDefaultMessage
   )}`;
@@ -134,6 +147,18 @@ export function MobileNavDrawer({ currentPath }: MobileNavDrawerProps) {
                   </Link>
                 </Dialog.Close>
               </li>
+              {cmsNav.map((item) => (
+                <li key={item.url}>
+                  <Dialog.Close asChild>
+                    <Link
+                      href={item.url}
+                      className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#171321] hover:bg-[#F7F4FA]"
+                    >
+                      {item.label_he}
+                    </Link>
+                  </Dialog.Close>
+                </li>
+              ))}
             </ul>
           </nav>
 

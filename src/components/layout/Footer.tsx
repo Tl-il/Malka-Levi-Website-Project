@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, Mail, MapPin, MessageCircle, Facebook } from "lucide-react";
@@ -6,6 +9,18 @@ import { SITE_CONFIG, LEGACY_CATEGORIES } from "@/data/site-config";
 const LOGO_URL = "/images/brand/logo-ml.png";
 
 export function Footer() {
+  const [cmsNav, setCmsNav] = useState<Array<{ label_he: string; url: string }>>([]);
+
+  useEffect(() => {
+    fetch("/api/public/cms")
+      .then((r) => r.json())
+      .then((d: { navigation?: Array<{ location: string; label_he: string; url: string }> }) => {
+        if (d.navigation) {
+          setCmsNav(d.navigation.filter((n) => n.location === "footer"));
+        }
+      })
+      .catch(() => {});
+  }, []);
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     SITE_CONFIG.whatsappDefaultMessage
   )}`;
@@ -113,6 +128,11 @@ export function Footer() {
             <Link href="/privacy-policy" className="hover:text-white">
               מדיניות פרטיות
             </Link>
+            {cmsNav.map((item) => (
+              <Link key={item.url} href={item.url} className="hover:text-white">
+                {item.label_he}
+              </Link>
+            ))}
             <Link href="/terms" className="hover:text-white">
               תקנון ותנאי שימוש
             </Link>

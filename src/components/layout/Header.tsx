@@ -16,6 +16,18 @@ export function Header() {
   const router = useRouter();
   const { totalItems, lastAddedAt, lastAddedProductName } = useQuoteCart();
   const [searchQuery, setSearchQuery] = useState("");
+  const [cmsNav, setCmsNav] = useState<Array<{ label_he: string; url: string }>>([]);
+
+  useEffect(() => {
+    fetch("/api/public/cms")
+      .then((r) => r.json())
+      .then((d: { navigation?: Array<{ location: string; label_he: string; url: string }> }) => {
+        if (d.navigation) {
+          setCmsNav(d.navigation.filter((n) => n.location === "header"));
+        }
+      })
+      .catch(() => {});
+  }, []);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   useEffect(() => {
@@ -120,6 +132,11 @@ export function Header() {
             <Link href="/contact" className="hover:text-[#4A1D6E] transition-colors">
               צור קשר
             </Link>
+            {cmsNav.map((item) => (
+              <Link key={item.url} href={item.url} className="hover:text-[#4A1D6E] transition-colors">
+                {item.label_he}
+              </Link>
+            ))}
           </nav>
 
           {/* Action Buttons (Mobile + Desktop) */}
