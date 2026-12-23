@@ -466,9 +466,36 @@ export default function AdminProductsPage() {
                   />
                 </label>
                 {editing.images_json && editing.images_json.length > 0 && (
-                  <p className="mt-1 text-xs text-emerald-700">
-                    {editing.images_json.length} תמונות מקושרות למוצר.
-                  </p>
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    {editing.images_json.map((img, idx) => (
+                      <div
+                        key={`${img.url}-${idx}`}
+                        className="relative rounded-xl border border-purple-200 bg-[#FAFAFC] p-1.5"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={img.url}
+                          alt={img.altHe || "תצוגה מקדימה"}
+                          className="h-20 w-20 rounded-lg object-contain"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setEditing({
+                              ...editing,
+                              images_json: (editing.images_json || []).filter(
+                                (_, i) => i !== idx
+                              ),
+                            })
+                          }
+                          aria-label="הסרת תמונה"
+                          className="absolute -end-2 -top-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-white shadow-xs hover:bg-red-700"
+                        >
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 )}
               </div>
 

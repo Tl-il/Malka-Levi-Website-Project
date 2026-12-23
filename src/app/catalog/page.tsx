@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { getAllProducts } from "@/data/catalog";
+import { getMergedStorefrontProducts } from "@/lib/admin-db";
+
+export const dynamic = "force-dynamic";
 import { CatalogExplorer } from "@/components/catalog/CatalogExplorer";
 
 export const metadata: Metadata = {
@@ -30,7 +32,7 @@ export default async function CatalogPage({
   searchParams: Promise<{ q?: string; audience?: string }>;
 }) {
   const params = await searchParams;
-  const products = getAllProducts();
+  const products = await getMergedStorefrontProducts();
 
   return (
     <div className="bg-[#FAFAFC] py-8 lg:py-12">

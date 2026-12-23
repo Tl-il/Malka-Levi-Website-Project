@@ -336,6 +336,43 @@ export async function getMergedCatalogProductsFromNeon(): Promise<{
   };
 }
 
+export async function getMergedStorefrontProducts() {
+  const { products } = await getMergedCatalogProductsFromNeon();
+  const staticBySlug = new Map(PRODUCTS.map((p) => [p.slug, p]));
+  return products
+    .filter((p) => p.is_active !== false && !p.is_hidden)
+    .map((p) => {
+      const base = staticBySlug.get(p.slug);
+      return {
+        id: p.id,
+        slug: p.slug,
+        sku: p.sku,
+        nameHe: p.name_he,
+        categorySlug: p.category_id,
+        shortDescriptionHe: p.short_desc_he || base?.shortDescriptionHe || "",
+        descriptionHe:
+          base?.descriptionHe ||
+          `${p.short_desc_he || p.name_he} כולל סקיצה לאישור לפני ייצור ואספקה לכל הארץ.`,
+        metaDescriptionHe: base?.metaDescriptionHe,
+        images:
+          p.images_json && p.images_json.length > 0
+            ? p.images_json
+            : base?.images || [],
+        colors: base?.colors || [],
+        colorImages: base?.colorImages,
+        brandingMethods: (p.branding_methods?.length
+          ? p.branding_methods
+          : base?.brandingMethods || ["screen_print"]) as import("@/types").BrandingMethod[],
+        minOrderQty: p.min_order_qty || 1,
+        leadTimeDaysHe: p.lead_time_he || "7-10 ימי עסקים",
+        specs: base?.specs || { אספקה: "כל הארץ" },
+        audienceTags: base?.audienceTags || ["עובדים ורווחה", "לקוחות וחגים"],
+        isFeatured: Boolean(p.is_featured),
+        isActive: true,
+      };
+    });
+}
+
 export async function syncAllCatalogProductsToNeon(): Promise<{ synced: number }> {
   const sql = await getSql();
   if (!sql) throw new Error("DATABASE_URL לא מוגדר");

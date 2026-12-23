@@ -3,11 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
-import {
-  getCategoryBySlug,
-  getProductBySlug,
-  getProductsByCategory,
-} from "@/data/catalog";
+import { getCategoryBySlug } from "@/data/catalog";
+import { getMergedStorefrontProducts } from "@/lib/admin-db";
+
+export const dynamic = "force-dynamic";
 import { ProductDetailView } from "@/components/catalog/ProductDetailView";
 
 export async function generateMetadata({
@@ -16,7 +15,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const allProducts = await getMergedStorefrontProducts();
+  const product = allProducts.find((p) => p.slug === slug);
   if (!product) return { title: "מוצר לא נמצא" };
 
   const cat = getCategoryBySlug(product.categorySlug);
@@ -60,12 +60,13 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const allProducts = await getMergedStorefrontProducts();
+  const product = allProducts.find((p) => p.slug === slug);
   if (!product) notFound();
 
   const cat = getCategoryBySlug(product.categorySlug);
-  const related = getProductsByCategory(product.categorySlug)
-    .filter((p) => p.slug !== product.slug)
+  const related = allProducts
+    .filter((p) => p.categorySlug === product.categorySlug && p.slug !== product.slug)
     .slice(0, 4);
 
   const breadcrumbJsonLd = {

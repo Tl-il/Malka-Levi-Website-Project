@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { LEGACY_CATEGORIES, SITE_CONFIG } from "@/data/site-config";
 import { CATEGORY_SEO } from "@/data/category-seo";
-import { getCategoryBySlug, getProductsByCategory } from "@/data/catalog";
+import { getCategoryBySlug } from "@/data/catalog";
+import { getMergedStorefrontProducts } from "@/lib/admin-db";
+
+export const dynamic = "force-dynamic";
 import { CatalogExplorer } from "@/components/catalog/CatalogExplorer";
 
 export function generateStaticParams() {
@@ -52,7 +55,8 @@ export default async function CategoryPage({
   const cat = getCategoryBySlug(category);
   if (!cat) notFound();
 
-  const products = getProductsByCategory(cat.slug);
+  const allProducts = await getMergedStorefrontProducts();
+  const products = allProducts.filter((p) => p.categorySlug === cat.slug);
   const seo = CATEGORY_SEO[cat.slug];
   const faqs = seo?.faqs ?? [];
 
