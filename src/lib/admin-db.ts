@@ -247,6 +247,9 @@ export interface AdminProductRecord {
   is_featured: boolean;
   is_active: boolean;
   is_hidden?: boolean;
+  hidden_always?: boolean;
+  visible_from?: string | null;
+  visible_until?: string | null;
   sort_order?: number;
   source?: "neon" | "static";
   created_at?: string;
@@ -268,12 +271,18 @@ async function ensureProductsTable(sql: NeonQueryFunction<false, false>) {
       is_featured BOOLEAN NOT NULL DEFAULT false,
       is_active BOOLEAN NOT NULL DEFAULT true,
       is_hidden BOOLEAN NOT NULL DEFAULT false,
+      hidden_always BOOLEAN NOT NULL DEFAULT false,
+      visible_from TIMESTAMPTZ,
+      visible_until TIMESTAMPTZ,
       sort_order INT NOT NULL DEFAULT 0,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `;
   await sql`ALTER TABLE admin_products ADD COLUMN IF NOT EXISTS is_hidden BOOLEAN NOT NULL DEFAULT false`;
+  await sql`ALTER TABLE admin_products ADD COLUMN IF NOT EXISTS hidden_always BOOLEAN NOT NULL DEFAULT false`;
+  await sql`ALTER TABLE admin_products ADD COLUMN IF NOT EXISTS visible_from TIMESTAMPTZ`;
+  await sql`ALTER TABLE admin_products ADD COLUMN IF NOT EXISTS visible_until TIMESTAMPTZ`;
   await sql`ALTER TABLE admin_products ADD COLUMN IF NOT EXISTS sort_order INT NOT NULL DEFAULT 0`;
 }
 
@@ -339,16 +348,45 @@ export async function getMergedCatalogProductsFromNeon(): Promise<{
 export async function getMergedStorefrontProducts() {
   const { products } = await getMergedCatalogProductsFromNeon();
   const staticBySlug = new Map(PRODUCTS.map((p) => [p.slug, p]));
+  const sql = await getSql();
+  const catIdToSlug = new Map<string, string>();
+  if (sql) {
+    try {
+      await ensureCategoriesTable(sql);
+      const cats = (await sql`SELECT id, slug FROM admin_categories`) as Array<{
+        id: string;
+        slug: string;
+      }>;
+      for (const c of cats) {
+        catIdToSlug.set(c.id, c.slug);
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  const now = Date.now();
+  const isVisibleNow = (p: AdminProductRecord) => {
+    if (p.is_active === false) return false;
+    if (!p.is_hidden) return true;
+    if (p.hidden_always) return false;
+    if (!p.visible_from && !p.visible_until) return false;
+    const fromOk = !p.visible_from || new Date(p.visible_from).getTime() <= now;
+    const untilOk = !p.visible_until || new Date(p.visible_until).getTime() >= now;
+    return fromOk && untilOk;
+  };
+
   return products
-    .filter((p) => p.is_active !== false && !p.is_hidden)
+    .filter(isVisibleNow)
     .map((p) => {
       const base = staticBySlug.get(p.slug);
+      const resolvedCategorySlug = catIdToSlug.get(p.category_id) || p.category_id;
       return {
         id: p.id,
         slug: p.slug,
         sku: p.sku,
         nameHe: p.name_he,
-        categorySlug: p.category_id,
+        categorySlug: resolvedCategorySlug,
         shortDescriptionHe: p.short_desc_he || base?.shortDescriptionHe || "",
         descriptionHe:
           base?.descriptionHe ||
@@ -420,12 +458,20 @@ export async function upsertProductInNeon(input: {
   images_json?: Array<{ url: string; altHe: string; isPrimary?: boolean }>;
   is_featured?: boolean;
   is_active?: boolean;
+  is_hidden?: boolean;
+  hidden_always?: boolean;
+  visible_from?: string | null;
+  visible_until?: string | null;
 }): Promise<AdminProductRecord> {
   const sql = await getSql();
   if (!sql) throw new Error("DATABASE_URL לא מוגדר");
   await ensureProductsTable(sql);
   const brandingJson = JSON.stringify(input.branding_methods || []);
   const imagesJson = JSON.stringify(input.images_json || []);
+  const isHidden = Boolean(input.is_hidden);
+  const hiddenAlways = Boolean(input.hidden_always);
+  const visibleFrom = input.visible_from ? input.visible_from : null;
+  const visibleUntil = input.visible_until ? input.visible_until : null;
 
   if (input.id && /^[0-9a-f-]{36}$/i.test(input.id)) {
     const rows = await sql`
@@ -441,6 +487,10 @@ export async function upsertProductInNeon(input: {
         images_json = ${imagesJson}::jsonb,
         is_featured = ${Boolean(input.is_featured)},
         is_active = ${input.is_active !== false},
+        is_hidden = ${isHidden},
+        hidden_always = ${hiddenAlways},
+        visible_from = ${visibleFrom}::timestamptz,
+        visible_until = ${visibleUntil}::timestamptz,
         updated_at = NOW()
       WHERE id = ${input.id}::uuid
       RETURNING *
@@ -451,7 +501,8 @@ export async function upsertProductInNeon(input: {
   const rows = await sql`
     INSERT INTO admin_products (
       sku, slug, name_he, category_id, short_desc_he, min_order_qty, lead_time_he,
-      branding_methods, images_json, is_featured, is_active, updated_at
+      branding_methods, images_json, is_featured, is_active, is_hidden, hidden_always,
+      visible_from, visible_until, updated_at
     ) VALUES (
       ${input.sku.trim()},
       ${input.slug.trim()},
@@ -464,6 +515,10 @@ export async function upsertProductInNeon(input: {
       ${imagesJson}::jsonb,
       ${Boolean(input.is_featured)},
       ${input.is_active !== false},
+      ${isHidden},
+      ${hiddenAlways},
+      ${visibleFrom}::timestamptz,
+      ${visibleUntil}::timestamptz,
       NOW()
     )
     ON CONFLICT (sku) DO UPDATE SET
@@ -477,6 +532,10 @@ export async function upsertProductInNeon(input: {
       images_json = EXCLUDED.images_json,
       is_featured = EXCLUDED.is_featured,
       is_active = EXCLUDED.is_active,
+      is_hidden = EXCLUDED.is_hidden,
+      hidden_always = EXCLUDED.hidden_always,
+      visible_from = EXCLUDED.visible_from,
+      visible_until = EXCLUDED.visible_until,
       updated_at = NOW()
     RETURNING *
   `;

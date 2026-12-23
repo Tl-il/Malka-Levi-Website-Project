@@ -24,6 +24,10 @@ interface ProductRow {
   images_json: Array<{ url: string; altHe: string; isPrimary?: boolean }>;
   is_featured: boolean;
   is_active: boolean;
+  is_hidden?: boolean;
+  hidden_always?: boolean;
+  visible_from?: string | null;
+  visible_until?: string | null;
 }
 
 export default function AdminProductsPage() {
@@ -173,6 +177,10 @@ export default function AdminProductsPage() {
         images_json: editing.images_json || [],
         is_featured: Boolean(editing.is_featured),
         is_active: editing.is_active !== false,
+        is_hidden: Boolean(editing.is_hidden),
+        hidden_always: Boolean(editing.hidden_always),
+        visible_from: editing.visible_from ? new Date(editing.visible_from).toISOString() : null,
+        visible_until: editing.visible_until ? new Date(editing.visible_until).toISOString() : null,
       };
       const res = await fetch("/api/admin/products", {
         method: "POST",
@@ -397,7 +405,7 @@ export default function AdminProductsPage() {
                     className="h-11 w-full rounded-lg border border-purple-200 bg-white px-3 text-sm"
                   >
                     {categories.map((c) => (
-                      <option key={c.id} value={c.id}>
+                      <option key={c.slug} value={c.slug}>
                         {c.name_he}
                       </option>
                     ))}
@@ -495,6 +503,77 @@ export default function AdminProductsPage() {
                         </button>
                       </div>
                     ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="rounded-xl border border-purple-100 bg-[#FAFAFC] p-3">
+                <label className="flex items-center gap-2 text-xs font-bold text-[#171321]">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(editing.is_hidden)}
+                    onChange={(e) =>
+                      setEditing({
+                        ...editing,
+                        is_hidden: e.target.checked,
+                        hidden_always: e.target.checked ? Boolean(editing.hidden_always) : false,
+                      })
+                    }
+                  />
+                  מוסתר (ברירת מחדל: גלוי באתר)
+                </label>
+
+                {editing.is_hidden && (
+                  <div className="mt-3 space-y-3 border-t border-purple-100 pt-3">
+                    <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(editing.hidden_always)}
+                        onChange={(e) =>
+                          setEditing({ ...editing, hidden_always: e.target.checked })
+                        }
+                      />
+                      מוסתר תמיד
+                    </label>
+
+                    {!editing.hidden_always && (
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <div>
+                          <label className="mb-1 block text-xs font-bold text-slate-700">
+                            תאריך התחלה (גלוי החל מ-)
+                          </label>
+                          <input
+                            type="datetime-local"
+                            value={
+                              editing.visible_from
+                                ? new Date(editing.visible_from).toISOString().slice(0, 16)
+                                : ""
+                            }
+                            onChange={(e) =>
+                              setEditing({ ...editing, visible_from: e.target.value })
+                            }
+                            className="min-h-[40px] w-full rounded-lg border border-purple-200 bg-white px-2.5 text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-xs font-bold text-slate-700">
+                            תאריך סיום (גלוי עד-)
+                          </label>
+                          <input
+                            type="datetime-local"
+                            value={
+                              editing.visible_until
+                                ? new Date(editing.visible_until).toISOString().slice(0, 16)
+                                : ""
+                            }
+                            onChange={(e) =>
+                              setEditing({ ...editing, visible_until: e.target.value })
+                            }
+                            className="min-h-[40px] w-full rounded-lg border border-purple-200 bg-white px-2.5 text-xs"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
