@@ -13,6 +13,10 @@ export default function AdminSettingsPage() {
     address: string;
     facebook_url: string;
     default_whatsapp_msg: string;
+    hours: string;
+    hero_title: string;
+    hero_subtitle: string;
+    hero_cta_label: string;
   }>({
     site_name: SITE_CONFIG.businessNameHe,
     phone: SITE_CONFIG.phoneDisplay,
@@ -21,6 +25,10 @@ export default function AdminSettingsPage() {
     address: SITE_CONFIG.addressHe,
     facebook_url: SITE_CONFIG.facebookUrl,
     default_whatsapp_msg: "שלום מלכה לוי, הגעתי דרך האתר ואשמח לקבל הצעת מחיר למוצרי פרסום.",
+    hours: "א׳-ה׳ 09:00-18:00",
+    hero_title: "מוצרי פרסום ומיתוג לעסקים",
+    hero_subtitle: "מבחר רחב של מוצרי קידום מכירות ומתנות ממותגות עם לוגו החברה",
+    hero_cta_label: "לקטלוג המוצרים",
   });
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: "ok" | "error"; text: string } | null>(null);
@@ -40,6 +48,12 @@ export default function AdminSettingsPage() {
             default_whatsapp_msg:
               data.settings.default_whatsapp_msg ||
               "שלום מלכה לוי, הגעתי דרך האתר ואשמח לקבל הצעת מחיר למוצרי פרסום.",
+            hours: data.settings.hours || "א׳-ה׳ 09:00-18:00",
+            hero_title: data.settings.hero_title || "מוצרי פרסום ומיתוג לעסקים",
+            hero_subtitle:
+              data.settings.hero_subtitle ||
+              "מבחר רחב של מוצרי קידום מכירות ומתנות ממותגות עם לוגו החברה",
+            hero_cta_label: data.settings.hero_cta_label || "לקטלוג המוצרים",
           });
         }
       })

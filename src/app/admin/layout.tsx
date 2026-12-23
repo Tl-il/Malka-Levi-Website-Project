@@ -13,6 +13,7 @@ import {
   LogOut,
   ExternalLink,
   Megaphone,
+  FileText,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -21,6 +22,7 @@ const NAV_ITEMS = [
   { href: "/admin/products/import", label: "ייבוא קטלוג (CSV)", icon: Upload },
   { href: "/admin/categories", label: "קטגוריות ו-SEO", icon: FolderTree },
   { href: "/admin/promotions", label: "הטבות ובאנרים", icon: Megaphone },
+  { href: "/admin/blog", label: "בלוג ומאמרים", icon: FileText },
   { href: "/admin/leads", label: "פניות ולידים", icon: Inbox },
   { href: "/admin/settings", label: "הגדרות אתר", icon: Settings },
 ];

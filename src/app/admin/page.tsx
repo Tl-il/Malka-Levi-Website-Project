@@ -2,14 +2,17 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Package, FolderTree, Inbox, Plus, Upload, Megaphone } from "lucide-react";
+import { Package, Inbox, Plus, Upload, Megaphone, FileText } from "lucide-react";
 
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState({
     products: 0,
-    categories: 0,
+    neonManaged: 0,
+    hidden: 0,
     newLeads: 0,
     promotions: 0,
+    scheduledPromotions: 0,
+    publishedPosts: 0,
   });
 
   useEffect(() => {
@@ -17,15 +20,21 @@ export default function AdminDashboardPage() {
       .then((res) => res.json())
       .then((data: {
         productsCount?: number;
-        categoriesCount?: number;
+        neonManagedCount?: number;
+        hiddenCount?: number;
         newLeadsCount?: number;
         promotionsCount?: number;
+        scheduledPromotionsCount?: number;
+        publishedPostsCount?: number;
       }) => {
         setStats({
           products: data.productsCount ?? 0,
-          categories: data.categoriesCount ?? 0,
+          neonManaged: data.neonManagedCount ?? 0,
+          hidden: data.hiddenCount ?? 0,
           newLeads: data.newLeadsCount ?? 0,
           promotions: data.promotionsCount ?? 0,
+          scheduledPromotions: data.scheduledPromotionsCount ?? 0,
+          publishedPosts: data.publishedPostsCount ?? 0,
         });
       })
       .catch(() => {});
@@ -37,7 +46,7 @@ export default function AdminDashboardPage() {
         <div>
           <h1 className="text-2xl font-extrabold text-[#171321]">לוח בקרה</h1>
           <p className="text-sm text-slate-600">
-            סקירה כללית של הקטלוג, הבאנרים והפניות הנכנסות (מחובר ל-Neon)
+            סקירה כללית של הקטלוג, הבאנרים, הבלוג והפניות הנכנסות (מחובר ל-Neon)
           </p>
         </div>
 
@@ -73,25 +82,10 @@ export default function AdminDashboardPage() {
         >
           <Package className="mb-3 h-7 w-7 text-[#4A1D6E]" aria-hidden="true" />
           <p className="text-3xl font-extrabold text-[#171321]">{stats.products}</p>
-          <p className="mt-1 text-sm text-slate-600">מוצרים ב-Neon</p>
-        </Link>
-
-        <Link
-          href="/admin/categories"
-          className="rounded-2xl border border-purple-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
-        >
-          <FolderTree className="mb-3 h-7 w-7 text-[#4A1D6E]" aria-hidden="true" />
-          <p className="text-3xl font-extrabold text-[#171321]">{stats.categories}</p>
-          <p className="mt-1 text-sm text-slate-600">קטגוריות</p>
-        </Link>
-
-        <Link
-          href="/admin/promotions"
-          className="rounded-2xl border border-purple-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
-        >
-          <Megaphone className="mb-3 h-7 w-7 text-[#4A1D6E]" aria-hidden="true" />
-          <p className="text-3xl font-extrabold text-[#171321]">{stats.promotions}</p>
-          <p className="mt-1 text-sm text-slate-600">באנרים פעילים</p>
+          <p className="mt-1 text-sm font-semibold text-slate-700">מוצרים פעילים באתר</p>
+          <p className="mt-1 text-xs text-slate-500">
+            {stats.neonManaged} ב-Neon | {stats.hidden} מוסתרים
+          </p>
         </Link>
 
         <Link
@@ -100,7 +94,28 @@ export default function AdminDashboardPage() {
         >
           <Inbox className="mb-3 h-7 w-7 text-[#4A1D6E]" aria-hidden="true" />
           <p className="text-3xl font-extrabold text-[#171321]">{stats.newLeads}</p>
-          <p className="mt-1 text-sm text-slate-600">פניות חדשות לטיפול</p>
+          <p className="mt-1 text-sm font-semibold text-slate-700">פניות חדשות לטיפול</p>
+        </Link>
+
+        <Link
+          href="/admin/promotions"
+          className="rounded-2xl border border-purple-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
+        >
+          <Megaphone className="mb-3 h-7 w-7 text-[#4A1D6E]" aria-hidden="true" />
+          <p className="text-3xl font-extrabold text-[#171321]">{stats.promotions}</p>
+          <p className="mt-1 text-sm font-semibold text-slate-700">באנרים פעילים</p>
+          <p className="mt-1 text-xs text-slate-500">
+            {stats.scheduledPromotions} מתוזמנים לעתיד
+          </p>
+        </Link>
+
+        <Link
+          href="/admin/blog"
+          className="rounded-2xl border border-purple-100 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
+        >
+          <FileText className="mb-3 h-7 w-7 text-[#4A1D6E]" aria-hidden="true" />
+          <p className="text-3xl font-extrabold text-[#171321]">{stats.publishedPosts}</p>
+          <p className="mt-1 text-sm font-semibold text-slate-700">מאמרים מפורסמים</p>
         </Link>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import { getEnvVar } from "./env";
 import { LEGACY_CATEGORIES, SITE_CONFIG } from "@/data/site-config";
+import { PRODUCTS } from "@/data/catalog";
 
 async function getSql(): Promise<NeonQueryFunction<false, false> | null> {
   const url = (await getEnvVar("DATABASE_URL"))?.trim();
@@ -33,6 +34,10 @@ export interface SiteSettingsRecord {
   address: string;
   facebook_url: string;
   default_whatsapp_msg: string;
+  hours: string;
+  hero_title: string;
+  hero_subtitle: string;
+  hero_cta_label: string;
   updated_at?: string;
 }
 
@@ -47,9 +52,17 @@ async function ensureSettingsTable(sql: NeonQueryFunction<false, false>) {
       address TEXT NOT NULL,
       facebook_url TEXT NOT NULL,
       default_whatsapp_msg TEXT NOT NULL,
+      hours TEXT NOT NULL DEFAULT 'א׳-ה׳ 09:00-18:00',
+      hero_title TEXT NOT NULL DEFAULT 'מוצרי פרסום ומיתוג לעסקים',
+      hero_subtitle TEXT NOT NULL DEFAULT 'מבחר רחב של מוצרי קידום מכירות ומתנות ממותגות עם לוגו החברה',
+      hero_cta_label TEXT NOT NULL DEFAULT 'לקטלוג המוצרים',
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `;
+  await sql`ALTER TABLE admin_settings ADD COLUMN IF NOT EXISTS hours TEXT NOT NULL DEFAULT 'א׳-ה׳ 09:00-18:00'`;
+  await sql`ALTER TABLE admin_settings ADD COLUMN IF NOT EXISTS hero_title TEXT NOT NULL DEFAULT 'מוצרי פרסום ומיתוג לעסקים'`;
+  await sql`ALTER TABLE admin_settings ADD COLUMN IF NOT EXISTS hero_subtitle TEXT NOT NULL DEFAULT 'מבחר רחב של מוצרי קידום מכירות ומתנות ממותגות עם לוגו החברה'`;
+  await sql`ALTER TABLE admin_settings ADD COLUMN IF NOT EXISTS hero_cta_label TEXT NOT NULL DEFAULT 'לקטלוג המוצרים'`;
 }
 
 export async function getSiteSettingsFromNeon(): Promise<SiteSettingsRecord> {
@@ -62,6 +75,10 @@ export async function getSiteSettingsFromNeon(): Promise<SiteSettingsRecord> {
     address: SITE_CONFIG.addressHe,
     facebook_url: SITE_CONFIG.facebookUrl,
     default_whatsapp_msg: "שלום מלכה לוי, הגעתי דרך האתר ואשמח לקבל הצעת מחיר למוצרי פרסום.",
+    hours: "א׳-ה׳ 09:00-18:00",
+    hero_title: "מוצרי פרסום ומיתוג לעסקים",
+    hero_subtitle: "מבחר רחב של מוצרי קידום מכירות ומתנות ממותגות עם לוגו החברה",
+    hero_cta_label: "לקטלוג המוצרים",
   };
   const sql = await getSql();
   if (!sql) return defaults;
@@ -79,7 +96,8 @@ export async function upsertSiteSettingsInNeon(
   await ensureSettingsTable(sql);
   const rows = await sql`
     INSERT INTO admin_settings (
-      id, site_name, phone, whatsapp_number, email, address, facebook_url, default_whatsapp_msg, updated_at
+      id, site_name, phone, whatsapp_number, email, address, facebook_url, default_whatsapp_msg,
+      hours, hero_title, hero_subtitle, hero_cta_label, updated_at
     ) VALUES (
       'default',
       ${input.site_name},
@@ -89,6 +107,10 @@ export async function upsertSiteSettingsInNeon(
       ${input.address},
       ${input.facebook_url},
       ${input.default_whatsapp_msg},
+      ${input.hours || "א׳-ה׳ 09:00-18:00"},
+      ${input.hero_title || "מוצרי פרסום ומיתוג לעסקים"},
+      ${input.hero_subtitle || ""},
+      ${input.hero_cta_label || "לקטלוג המוצרים"},
       NOW()
     )
     ON CONFLICT (id) DO UPDATE SET
@@ -99,6 +121,10 @@ export async function upsertSiteSettingsInNeon(
       address = EXCLUDED.address,
       facebook_url = EXCLUDED.facebook_url,
       default_whatsapp_msg = EXCLUDED.default_whatsapp_msg,
+      hours = EXCLUDED.hours,
+      hero_title = EXCLUDED.hero_title,
+      hero_subtitle = EXCLUDED.hero_subtitle,
+      hero_cta_label = EXCLUDED.hero_cta_label,
       updated_at = NOW()
     RETURNING *
   `;
@@ -208,6 +234,9 @@ export interface AdminProductRecord {
   images_json: Array<{ url: string; altHe: string; isPrimary?: boolean }>;
   is_featured: boolean;
   is_active: boolean;
+  is_hidden?: boolean;
+  sort_order?: number;
+  source?: "neon" | "static";
   created_at?: string;
 }
 
@@ -226,18 +255,107 @@ async function ensureProductsTable(sql: NeonQueryFunction<false, false>) {
       images_json JSONB NOT NULL DEFAULT '[]'::jsonb,
       is_featured BOOLEAN NOT NULL DEFAULT false,
       is_active BOOLEAN NOT NULL DEFAULT true,
+      is_hidden BOOLEAN NOT NULL DEFAULT false,
+      sort_order INT NOT NULL DEFAULT 0,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `;
+  await sql`ALTER TABLE admin_products ADD COLUMN IF NOT EXISTS is_hidden BOOLEAN NOT NULL DEFAULT false`;
+  await sql`ALTER TABLE admin_products ADD COLUMN IF NOT EXISTS sort_order INT NOT NULL DEFAULT 0`;
 }
 
-export async function getProductsFromNeon(): Promise<AdminProductRecord[]> {
+export async function getMergedCatalogProductsFromNeon(): Promise<{
+  products: AdminProductRecord[];
+  stats: { totalActive: number; neonManaged: number; hidden: number };
+}> {
+  const staticRows: AdminProductRecord[] = PRODUCTS.filter((p) => p.isActive).map((p, idx) => ({
+    id: p.id,
+    sku: p.sku,
+    slug: p.slug,
+    name_he: p.nameHe,
+    category_id: p.categorySlug,
+    short_desc_he: p.shortDescriptionHe,
+    min_order_qty: p.minOrderQty,
+    lead_time_he: p.leadTimeDaysHe,
+    branding_methods: p.brandingMethods,
+    images_json: p.images,
+    is_featured: Boolean(p.isFeatured),
+    is_active: p.isActive,
+    is_hidden: false,
+    sort_order: idx + 1,
+    source: "static",
+  }));
+
+  const sql = await getSql();
+  if (!sql) {
+    return {
+      products: staticRows,
+      stats: { totalActive: staticRows.length, neonManaged: 0, hidden: 0 },
+    };
+  }
+
+  await ensureProductsTable(sql);
+  const neonRows = (await sql`
+    SELECT * FROM admin_products ORDER BY sort_order ASC, created_at DESC
+  `) as AdminProductRecord[];
+
+  const byKey = new Map<string, AdminProductRecord>();
+  for (const r of staticRows) {
+    byKey.set(r.slug, r);
+  }
+  for (const nr of neonRows) {
+    byKey.set(nr.slug, { ...nr, source: "neon" });
+  }
+
+  const merged = Array.from(byKey.values()).sort(
+    (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)
+  );
+  const hidden = merged.filter((p) => p.is_hidden || !p.is_active).length;
+  const totalActive = merged.length - hidden;
+
+  return {
+    products: merged,
+    stats: {
+      totalActive,
+      neonManaged: neonRows.length,
+      hidden,
+    },
+  };
+}
+
+export async function syncAllCatalogProductsToNeon(): Promise<{ synced: number }> {
   const sql = await getSql();
   if (!sql) throw new Error("DATABASE_URL לא מוגדר");
   await ensureProductsTable(sql);
-  const rows = await sql`SELECT * FROM admin_products ORDER BY created_at DESC`;
-  return rows as AdminProductRecord[];
+  let synced = 0;
+  for (let i = 0; i < PRODUCTS.length; i++) {
+    const p = PRODUCTS[i];
+    if (!p.isActive) continue;
+    await sql`
+      INSERT INTO admin_products (
+        sku, slug, name_he, category_id, short_desc_he, min_order_qty, lead_time_he,
+        branding_methods, images_json, is_featured, is_active, is_hidden, sort_order
+      ) VALUES (
+        ${p.sku},
+        ${p.slug},
+        ${p.nameHe},
+        ${p.categorySlug},
+        ${p.shortDescriptionHe},
+        ${p.minOrderQty},
+        ${p.leadTimeDaysHe},
+        ${JSON.stringify(p.brandingMethods)}::jsonb,
+        ${JSON.stringify(p.images)}::jsonb,
+        ${Boolean(p.isFeatured)},
+        ${p.isActive},
+        false,
+        ${i + 1}
+      )
+      ON CONFLICT (sku) DO NOTHING
+    `;
+    synced++;
+  }
+  return { synced };
 }
 
 export async function upsertProductInNeon(input: {
@@ -318,16 +436,20 @@ export async function upsertProductInNeon(input: {
 
 export async function toggleProductFieldInNeon(
   id: string,
-  field: "is_active" | "is_featured",
-  value: boolean
+  field: "is_active" | "is_featured" | "is_hidden" | "sort_order",
+  value: boolean | number
 ): Promise<void> {
   const sql = await getSql();
   if (!sql) throw new Error("DATABASE_URL לא מוגדר");
   await ensureProductsTable(sql);
   if (field === "is_active") {
-    await sql`UPDATE admin_products SET is_active = ${value}, updated_at = NOW() WHERE id = ${id}::uuid`;
-  } else {
-    await sql`UPDATE admin_products SET is_featured = ${value}, updated_at = NOW() WHERE id = ${id}::uuid`;
+    await sql`UPDATE admin_products SET is_active = ${Boolean(value)}, updated_at = NOW() WHERE id = ${id}::uuid`;
+  } else if (field === "is_featured") {
+    await sql`UPDATE admin_products SET is_featured = ${Boolean(value)}, updated_at = NOW() WHERE id = ${id}::uuid`;
+  } else if (field === "is_hidden") {
+    await sql`UPDATE admin_products SET is_hidden = ${Boolean(value)}, updated_at = NOW() WHERE id = ${id}::uuid`;
+  } else if (field === "sort_order") {
+    await sql`UPDATE admin_products SET sort_order = ${Number(value)}, updated_at = NOW() WHERE id = ${id}::uuid`;
   }
 }
 
@@ -344,18 +466,21 @@ export async function getAdminDashboardStatsFromNeon() {
     return {
       connected: false,
       error: health.error,
-      productsCount: 0,
-      categoriesCount: 0,
+      productsCount: PRODUCTS.filter((p) => p.isActive).length,
+      neonManagedCount: 0,
+      hiddenCount: 0,
+      categoriesCount: LEGACY_CATEGORIES.length,
       newLeadsCount: 0,
       promotionsCount: 0,
+      scheduledPromotionsCount: 0,
+      publishedPostsCount: 0,
     };
   }
   const sql = (await getSql())!;
-  await ensureProductsTable(sql);
   await ensureCategoriesTable(sql);
 
-  const [prodRes, catRes] = await Promise.all([
-    sql`SELECT COUNT(*)::int AS count FROM admin_products`,
+  const [{ stats }, catRes] = await Promise.all([
+    getMergedCatalogProductsFromNeon(),
     sql`SELECT COUNT(*)::int AS count FROM admin_categories`,
   ]);
 
@@ -368,18 +493,36 @@ export async function getAdminDashboardStatsFromNeon() {
   }
 
   let promotionsCount = 0;
+  let scheduledPromotionsCount = 0;
   try {
     const promoRes = await sql`SELECT COUNT(*)::int AS count FROM promo_banners WHERE is_active = true`;
     promotionsCount = Number(promoRes[0]?.count ?? 0);
+    const schedRes = await sql`
+      SELECT COUNT(*)::int AS count FROM promo_banners
+      WHERE is_active = true AND start_at IS NOT NULL AND start_at > NOW()
+    `;
+    scheduledPromotionsCount = Number(schedRes[0]?.count ?? 0);
   } catch {
     promotionsCount = 0;
   }
 
+  let publishedPostsCount = 0;
+  try {
+    const blogRes = await sql`SELECT COUNT(*)::int AS count FROM blog_posts WHERE status = 'published'`;
+    publishedPostsCount = Number(blogRes[0]?.count ?? 0);
+  } catch {
+    publishedPostsCount = 0;
+  }
+
   return {
     connected: true,
-    productsCount: Number(prodRes[0]?.count ?? 0),
-    categoriesCount: Number(catRes[0]?.count ?? 0),
+    productsCount: stats.totalActive,
+    neonManagedCount: stats.neonManaged,
+    hiddenCount: stats.hidden,
+    categoriesCount: Number(catRes[0]?.count ?? LEGACY_CATEGORIES.length),
     newLeadsCount,
     promotionsCount,
+    scheduledPromotionsCount,
+    publishedPostsCount,
   };
 }

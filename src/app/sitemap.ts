@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG, LEGACY_CATEGORIES } from "@/data/site-config";
 import { getAllProducts } from "@/data/catalog";
+import { getPublishedBlogPostsFromNeon } from "@/lib/blog-db";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = SITE_CONFIG.domain;
   const now = new Date();
 
@@ -31,5 +32,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes];
+  let blogRoutes: MetadataRoute.Sitemap = [];
+  try {
+    const posts = await getPublishedBlogPostsFromNeon();
+    blogRoutes = posts.map((post) => ({
+      url: `${base}/blog/${post.slug}`,
+      lastModified: new Date(post.updated_at || now),
+      changeFrequency: "weekly",
+      priority: 0.65,
+    }));
+  } catch {
+    blogRoutes = [];
+  }
+
+  return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...blogRoutes];
 }

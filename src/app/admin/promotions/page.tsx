@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus, Pencil, Trash2, Copy, Check, Megaphone } from "lucide-react";
+import { Plus, Pencil, Trash2, Copy, Check, Megaphone, Files } from "lucide-react";
 import { LEGACY_CATEGORIES } from "@/data/site-config";
 import type {
   PromoBannerRecord,
@@ -530,6 +530,21 @@ export default function AdminPromotionsPage() {
                     }`}
                   >
                     {b.is_active ? "פעיל" : "כבוי"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setEditing({
+                        ...b,
+                        id: undefined,
+                        title: `${b.title} (עותק)`,
+                      })
+                    }
+                    aria-label={`שכפול ${b.title}`}
+                    title="שכפל באנר"
+                    className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-purple-200 text-[#4A1D6E] hover:bg-[#F7F4FA]"
+                  >
+                    <Files className="h-4 w-4" aria-hidden="true" />
                   </button>
                   <button
                     type="button"

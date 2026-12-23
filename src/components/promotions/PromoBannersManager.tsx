@@ -15,15 +15,20 @@ const THEME_CLASSES: Record<PromoThemeVariant, string> = {
 
 function matchesTargetPage(target: string, pathname: string): boolean {
   if (!target || target === "all") return true;
-  if (target === "home") return pathname === "/";
-  if (target === "catalog") return pathname.startsWith("/catalog");
-  if (target === "product") return pathname.startsWith("/product/");
-  if (target === "quote") return pathname.startsWith("/quote");
-  if (target.startsWith("category:")) {
-    const slug = target.slice("category:".length);
-    return pathname === `/catalog/${slug}`;
-  }
-  return true;
+  const targets = target.split(",").map((t) => t.trim()).filter(Boolean);
+  if (targets.length === 0 || targets.includes("all")) return true;
+  return targets.some((t) => {
+    if (t === "home") return pathname === "/";
+    if (t === "catalog") return pathname.startsWith("/catalog");
+    if (t === "product") return pathname.startsWith("/product/");
+    if (t === "quote") return pathname.startsWith("/quote");
+    if (t === "blog") return pathname.startsWith("/blog");
+    if (t.startsWith("category:")) {
+      const slug = t.slice("category:".length);
+      return pathname === `/catalog/${slug}`;
+    }
+    return false;
+  });
 }
 
 function shouldShowByFrequency(banner: PromoBannerRecord): boolean {
