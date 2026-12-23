@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { getStaticPageOverride } from "@/lib/cms-db";
+
+export const dynamic = "force-dynamic";
 import { AboutContactSection } from "@/components/home/AboutContactSection";
 import { SITE_CONFIG } from "@/data/site-config";
 
@@ -22,7 +25,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const cmsOverride = await getStaticPageOverride("contact");
+  void cmsOverride;
   return (
     <div className="bg-white pb-24">
       <section className="border-b border-slate-100 bg-[#FAFAFC] py-10">

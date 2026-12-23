@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { getStaticPageOverride } from "@/lib/cms-db";
+
+export const dynamic = "force-dynamic";
 import Link from "next/link";
 import { Award, CheckCircle2, Layers, ShieldCheck, Truck } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
@@ -57,7 +60,18 @@ const PROCESS_STEPS = [
   { step: "04", title: "אספקה מהירה", desc: "משלוח מסודר עד פתח העסק בכל רחבי הארץ." },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const cmsOverride = await getStaticPageOverride("about");
+  if (cmsOverride) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+        <h1 className="text-3xl font-extrabold text-[#171321]">{cmsOverride.title}</h1>
+        <div className="mt-6 whitespace-pre-line text-base leading-relaxed text-[#171321]">
+          {cmsOverride.content_md}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="bg-white pb-20">
       <section className="border-b border-slate-100 bg-[#FAFAFC] py-12">

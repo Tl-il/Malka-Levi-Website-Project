@@ -178,6 +178,28 @@ export async function logAudit(
   }
 }
 
+export async function getStaticPageOverride(slug: string): Promise<{
+  title: string;
+  content_md: string;
+} | null> {
+  try {
+    const sql = await getSql();
+    if (!sql) return null;
+    await ensureCmsTables(sql);
+    const rows = await sql`
+      SELECT title, content_md FROM static_pages
+      WHERE slug = ${slug} AND is_published = true
+      LIMIT 1
+    `;
+    if (rows.length === 0) return null;
+    const row = rows[0] as { title: string; content_md: string };
+    if (!row.content_md?.trim()) return null;
+    return row;
+  } catch {
+    return null;
+  }
+}
+
 export async function getCmsSql() {
   const sql = await getSql();
   if (!sql) throw new Error("DATABASE_URL לא מוגדר");

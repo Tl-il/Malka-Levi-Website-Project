@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { getStaticPageOverride } from "@/lib/cms-db";
+
+export const dynamic = "force-dynamic";
 import { SITE_CONFIG } from "@/data/site-config";
 
 export const metadata: Metadata = {
@@ -20,7 +23,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AccessibilityPage() {
+export default async function AccessibilityPage() {
+  const cmsOverride = await getStaticPageOverride("accessibility");
+  if (cmsOverride) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+        <h1 className="text-3xl font-extrabold text-[#171321]">{cmsOverride.title}</h1>
+        <div className="mt-6 whitespace-pre-line text-base leading-relaxed text-[#171321]">
+          {cmsOverride.content_md}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-6">
       <h1 className="text-3xl font-extrabold text-[#171321]">הצהרת נגישות</h1>
