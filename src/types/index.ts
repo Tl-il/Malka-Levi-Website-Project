@@ -30,6 +30,7 @@ export interface Product {
   categorySlug: string;
   shortDescriptionHe: string;
   descriptionHe: string;
+  metaDescriptionHe?: string;
   images: Array<{ url: string; altHe: string; isPrimary?: boolean }>;
   colors: Array<{ nameHe: string; hex: string }>;
   brandingMethods: BrandingMethod[];
