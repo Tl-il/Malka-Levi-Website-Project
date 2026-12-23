@@ -37,12 +37,25 @@ export default function AdminProductsPage() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
+  const hasSupabase = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL);
+
   const loadData = async () => {
     setLoading(true);
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    if (!hasSupabase) {
       setCategories(
         LEGACY_CATEGORIES.map((c) => ({ id: c.slug, slug: c.slug, name_he: c.nameHe }))
       );
+      const savedRaw =
+        typeof window !== "undefined" ? localStorage.getItem("ml_admin_products") : null;
+      if (savedRaw) {
+        try {
+          setProducts(JSON.parse(savedRaw) as ProductRow[]);
+          setLoading(false);
+          return;
+        } catch {
+          // fallback to static catalog
+        }
+      }
       setProducts(
         PRODUCTS.filter((p) => p.isActive).map((p) => ({
           id: p.id,
@@ -80,7 +93,20 @@ export default function AdminProductsPage() {
     await fetch("/api/admin/revalidate", { method: "POST" });
   };
 
+  const persistLocalProducts = (next: ProductRow[]) => {
+    setProducts(next);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("ml_admin_products", JSON.stringify(next));
+    }
+  };
+
   const toggleField = async (id: string, field: "is_active" | "is_featured", current: boolean) => {
+    if (!hasSupabase) {
+      persistLocalProducts(
+        products.map((p) => (p.id === id ? { ...p, [field]: !current } : p))
+      );
+      return;
+    }
     const supabase = createClient();
     await supabase.from("products").update({ [field]: !current }).eq("id", id);
     setProducts((prev) =>
@@ -91,6 +117,10 @@ export default function AdminProductsPage() {
 
   const handleDelete = async (id: string) => {
     if (!confirm("האם למחוק את המוצר מהקטלוג?")) return;
+    if (!hasSupabase) {
+      persistLocalProducts(products.filter((p) => p.id !== id));
+      return;
+    }
     const supabase = createClient();
     await supabase.from("products").delete().eq("id", id);
     setProducts((prev) => prev.filter((p) => p.id !== id));
@@ -102,6 +132,24 @@ export default function AdminProductsPage() {
     if (!file || !editing) return;
     setUploading(true);
     try {
+      if (!hasSupabase) {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("שגיאה בקריאת הקובץ"));
+          reader.readAsDataURL(file);
+        });
+        const currentImages = editing.images_json || [];
+        setEditing({
+          ...editing,
+          images_json: [
+            ...currentImages,
+            { url: dataUrl, altHe: editing.name_he || "תמונת מוצר", isPrimary: currentImages.length === 0 },
+          ],
+        });
+        return;
+      }
+
       const supabase = createClient();
       const ext = file.name.split(".").pop() || "jpg";
       const filePath = `products/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
@@ -140,7 +188,6 @@ export default function AdminProductsPage() {
 
     setSaving(true);
     try {
-      const supabase = createClient();
       const slug =
         editing.slug?.trim() ||
         `${editing.sku.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
@@ -151,13 +198,31 @@ export default function AdminProductsPage() {
         name_he: editing.name_he.trim(),
         category_id: editing.category_id,
         short_desc_he: editing.short_desc_he || "",
-        min_order_qty: Number(editing.min_order_qty) || 50,
+        min_order_qty: Number(editing.min_order_qty) || 1,
         lead_time_he: editing.lead_time_he || "7-10 ימי עסקים",
         branding_methods: editing.branding_methods || [],
         images_json: editing.images_json || [],
         is_featured: Boolean(editing.is_featured),
         is_active: editing.is_active !== false,
       };
+
+      if (!hasSupabase) {
+        if (editing.id) {
+          persistLocalProducts(
+            products.map((p) => (p.id === editing.id ? { ...p, ...payload, id: editing.id } : p))
+          );
+        } else {
+          const newProduct: ProductRow = {
+            ...payload,
+            id: `local-${Date.now()}`,
+          };
+          persistLocalProducts([newProduct, ...products]);
+        }
+        setEditing(null);
+        return;
+      }
+
+      const supabase = createClient();
 
       if (editing.id) {
         await supabase.from("products").update(payload).eq("id", editing.id);
