@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { MessageCircle, Download, Phone, Mail, Trash2 } from "lucide-react";
 
 interface LeadRow {
@@ -56,15 +55,11 @@ export default function AdminLeadsPage() {
   };
 
   const downloadLogo = async (path: string) => {
-    const supabase = createClient();
-    const { data } = await supabase.storage
-      .from("customer-logos")
-      .createSignedUrl(path, 60);
-    if (data?.signedUrl) {
-      window.open(data.signedUrl, "_blank", "noopener,noreferrer");
-    } else {
-      alert("לא ניתן להפיק קישור הורדה לקובץ.");
+    if (path.startsWith("http") || path.startsWith("data:")) {
+      window.open(path, "_blank", "noopener,noreferrer");
+      return;
     }
+    alert("קובץ הלוגו שמור בתיקיית הפניות.");
   };
 
   const deleteLead = async (id: string) => {

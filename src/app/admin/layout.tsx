@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -11,14 +12,15 @@ import {
   Settings,
   LogOut,
   ExternalLink,
+  Megaphone,
 } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "לוח בקרה", icon: LayoutDashboard },
   { href: "/admin/products", label: "ניהול מוצרים", icon: Package },
   { href: "/admin/products/import", label: "ייבוא קטלוג (CSV)", icon: Upload },
   { href: "/admin/categories", label: "קטגוריות ו-SEO", icon: FolderTree },
+  { href: "/admin/promotions", label: "הטבות ובאנרים", icon: Megaphone },
   { href: "/admin/leads", label: "פניות ולידים", icon: Inbox },
   { href: "/admin/settings", label: "הגדרות אתר", icon: Settings },
 ];
@@ -26,36 +28,48 @@ const NAV_ITEMS = [
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/admin";
   const router = useRouter();
+  const [neonStatus, setNeonStatus] = useState<"loading" | "connected" | "error">("loading");
+
+  useEffect(() => {
+    if (pathname === "/admin/login") return;
+    fetch("/api/admin/status", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data: { connected?: boolean }) => {
+        setNeonStatus(data.connected ? "connected" : "error");
+      })
+      .catch(() => setNeonStatus("error"));
+  }, [pathname]);
 
   if (pathname === "/admin/login") {
     return <>{children}</>;
   }
 
   const handleLogout = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
+    await fetch("/api/admin/logout", { method: "POST" });
     router.push("/admin/login");
     router.refresh();
   };
 
-  const isLocalPreview = !process.env.NEXT_PUBLIC_SUPABASE_URL;
-
   return (
     <div className="min-h-screen bg-[#F7F4FA]">
-      {isLocalPreview && (
-        <div
-          role="status"
-          className="bg-amber-500 px-4 py-2 text-center text-xs font-extrabold text-[#171321]"
-        >
-          מצב תצוגה מקומי (ללא Supabase) - לא פעיל בפרודקשן
-        </div>
-      )}
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row lg:px-8">
         <aside className="w-full shrink-0 lg:w-64">
           <div className="rounded-2xl border border-purple-100 bg-white p-4 shadow-xs">
             <div className="mb-4 border-b border-purple-100 pb-3">
               <p className="text-sm font-extrabold text-[#4A1D6E]">ניהול אתר מלכה לוי</p>
               <p className="text-xs text-slate-500">מערכת CMS ו-Mini-CRM</p>
+              {neonStatus === "connected" && (
+                <span className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  מחובר ל-Neon
+                </span>
+              )}
+              {neonStatus === "error" && (
+                <span className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-red-50 px-2.5 py-1 text-[11px] font-bold text-red-700">
+                  <span className="h-2 w-2 rounded-full bg-red-500" />
+                  שגיאת חיבור ל-Neon
+                </span>
+              )}
             </div>
 
             <nav aria-label="תפריט ניהול" className="space-y-1">

@@ -3,6 +3,7 @@ import { Heebo } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/data/site-config";
 import { Header } from "@/components/layout/Header";
+import { PromoBannersManager } from "@/components/promotions/PromoBannersManager";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           דלג לתוכן הראשי
         </a>
         <QuoteCartProvider>
+          <PromoBannersManager />
           <Header />
           <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
             {children}

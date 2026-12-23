@@ -1,60 +1,83 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
-import { SITE_CONFIG } from "@/data/site-config";
 import { Save } from "lucide-react";
+import { SITE_CONFIG } from "@/data/site-config";
 
 export default function AdminSettingsPage() {
-  const [phone, setPhone] = useState<string>(SITE_CONFIG.phoneDisplay);
-  const [whatsappMessage, setWhatsappMessage] = useState<string>(SITE_CONFIG.whatsappDefaultMessage);
-  const [coordinatorName, setCoordinatorName] = useState<string>(SITE_CONFIG.accessibilityCoordinatorName);
-  const [bannerText, setBannerText] = useState<string>("");
+  const [form, setForm] = useState<{
+    site_name: string;
+    phone: string;
+    whatsapp_number: string;
+    email: string;
+    address: string;
+    facebook_url: string;
+    default_whatsapp_msg: string;
+  }>({
+    site_name: SITE_CONFIG.businessNameHe,
+    phone: SITE_CONFIG.phoneDisplay,
+    whatsapp_number: SITE_CONFIG.whatsappNumber,
+    email: SITE_CONFIG.email,
+    address: SITE_CONFIG.addressHe,
+    facebook_url: SITE_CONFIG.facebookUrl,
+    default_whatsapp_msg: "שלום מלכה לוי, הגעתי דרך האתר ואשמח לקבל הצעת מחיר למוצרי פרסום.",
+  });
   const [saving, setSaving] = useState(false);
-  const [savedMsg, setSavedMsg] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ type: "ok" | "error"; text: string } | null>(null);
 
   useEffect(() => {
-    async function load() {
-      const supabase = createClient();
-      const { data } = await supabase
-        .from("site_settings")
-        .select("*")
-        .eq("key", "general")
-        .single();
-      if (data?.value_json) {
-        const v = data.value_json as Record<string, string>;
-        if (v.phone) setPhone(v.phone);
-        if (v.whatsappMessage) setWhatsappMessage(v.whatsappMessage);
-        if (v.coordinatorName) setCoordinatorName(v.coordinatorName);
-        if (v.bannerText) setBannerText(v.bannerText);
-      }
-    }
-    load();
+    fetch("/api/admin/settings", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data: { settings?: typeof form; error?: string }) => {
+        if (data.settings) {
+          setForm({
+            site_name: data.settings.site_name || SITE_CONFIG.businessNameHe,
+            phone: data.settings.phone || SITE_CONFIG.phoneDisplay,
+            whatsapp_number: data.settings.whatsapp_number || SITE_CONFIG.whatsappNumber,
+            email: data.settings.email || SITE_CONFIG.email,
+            address: data.settings.address || SITE_CONFIG.addressHe,
+            facebook_url: data.settings.facebook_url || SITE_CONFIG.facebookUrl,
+            default_whatsapp_msg:
+              data.settings.default_whatsapp_msg ||
+              "שלום מלכה לוי, הגעתי דרך האתר ואשמח לקבל הצעת מחיר למוצרי פרסום.",
+          });
+        }
+      })
+      .catch(() => {
+        setMessage({ type: "error", text: "שגיאה בטעינת ההגדרות מ-Neon." });
+      });
   }, []);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
-    setSavedMsg(null);
+    setMessage(null);
     try {
-      const supabase = createClient();
-      await supabase.from("site_settings").upsert({
-        key: "general",
-        value_json: { phone, whatsappMessage, coordinatorName, bannerText },
+      const res = await fetch("/api/admin/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
       });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setMessage({ type: "error", text: data.error || "שגיאה בשמירת ההגדרות." });
+        return;
+      }
       await fetch("/api/admin/revalidate", { method: "POST" });
-      setSavedMsg("ההגדרות נשמרו בהצלחה.");
+      setMessage({ type: "ok", text: "ההגדרות נשמרו בהצלחה ב-Neon." });
+    } catch {
+      setMessage({ type: "error", text: "שגיאת רשת בשמירת ההגדרות." });
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-2xl border border-purple-100 bg-white p-6 shadow-xs">
-        <h1 className="text-2xl font-bold text-[#171321]">הגדרות אתר כלליות</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          עדכון פרטי התקשרות, הודעת וואטסאפ, רכז נגישות ובאנר עונתי.
+    <div className="max-w-2xl space-y-6">
+      <div>
+        <h1 className="text-2xl font-extrabold text-[#171321]">הגדרות אתר</h1>
+        <p className="text-sm text-slate-600">
+          פרטי יצירת קשר והודעת וואטסאפ ברירת מחדל (נשמר ב-Neon)
         </p>
       </div>
 
@@ -63,52 +86,85 @@ export default function AdminSettingsPage() {
         className="space-y-4 rounded-2xl border border-purple-100 bg-white p-6 shadow-xs"
       >
         <div>
-          <label className="mb-1 block text-sm font-bold text-slate-700">טלפון לתצוגה</label>
+          <label className="mb-1 block text-xs font-bold text-[#171321]">שם העסק</label>
           <input
             type="text"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="h-11 w-full rounded-lg border border-purple-200 px-3 text-sm"
+            value={form.site_name}
+            onChange={(e) => setForm({ ...form, site_name: e.target.value })}
+            className="min-h-[44px] w-full rounded-xl border border-purple-200 px-3 text-sm"
+          />
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-xs font-bold text-[#171321]">טלפון לתצוגה</label>
+            <input
+              type="text"
+              value={form.phone}
+              onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              className="min-h-[44px] w-full rounded-xl border border-purple-200 px-3 text-sm"
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-bold text-[#171321]">מספר וואטסאפ</label>
+            <input
+              type="text"
+              value={form.whatsapp_number}
+              onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })}
+              className="min-h-[44px] w-full rounded-xl border border-purple-200 px-3 text-sm"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="mb-1 block text-xs font-bold text-[#171321]">דוא״ל</label>
+          <input
+            type="email"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            className="min-h-[44px] w-full rounded-xl border border-purple-200 px-3 text-sm"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-bold text-slate-700">הודעת וואטסאפ ברירת מחדל</label>
+          <label className="mb-1 block text-xs font-bold text-[#171321]">כתובת</label>
+          <input
+            type="text"
+            value={form.address}
+            onChange={(e) => setForm({ ...form, address: e.target.value })}
+            className="min-h-[44px] w-full rounded-xl border border-purple-200 px-3 text-sm"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1 block text-xs font-bold text-[#171321]">
+            הודעת וואטסאפ ברירת מחדל
+          </label>
           <textarea
-            rows={2}
-            value={whatsappMessage}
-            onChange={(e) => setWhatsappMessage(e.target.value)}
-            className="w-full rounded-lg border border-purple-200 p-3 text-sm"
+            rows={3}
+            value={form.default_whatsapp_msg}
+            onChange={(e) => setForm({ ...form, default_whatsapp_msg: e.target.value })}
+            className="w-full rounded-xl border border-purple-200 p-3 text-sm"
           />
         </div>
 
-        <div>
-          <label className="mb-1 block text-sm font-bold text-slate-700">שם רכז/ת נגישות (ת״י 5568)</label>
-          <input
-            type="text"
-            value={coordinatorName}
-            onChange={(e) => setCoordinatorName(e.target.value)}
-            className="h-11 w-full rounded-lg border border-purple-200 px-3 text-sm"
-          />
-        </div>
-
-        <div>
-          <label className="mb-1 block text-sm font-bold text-slate-700">באנר הודעה עונתי (אופציונלי)</label>
-          <input
-            type="text"
-            value={bannerText}
-            onChange={(e) => setBannerText(e.target.value)}
-            placeholder="למשל: הזמנות לחגי תשרי — מומלץ להקדים הזמנה!"
-            className="h-11 w-full rounded-lg border border-purple-200 px-3 text-sm"
-          />
-        </div>
-
-        {savedMsg && <p className="text-sm font-bold text-emerald-700">{savedMsg}</p>}
+        {message && (
+          <p
+            role="status"
+            className={`rounded-xl px-4 py-2.5 text-sm font-bold ${
+              message.type === "ok"
+                ? "bg-emerald-50 text-emerald-700"
+                : "bg-red-50 text-red-700"
+            }`}
+          >
+            {message.text}
+          </p>
+        )}
 
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#4A1D6E] px-6 text-sm font-bold text-white hover:bg-[#351252] disabled:opacity-60"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#4A1D6E] px-6 text-sm font-bold text-white hover:bg-[#351252] disabled:opacity-60"
         >
           <Save className="h-4 w-4" aria-hidden="true" />
           <span>{saving ? "שומר..." : "שמור הגדרות"}</span>

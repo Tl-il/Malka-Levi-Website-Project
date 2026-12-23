@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { Plus, Search, Pencil, Trash2, Upload, X, Star } from "lucide-react";
 import { PRODUCTS } from "@/data/catalog";
 import { LEGACY_CATEGORIES } from "@/data/site-config";
@@ -36,53 +35,51 @@ export default function AdminProductsPage() {
   const [editing, setEditing] = useState<Partial<ProductRow> | null>(null);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-
-  const hasSupabase = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const [feedback, setFeedback] = useState<{ type: "ok" | "error"; text: string } | null>(null);
 
   const loadData = async () => {
     setLoading(true);
-    if (!hasSupabase) {
-      setCategories(
-        LEGACY_CATEGORIES.map((c) => ({ id: c.slug, slug: c.slug, name_he: c.nameHe }))
-      );
-      const savedRaw =
-        typeof window !== "undefined" ? localStorage.getItem("ml_admin_products") : null;
-      if (savedRaw) {
-        try {
-          setProducts(JSON.parse(savedRaw) as ProductRow[]);
-          setLoading(false);
-          return;
-        } catch {
-          // fallback to static catalog
-        }
+    try {
+      const [prodRes, catRes] = await Promise.all([
+        fetch("/api/admin/products", { cache: "no-store" }),
+        fetch("/api/admin/categories", { cache: "no-store" }),
+      ]);
+      const prodData = (await prodRes.json()) as { products?: ProductRow[]; error?: string };
+      const catData = (await catRes.json()) as { categories?: CategoryRow[]; error?: string };
+
+      if (catData.categories && catData.categories.length > 0) {
+        setCategories(catData.categories);
+      } else {
+        setCategories(
+          LEGACY_CATEGORIES.map((c) => ({ id: c.slug, slug: c.slug, name_he: c.nameHe }))
+        );
       }
-      setProducts(
-        PRODUCTS.filter((p) => p.isActive).map((p) => ({
-          id: p.id,
-          sku: p.sku,
-          slug: p.slug,
-          name_he: p.nameHe,
-          category_id: p.categorySlug,
-          short_desc_he: p.shortDescriptionHe,
-          min_order_qty: p.minOrderQty,
-          lead_time_he: p.leadTimeDaysHe,
-          branding_methods: p.brandingMethods,
-          images_json: p.images,
-          is_featured: Boolean(p.isFeatured),
-          is_active: p.isActive,
-        }))
-      );
+
+      if (prodData.products && prodData.products.length > 0) {
+        setProducts(prodData.products);
+      } else {
+        setProducts(
+          PRODUCTS.filter((p) => p.isActive).map((p) => ({
+            id: p.id,
+            sku: p.sku,
+            slug: p.slug,
+            name_he: p.nameHe,
+            category_id: p.categorySlug,
+            short_desc_he: p.shortDescriptionHe,
+            min_order_qty: p.minOrderQty,
+            lead_time_he: p.leadTimeDaysHe,
+            branding_methods: p.brandingMethods,
+            images_json: p.images,
+            is_featured: Boolean(p.isFeatured),
+            is_active: p.isActive,
+          }))
+        );
+      }
+    } catch {
+      setFeedback({ type: "error", text: "שגיאה בטעינת המוצרים מ-Neon." });
+    } finally {
       setLoading(false);
-      return;
     }
-    const supabase = createClient();
-    const [prodRes, catRes] = await Promise.all([
-      supabase.from("products").select("*").order("created_at", { ascending: false }),
-      supabase.from("categories").select("id, slug, name_he").order("display_order"),
-    ]);
-    if (prodRes.data) setProducts(prodRes.data as ProductRow[]);
-    if (catRes.data) setCategories(catRes.data as CategoryRow[]);
-    setLoading(false);
   };
 
   useEffect(() => {
@@ -93,22 +90,17 @@ export default function AdminProductsPage() {
     await fetch("/api/admin/revalidate", { method: "POST" });
   };
 
-  const persistLocalProducts = (next: ProductRow[]) => {
-    setProducts(next);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("ml_admin_products", JSON.stringify(next));
-    }
-  };
-
   const toggleField = async (id: string, field: "is_active" | "is_featured", current: boolean) => {
-    if (!hasSupabase) {
-      persistLocalProducts(
-        products.map((p) => (p.id === id ? { ...p, [field]: !current } : p))
-      );
+    setFeedback(null);
+    const res = await fetch("/api/admin/products", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, field, value: !current }),
+    });
+    if (!res.ok) {
+      setFeedback({ type: "error", text: "שגיאה בעדכון המוצר ב-Neon." });
       return;
     }
-    const supabase = createClient();
-    await supabase.from("products").update({ [field]: !current }).eq("id", id);
     setProducts((prev) =>
       prev.map((p) => (p.id === id ? { ...p, [field]: !current } : p))
     );
@@ -117,14 +109,19 @@ export default function AdminProductsPage() {
 
   const handleDelete = async (id: string) => {
     if (!confirm("האם למחוק את המוצר מהקטלוג?")) return;
-    if (!hasSupabase) {
-      persistLocalProducts(products.filter((p) => p.id !== id));
+    setFeedback(null);
+    const res = await fetch("/api/admin/products", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+    if (!res.ok) {
+      setFeedback({ type: "error", text: "שגיאה במחיקת המוצר מ-Neon." });
       return;
     }
-    const supabase = createClient();
-    await supabase.from("products").delete().eq("id", id);
     setProducts((prev) => prev.filter((p) => p.id !== id));
     await triggerRevalidate();
+    setFeedback({ type: "ok", text: "המוצר נמחק בהצלחה מ-Neon." });
   };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -132,46 +129,18 @@ export default function AdminProductsPage() {
     if (!file || !editing) return;
     setUploading(true);
     try {
-      if (!hasSupabase) {
-        const dataUrl = await new Promise<string>((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result || ""));
-          reader.onerror = () => reject(new Error("שגיאה בקריאת הקובץ"));
-          reader.readAsDataURL(file);
-        });
-        const currentImages = editing.images_json || [];
-        setEditing({
-          ...editing,
-          images_json: [
-            ...currentImages,
-            { url: dataUrl, altHe: editing.name_he || "תמונת מוצר", isPrimary: currentImages.length === 0 },
-          ],
-        });
-        return;
-      }
-
-      const supabase = createClient();
-      const ext = file.name.split(".").pop() || "jpg";
-      const filePath = `products/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-      const { error } = await supabase.storage
-        .from("catalog-images")
-        .upload(filePath, file, { upsert: false });
-
-      if (error) {
-        alert("שגיאה בהעלאת התמונה: " + error.message);
-        return;
-      }
-
-      const { data: urlData } = supabase.storage
-        .from("catalog-images")
-        .getPublicUrl(filePath);
-
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("שגיאה בקריאת הקובץ"));
+        reader.readAsDataURL(file);
+      });
       const currentImages = editing.images_json || [];
       setEditing({
         ...editing,
         images_json: [
           ...currentImages,
-          { url: urlData.publicUrl, altHe: editing.name_he || "תמונת מוצר", isPrimary: currentImages.length === 0 },
+          { url: dataUrl, altHe: editing.name_he || "תמונת מוצר", isPrimary: currentImages.length === 0 },
         ],
       });
     } finally {
@@ -185,14 +154,14 @@ export default function AdminProductsPage() {
       alert("נא למלא מק״ט, שם מוצר וקטגוריה.");
       return;
     }
-
     setSaving(true);
+    setFeedback(null);
     try {
       const slug =
         editing.slug?.trim() ||
         `${editing.sku.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-
       const payload = {
+        id: editing.id,
         sku: editing.sku.trim(),
         slug,
         name_he: editing.name_he.trim(),
@@ -205,34 +174,22 @@ export default function AdminProductsPage() {
         is_featured: Boolean(editing.is_featured),
         is_active: editing.is_active !== false,
       };
-
-      if (!hasSupabase) {
-        if (editing.id) {
-          persistLocalProducts(
-            products.map((p) => (p.id === editing.id ? { ...p, ...payload, id: editing.id } : p))
-          );
-        } else {
-          const newProduct: ProductRow = {
-            ...payload,
-            id: `local-${Date.now()}`,
-          };
-          persistLocalProducts([newProduct, ...products]);
-        }
-        setEditing(null);
+      const res = await fetch("/api/admin/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setFeedback({ type: "error", text: data.error || "שגיאה בשמירת המוצר ב-Neon." });
         return;
       }
-
-      const supabase = createClient();
-
-      if (editing.id) {
-        await supabase.from("products").update(payload).eq("id", editing.id);
-      } else {
-        await supabase.from("products").insert(payload);
-      }
-
       setEditing(null);
       await loadData();
       await triggerRevalidate();
+      setFeedback({ type: "ok", text: "המוצר נשמר בהצלחה ב-Neon." });
+    } catch {
+      setFeedback({ type: "error", text: "שגיאת רשת בשמירת המוצר." });
     } finally {
       setSaving(false);
     }
