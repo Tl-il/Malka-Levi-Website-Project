@@ -84,6 +84,10 @@ const NEW_CATALOG_PRODUCTS: Product[] = [
       { nameHe: "כחול רויאל", hex: "#1E40AF" },
       { nameHe: "זהב שמפניה", hex: "#D4AF37" },
     ],
+    colorImages: {
+      "אדום": "/images/catalog/office-accessories/angel-metallic-pen/angel-metallic-pen-red.webp",
+      "זהב שמפניה": "/images/catalog/office-accessories/angel-metallic-pen/angel-metallic-pen-gold.webp",
+    },
     brandingMethods: ["laser_engraving", "pad_print"],
     minOrderQty: 1,
     leadTimeDaysHe: "7-10 ימי עסקים",
@@ -135,6 +139,9 @@ const NEW_CATALOG_PRODUCTS: Product[] = [
       { nameHe: "סגול", hex: "#4A1D6E" },
       { nameHe: "כסוף", hex: "#C0C0C0" },
     ],
+    colorImages: {
+      "כסוף": "/images/catalog/office-accessories/monsoon-classic-metal-pen/monsoon-classic-pen-silver.webp",
+    },
     brandingMethods: ["laser_engraving", "pad_print"],
     minOrderQty: 1,
     leadTimeDaysHe: "7-10 ימי עסקים",
@@ -214,6 +221,10 @@ const NEW_CATALOG_PRODUCTS: Product[] = [
       { nameHe: "שחור מט", hex: "#1F1F23" },
       { nameHe: "לבן מט", hex: "#F7F7F7" },
     ],
+    colorImages: {
+      "שחור מט": "/images/catalog/bottles-mugs/thermo-mix-shaker/thermo-mix-shaker-black.webp",
+      "לבן מט": "/images/catalog/bottles-mugs/thermo-mix-shaker/thermo-mix-shaker-white.webp",
+    },
     brandingMethods: ["laser_engraving", "screen_print"],
     minOrderQty: 1,
     leadTimeDaysHe: "7-10 ימי עסקים",
@@ -260,6 +271,10 @@ const NEW_CATALOG_PRODUCTS: Product[] = [
       { nameHe: "כסוף מוברש", hex: "#B8BDC2" },
       { nameHe: "שחור מט", hex: "#1F1F23" },
     ],
+    colorImages: {
+      "כסוף מוברש": "/images/catalog/usb-electronics/metaluxe-cordless-table-lamp/metaluxe-table-lamp-silver.webp",
+      "שחור מט": "/images/catalog/usb-electronics/metaluxe-cordless-table-lamp/metaluxe-table-lamp-black.webp",
+    },
     brandingMethods: ["laser_engraving", "pad_print"],
     minOrderQty: 1,
     leadTimeDaysHe: "7-10 ימי עסקים",
@@ -307,6 +322,11 @@ const NEW_CATALOG_PRODUCTS: Product[] = [
       { nameHe: "כחול נייבי", hex: "#1E3A5F" },
       { nameHe: "בז׳", hex: "#D6C6B2" },
     ],
+    colorImages: {
+      "שחור": "/images/catalog/bags-luggage/swag-urban-waist-bag/swag-waist-bag-black.webp",
+      "כחול נייבי": "/images/catalog/bags-luggage/swag-urban-waist-bag/swag-waist-bag-blue.webp",
+      "בז׳": "/images/catalog/bags-luggage/swag-urban-waist-bag/swag-waist-bag-beige.webp",
+    },
     brandingMethods: ["screen_print", "dtf_print", "embroidery"],
     minOrderQty: 1,
     leadTimeDaysHe: "7-10 ימי עסקים",
@@ -380,4 +400,23 @@ export function getProductBySlug(slug: string): Product | undefined {
 
 export function getCategoryBySlug(slug: string) {
   return LEGACY_CATEGORIES.find((c) => c.slug === slug);
+}
+
+export function getProductImageForColor(
+  product: Product,
+  colorNameHe?: string
+): { url: string; altHe: string } {
+  const colorUrl = colorNameHe ? product.colorImages?.[colorNameHe] : undefined;
+  if (colorUrl) {
+    const matched = product.images.find((img) => img.url === colorUrl);
+    return {
+      url: colorUrl,
+      altHe: matched?.altHe || `${product.nameHe} בצבע ${colorNameHe}`,
+    };
+  }
+  const primary = product.images[0];
+  return {
+    url: primary?.url || "",
+    altHe: primary?.altHe || product.nameHe,
+  };
 }

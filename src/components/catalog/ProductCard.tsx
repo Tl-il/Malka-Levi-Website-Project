@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Plus, Eye, Check } from "lucide-react";
 import type { Product } from "@/types";
-import { BRANDING_METHOD_LABELS } from "@/data/catalog";
+import { BRANDING_METHOD_LABELS, getProductImageForColor } from "@/data/catalog";
 import { ProductLightbox } from "./ProductLightbox";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 
@@ -15,9 +15,10 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [selectedColor, setSelectedColor] = useState<string>("");
   const { items, addItem } = useQuoteCart();
   const cartItem = items.find((i) => i.productId === product.id);
-  const primaryImg = product.images[0];
+  const displayImg = getProductImageForColor(product, selectedColor);
 
   const handleQuickAdd = () => {
     addItem({
@@ -25,8 +26,9 @@ export function ProductCard({ product }: ProductCardProps) {
       sku: product.sku,
       slug: product.slug,
       nameHe: product.nameHe,
-      imageUrl: primaryImg?.url || "",
+      imageUrl: displayImg.url,
       quantity: product.minOrderQty,
+      selectedColorHe: selectedColor || undefined,
     });
   };
 
@@ -34,11 +36,11 @@ export function ProductCard({ product }: ProductCardProps) {
     <>
       <article className="group flex flex-col overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-xs transition-shadow hover:shadow-md">
         <div className="relative aspect-square bg-white p-4">
-          {primaryImg && (
+          {displayImg.url && (
             <Link href={`/product/${product.slug}`} className="block h-full w-full">
               <Image
-                src={primaryImg.url}
-                alt={primaryImg.altHe}
+                src={displayImg.url}
+                alt={displayImg.altHe}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
@@ -48,15 +50,26 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="flex flex-1 flex-col border-t border-purple-50 p-4">
-          <div className="mb-2 flex items-center gap-1.5">
-            {product.colors.map((color) => (
-              <span
-                key={color.nameHe}
-                title={color.nameHe}
-                className="h-3.5 w-3.5 rounded-full border border-slate-300"
-                style={{ backgroundColor: color.hex }}
-              />
-            ))}
+          <div className="mb-2 flex flex-wrap items-center gap-1.5">
+            {product.colors.map((color) => {
+              const isSelected = selectedColor === color.nameHe;
+              return (
+                <button
+                  key={color.nameHe}
+                  type="button"
+                  onClick={() => setSelectedColor(isSelected ? "" : color.nameHe)}
+                  title={color.nameHe}
+                  aria-label={`בחירת צבע ${color.nameHe}`}
+                  aria-pressed={isSelected}
+                  className={`h-4 w-4 rounded-full border transition-transform ${
+                    isSelected
+                      ? "scale-110 border-[#4A1D6E] ring-2 ring-[#4A1D6E] ring-offset-1"
+                      : "border-slate-300 hover:scale-110"
+                  }`}
+                  style={{ backgroundColor: color.hex }}
+                />
+              );
+            })}
             {product.brandingMethods && product.brandingMethods.length > 0 && (
               <span className="ms-auto text-xs font-medium text-slate-700">
                 {BRANDING_METHOD_LABELS[product.brandingMethods[0]] ?? product.brandingMethods[0]}

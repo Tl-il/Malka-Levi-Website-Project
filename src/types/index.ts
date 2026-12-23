@@ -33,6 +33,7 @@ export interface Product {
   metaDescriptionHe?: string;
   images: Array<{ url: string; altHe: string; isPrimary?: boolean }>;
   colors: Array<{ nameHe: string; hex: string }>;
+  colorImages?: Record<string, string>;
   brandingMethods: BrandingMethod[];
   minOrderQty: number;
   leadTimeDaysHe: string;

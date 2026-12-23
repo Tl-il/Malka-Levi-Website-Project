@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Plus, Minus, ShoppingBag, MessageCircle, Maximize2, Check } from "lucide-react";
 import type { BrandingMethod, Product } from "@/types";
-import { BRANDING_METHOD_LABELS } from "@/data/catalog";
+import { BRANDING_METHOD_LABELS, getProductImageForColor } from "@/data/catalog";
 import { SITE_CONFIG } from "@/data/site-config";
 import { ProductLightbox } from "./ProductLightbox";
 import { ProductCard } from "./ProductCard";
@@ -26,7 +26,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
   const { items, addItem } = useQuoteCart();
   const cartItem = items.find((i) => i.productId === product.id);
 
-  const primaryImg = product.images[0];
+  const primaryImg = getProductImageForColor(product, selectedColor);
   const whatsappText = `שלום מלכה לוי, אשמח להצעת מחיר עבור: ${product.nameHe}${
     selectedColor ? `, צבע: ${selectedColor}` : ""
   }${selectedMethod ? `, שיטת מיתוג: ${BRANDING_METHOD_LABELS[selectedMethod]}` : ""}.`;
