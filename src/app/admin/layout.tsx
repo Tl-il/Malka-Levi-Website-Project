@@ -18,13 +18,25 @@ import {
 
 const NAV_ITEMS = [
   { href: "/admin", label: "לוח בקרה", icon: LayoutDashboard },
-  { href: "/admin/products", label: "ניהול מוצרים", icon: Package },
-  { href: "/admin/products/import", label: "ייבוא קטלוג (CSV)", icon: Upload },
-  { href: "/admin/categories", label: "קטגוריות ו-SEO", icon: FolderTree },
-  { href: "/admin/promotions", label: "הטבות ובאנרים", icon: Megaphone },
-  { href: "/admin/blog", label: "בלוג ומאמרים", icon: FileText },
-  { href: "/admin/leads", label: "פניות ולידים", icon: Inbox },
+  { href: "/admin/products", label: "מוצרים", icon: Package },
+  { href: "/admin/products/import", label: "ייבוא CSV", icon: Upload },
+  { href: "/admin/categories", label: "קטגוריות", icon: FolderTree },
+  { href: "/admin/branding", label: "שיטות מיתוג", icon: Megaphone },
+  { href: "/admin/kits", label: "מארזים", icon: Package },
+  { href: "/admin/pages", label: "עמודים", icon: FileText },
+  { href: "/admin/menus", label: "תפריטים", icon: FolderTree },
+  { href: "/admin/promotions", label: "באנרים וקופונים", icon: Megaphone },
+  { href: "/admin/campaigns", label: "קמפיינים", icon: Megaphone },
+  { href: "/admin/blog", label: "מאמרים", icon: FileText },
+  { href: "/admin/trust", label: "שאלות נפוצות", icon: FileText },
+  { href: "/admin/leads", label: "לידים ופניות", icon: Inbox },
+  { href: "/admin/proposals", label: "הצעות פרטיות", icon: Inbox },
+  { href: "/admin/searches", label: "חיפושים ריקים", icon: Inbox },
+  { href: "/admin/media", label: "ספריית מדיה", icon: Upload },
+  { href: "/admin/seo", label: "SEO והפניות", icon: Settings },
   { href: "/admin/settings", label: "הגדרות אתר", icon: Settings },
+  { href: "/admin/themes", label: "מצבים עונתיים", icon: Settings },
+  { href: "/admin/audit", label: "יומן שינויים", icon: FileText },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
