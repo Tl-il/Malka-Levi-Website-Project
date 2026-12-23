@@ -16,8 +16,21 @@ interface ProductDetailViewProps {
   relatedProducts: Product[];
 }
 
+function renderLeadTimeBidi(text: string) {
+  const parts = text.split(/(\d+\s*-\s*\d+)/g);
+  return parts.map((part, i) =>
+    /^\d+\s*-\s*\d+$/.test(part) ? (
+      <span key={i} dir="ltr" className="inline-block">
+        {part.replace(/\s+/g, "")}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
 export function ProductDetailView({ product, relatedProducts }: ProductDetailViewProps) {
-  const [quantity, setQuantity] = useState(product.minOrderQty);
+  const [quantity, setQuantity] = useState(1);
   const [selectedColor, setSelectedColor] = useState(product.colors[0]?.nameHe || "");
   const [selectedImageUrl, setSelectedImageUrl] = useState<string>(
     () => getProductImageForColor(product, product.colors[0]?.nameHe || "").url
@@ -89,7 +102,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-contain p-4"
+                  className="object-contain p-4 mix-blend-multiply"
                 />
               </button>
             )}
@@ -129,7 +142,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
                       alt={img.altHe}
                       fill
                       sizes="96px"
-                      className="object-contain p-1"
+                      className="object-contain p-1 mix-blend-multiply"
                     />
                   </button>
                 );
@@ -142,7 +155,10 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
         <div className="space-y-5 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-              אספקה: {product.leadTimeDaysHe}
+              אספקה:{" "}
+              {renderLeadTimeBidi(
+                product.leadTimeDaysHe || "5-10 ימי עסקים בהתאם למוצר ולשיטת המיתוג"
+              )}
             </span>
           </div>
 
@@ -198,7 +214,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
                 id="branding-method-select"
                 value={selectedMethod}
                 onChange={(e) => setSelectedMethod(e.target.value as BrandingMethod)}
-                className="h-11 w-full max-w-xs rounded-lg border border-purple-200 bg-white px-3 text-sm"
+                className="h-11 w-full max-w-xs rounded-lg border border-purple-200 bg-white pr-3 pl-9 text-sm"
               >
                 {product.brandingMethods.map((m) => (
                   <option key={m} value={m}>
@@ -217,7 +233,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
             <div className="inline-flex items-center rounded-lg border border-purple-200 bg-white">
               <button
                 type="button"
-                onClick={() => setQuantity((q) => Math.max(product.minOrderQty, q - 10))}
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 aria-label="הפחתת כמות"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[#4A1D6E] hover:bg-[#F7F4FA]"
               >
@@ -225,15 +241,15 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
               </button>
               <input
                 type="number"
-                min={product.minOrderQty}
+                min={1}
                 value={quantity}
-                onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || product.minOrderQty))}
+                onChange={(e) => setQuantity(Math.max(1, Math.floor(Number(e.target.value)) || 1))}
                 aria-label="כמות"
                 className="h-11 w-20 border-x border-purple-100 text-center text-sm font-bold text-[#171321] focus:outline-none"
               />
               <button
                 type="button"
-                onClick={() => setQuantity((q) => q + 10)}
+                onClick={() => setQuantity((q) => q + 1)}
                 aria-label="הגדלת כמות"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[#4A1D6E] hover:bg-[#F7F4FA]"
               >

@@ -20,6 +20,10 @@ export function ProductCard({ product }: ProductCardProps) {
   const cartItem = items.find((i) => i.productId === product.id);
   const displayImg = getProductImageForColor(product, selectedColor);
 
+  const MAX_VISIBLE_SWATCHES = 5;
+  const visibleSwatches = product.colors.slice(0, MAX_VISIBLE_SWATCHES);
+  const extraSwatches = Math.max(0, product.colors.length - MAX_VISIBLE_SWATCHES);
+
   const handleQuickAdd = () => {
     addItem({
       productId: product.id,
@@ -27,14 +31,14 @@ export function ProductCard({ product }: ProductCardProps) {
       slug: product.slug,
       nameHe: product.nameHe,
       imageUrl: displayImg.url,
-      quantity: product.minOrderQty,
+      quantity: 1,
       selectedColorHe: selectedColor || undefined,
     });
   };
 
   return (
     <>
-      <article className="group flex flex-col overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-xs transition-shadow hover:shadow-md">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-xs transition-shadow hover:shadow-md">
         <div className="relative aspect-square bg-white p-4">
           {displayImg.url && (
             <Link href={`/product/${product.slug}`} className="block h-full w-full">
@@ -43,15 +47,15 @@ export function ProductCard({ product }: ProductCardProps) {
                 alt={displayImg.altHe}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
+                className="object-contain p-3 mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
           )}
         </div>
 
         <div className="flex flex-1 flex-col border-t border-purple-50 p-4">
-          <div className="mb-2 flex flex-wrap items-center gap-1.5">
-            {product.colors.map((color) => {
+          <div className="mb-2 flex h-5 items-center gap-1.5 overflow-hidden">
+            {visibleSwatches.map((color) => {
               const isSelected = selectedColor === color.nameHe;
               return (
                 <button
@@ -61,7 +65,7 @@ export function ProductCard({ product }: ProductCardProps) {
                   title={color.nameHe}
                   aria-label={`בחירת צבע ${color.nameHe}`}
                   aria-pressed={isSelected}
-                  className={`h-4 w-4 rounded-full border transition-transform ${
+                  className={`h-4 w-4 shrink-0 rounded-full border transition-transform ${
                     isSelected
                       ? "scale-110 border-[#4A1D6E] ring-2 ring-[#4A1D6E] ring-offset-1"
                       : "border-slate-300 hover:scale-110"
@@ -70,11 +74,17 @@ export function ProductCard({ product }: ProductCardProps) {
                 />
               );
             })}
-            {product.brandingMethods && product.brandingMethods.length > 0 && (
-              <span className="ms-auto text-xs font-medium text-slate-700">
-                {BRANDING_METHOD_LABELS[product.brandingMethods[0]] ?? product.brandingMethods[0]}
+            {extraSwatches > 0 && (
+              <span className="shrink-0 text-[11px] font-semibold text-slate-500">
+                +{extraSwatches}
               </span>
             )}
+            <Link
+              href={`/product/${product.slug}`}
+              className="ms-auto shrink-0 whitespace-nowrap text-xs font-medium text-[#4A1D6E] hover:underline"
+            >
+              לפרטים ←
+            </Link>
           </div>
 
           <h2 className="flex-1 text-base font-bold leading-snug text-[#171321]">
@@ -83,7 +93,13 @@ export function ProductCard({ product }: ProductCardProps) {
             </Link>
           </h2>
 
-          <div className="mt-4 flex items-center gap-2">
+          {product.brandingMethods && product.brandingMethods.length > 0 && (
+            <p className="mt-1.5 text-xs font-medium text-slate-500">
+              {BRANDING_METHOD_LABELS[product.brandingMethods[0]] ?? product.brandingMethods[0]}
+            </p>
+          )}
+
+          <div className="mt-auto flex items-center gap-2 pt-4">
             {cartItem ? (
               <Link
                 href="/quote"

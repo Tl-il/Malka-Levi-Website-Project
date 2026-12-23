@@ -23,7 +23,7 @@ const BRANDING_METHODS: BrandingMethod[] = [
     subtitle: "עמידות מוחלטת למתכת, עץ ונירוסטה",
     description:
       "הלייזר מסיר שכבה מיקרונית מפני השטח וחושף את המתכת שמתחת, כך שהלוגו לעולם לא מתקלף או דוהה גם בשטיפה יומיומית.",
-    leadTime: "5 עד 7 ימי עסקים",
+    leadTime: "5-7 ימי עסקים",
     suitableFor: "בקבוקים תרמיים, עטי מתכת, מארזי יוקרה ומוצרי USB",
     image: "/images/branding/laser-engraving.webp",
     imageAlt: "כוסות תרמיות צבעוניות המתאימות לחריטת לייזר מדויקת",
@@ -34,7 +34,7 @@ const BRANDING_METHODS: BrandingMethod[] = [
     subtitle: "צבעוניות מלאה וחדות צילומית",
     description:
       "התאמה מושלמת ללוגואים מרובי צבעים, גרדיאנטים ופרטים עדינים על גבי תיקים, צידניות, טקסטיל ומוצרי כנסים.",
-    leadTime: "5 עד 8 ימי עסקים",
+    leadTime: "5-8 ימי עסקים",
     suitableFor: "תיקי גב, צידניות, חולצות עבודה ומוצרי בד",
     image: "/images/branding/dtf-screen-print.webp",
     imageAlt: "תיק גב מתקפל שחור להדפסת DTF ומשי",
@@ -45,7 +45,7 @@ const BRANDING_METHODS: BrandingMethod[] = [
     subtitle: "טקסטורה תלת ממדית ונוכחות פרימיום",
     description:
       "תפירה צפופה בחוטי משי עמידים המעניקה לבגדי העבודה, הכובעים והגאדג'טים מראה ארגוני מוקפד לאורך שנים.",
-    leadTime: "7 עד 10 ימי עסקים",
+    leadTime: "7-10 ימי עסקים",
     suitableFor: "חולצות פולו, מעילי פליז, כובעים ומגבות",
     image: "/images/branding/embroidery.webp",
     imageAlt: "כובע מצחייה רשת שחור לרקמה ממוחשבת",
@@ -171,7 +171,10 @@ export function BrandingMethodsShowcase({
           <dl className="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-white p-3.5 text-xs">
             <div>
               <dt className="text-[var(--sc-ink-soft)]">זמן אספקה</dt>
-              <dd className="mt-0.5 font-bold text-[var(--sc-ink)]">{current.leadTime}</dd>
+              <dd className="mt-0.5 font-bold text-[var(--sc-ink)]">
+                <span dir="ltr">{current.leadTime.split(" ")[0]}</span>{" "}
+                {current.leadTime.split(" ").slice(1).join(" ")}
+              </dd>
             </div>
           </dl>
         </div>
@@ -226,7 +229,10 @@ export function BrandingMethodsShowcase({
                   <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-[#E3DBE9] pt-4 text-sm">
                     <div>
                       <dt className="text-xs text-[var(--sc-ink-soft)]">זמן אספקה</dt>
-                      <dd className="mt-0.5 font-bold text-[var(--sc-ink)]">{current.leadTime}</dd>
+                      <dd className="mt-0.5 font-bold text-[var(--sc-ink)]">
+                        <span dir="ltr">{current.leadTime.split(" ")[0]}</span>{" "}
+                        {current.leadTime.split(" ").slice(1).join(" ")}
+                      </dd>
                     </div>
                   </dl>
 
@@ -249,14 +255,14 @@ export function BrandingMethodsShowcase({
 
               {/* Left column (RTL end): Product stage */}
               <div className="col-span-7 relative flex">
-                <div className="relative min-h-[340px] w-full flex-1 overflow-hidden rounded-3xl bg-[var(--sc-surface)] sc-card-depth">
+                <div className="relative min-h-[340px] w-full flex-1 overflow-hidden rounded-3xl bg-white sc-card-depth">
                   {BRANDING_METHODS.map((method, idx) => {
                     const isVisible = idx === activeIndex;
                     return (
                       <div
                         key={method.id}
                         aria-hidden={!isVisible}
-                        className={`absolute inset-0 transition-opacity duration-200 ${
+                        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${
                           isVisible ? "opacity-100 z-10" : "opacity-0 pointer-events-none z-0"
                         }`}
                       >
@@ -265,7 +271,7 @@ export function BrandingMethodsShowcase({
                           alt={method.imageAlt}
                           fill
                           sizes="(max-width: 1024px) 60vw, 50vw"
-                          className="object-cover"
+                          className="object-contain p-6 mix-blend-multiply"
                         />
                       </div>
                     );

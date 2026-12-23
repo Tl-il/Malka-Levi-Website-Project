@@ -16,15 +16,50 @@ const AUDIENCE_PILLS = [
   "צוותי שטח ועבודה",
 ] as const;
 
-export function AudienceMatcherSection() {
+function matchesAudience(product: Product, audience: string): boolean {
+  if (audience === "הכל") return Boolean(product.isFeatured);
+  const tags = product.audienceTags || [];
+  if (tags.includes(audience)) return true;
+
+  // Smart fallback mapping based on existing tags & category
+  if (audience === "כנסים ותערוכות") {
+    return (
+      tags.includes("כנסים ואירועים") ||
+      ["office-accessories", "bags-luggage", "keychains"].includes(product.categorySlug)
+    );
+  }
+  if (audience === "צוותי שטח ועבודה") {
+    return (
+      tags.includes("ימי גיבוש ונופש") ||
+      tags.includes("ספורט ואירועים") ||
+      ["textile-workwear", "coolers", "bottles-mugs"].includes(product.categorySlug)
+    );
+  }
+  return false;
+}
+
+const MAX_VISIBLE_SWATCHES = 5;
+
+export function AudienceMatcherSection({ products }: { products?: Product[] }) {
+  const sourceProducts = (products && products.length > 0 ? products : PRODUCTS).filter(
+    (p) => p.isActive
+  );
   const [selectedAudience, setSelectedAudience] = useState<string>("הכל");
   const [selectedColors, setSelectedColors] = useState<Record<string, string>>({});
   const { items, addItem } = useQuoteCart();
 
-  const visibleProducts =
-    selectedAudience === "הכל"
-      ? PRODUCTS.filter((p) => p.isActive && p.isFeatured)
-      : PRODUCTS.filter((p) => p.isActive && p.audienceTags.includes(selectedAudience));
+  // Hide any tab that has 0 matching products so an empty grid can never appear
+  const availablePills = AUDIENCE_PILLS.filter(
+    (pill) => sourceProducts.some((p) => matchesAudience(p, pill))
+  );
+
+  const activeAudience = availablePills.includes(selectedAudience as (typeof AUDIENCE_PILLS)[number])
+    ? selectedAudience
+    : availablePills[0] || "הכל";
+
+  const visibleProducts = sourceProducts
+    .filter((p) => matchesAudience(p, activeAudience))
+    .slice(0, 8);
 
   const handleQuickAdd = (product: Product) => {
     addItem({
@@ -33,9 +68,11 @@ export function AudienceMatcherSection() {
       sku: product.sku,
       nameHe: product.nameHe,
       imageUrl: product.images[0]?.url || "",
-      quantity: product.minOrderQty,
+      quantity: 1,
     });
   };
+
+  if (visibleProducts.length === 0) return null;
 
   return (
     <section
@@ -56,9 +93,9 @@ export function AudienceMatcherSection() {
             </div>
             <Link
               href={
-                selectedAudience === "הכל"
+                activeAudience === "הכל"
                   ? "/catalog"
-                  : `/catalog?audience=${encodeURIComponent(selectedAudience)}`
+                  : `/catalog?audience=${encodeURIComponent(activeAudience)}`
               }
               className="hidden items-center gap-1.5 text-sm font-bold text-[#4A1D6E] hover:underline sm:inline-flex shrink-0"
             >
@@ -68,8 +105,8 @@ export function AudienceMatcherSection() {
           </div>
 
           <div className="flex flex-wrap gap-2" role="group" aria-label="סינון לפי קהל יעד">
-            {AUDIENCE_PILLS.map((pill) => {
-              const isActive = selectedAudience === pill;
+            {availablePills.map((pill) => {
+              const isActive = activeAudience === pill;
               return (
                 <button
                   key={pill}
@@ -94,10 +131,12 @@ export function AudienceMatcherSection() {
             const selectedColor = selectedColors[product.id] || "";
             const displayImg = getProductImageForColor(product, selectedColor);
             const cartItem = items.find((i) => i.productId === product.id);
+            const visibleSwatches = product.colors.slice(0, MAX_VISIBLE_SWATCHES);
+            const extraSwatches = Math.max(0, product.colors.length - MAX_VISIBLE_SWATCHES);
             return (
               <article
                 key={product.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-xs transition-shadow hover:shadow-md"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-xs transition-shadow hover:shadow-md"
               >
                 <div className="relative aspect-square bg-white p-4">
                   <Link href={`/product/${product.slug}`} className="block h-full w-full">
@@ -106,15 +145,15 @@ export function AudienceMatcherSection() {
                       alt={displayImg.altHe}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
+                      className="object-contain p-3 mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                     />
                   </Link>
                 </div>
 
                 <div className="flex flex-1 flex-col border-t border-purple-50 p-4">
-                  {/* Color swatches */}
-                  <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                    {product.colors.map((color) => {
+                  {/* Single-row color swatches */}
+                  <div className="mb-2 flex h-5 items-center gap-1.5 overflow-hidden">
+                    {visibleSwatches.map((color) => {
                       const isSelected = selectedColor === color.nameHe;
                       return (
                         <button
@@ -129,7 +168,7 @@ export function AudienceMatcherSection() {
                           title={color.nameHe}
                           aria-label={`בחירת צבע ${color.nameHe}`}
                           aria-pressed={isSelected}
-                          className={`h-4 w-4 rounded-full border transition-transform ${
+                          className={`h-4 w-4 shrink-0 rounded-full border transition-transform ${
                             isSelected
                               ? "scale-110 border-[#4A1D6E] ring-2 ring-[#4A1D6E] ring-offset-1"
                               : "border-slate-300 hover:scale-110"
@@ -138,9 +177,17 @@ export function AudienceMatcherSection() {
                         />
                       );
                     })}
-                    <span className="ms-auto text-xs font-medium text-[#4A1D6E]">
+                    {extraSwatches > 0 && (
+                      <span className="shrink-0 text-[11px] font-semibold text-slate-500">
+                        +{extraSwatches}
+                      </span>
+                    )}
+                    <Link
+                      href={`/product/${product.slug}`}
+                      className="ms-auto shrink-0 whitespace-nowrap text-xs font-medium text-[#4A1D6E] hover:underline"
+                    >
                       לפרטים ←
-                    </span>
+                    </Link>
                   </div>
 
                   <h3 className="flex-1 text-base font-bold leading-snug text-[#171321]">
@@ -149,7 +196,7 @@ export function AudienceMatcherSection() {
                     </Link>
                   </h3>
 
-                  <div className="mt-4 flex items-center gap-2">
+                  <div className="mt-auto flex items-center gap-2 pt-4">
                     {cartItem ? (
                       <Link
                         href="/quote"

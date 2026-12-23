@@ -119,8 +119,17 @@ export function Footer() {
           </ul>
 
           <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/10 pt-4 text-xs text-slate-200">
+            <Link href="/about" className="hover:text-white">
+              אודות
+            </Link>
+            <Link href="/#branding-methods" className="hover:text-white">
+              שיטות מיתוג
+            </Link>
             <Link href="/blog" className="hover:text-white">
               מאמרים
+            </Link>
+            <Link href="/contact" className="hover:text-white">
+              צור קשר
             </Link>
             <Link href="/accessibility" className="hover:text-white">
               הצהרת נגישות
@@ -128,11 +137,24 @@ export function Footer() {
             <Link href="/privacy-policy" className="hover:text-white">
               מדיניות פרטיות
             </Link>
-            {cmsNav.map((item) => (
-              <Link key={item.url} href={item.url} className="hover:text-white">
-                {item.label_he}
-              </Link>
-            ))}
+            {cmsNav
+              .filter(
+                (item) =>
+                  ![
+                    "/about",
+                    "/#branding-methods",
+                    "/blog",
+                    "/contact",
+                    "/accessibility",
+                    "/privacy-policy",
+                    "/terms",
+                  ].includes(item.url)
+              )
+              .map((item) => (
+                <Link key={item.url} href={item.url} className="hover:text-white">
+                  {item.label_he}
+                </Link>
+              ))}
             <Link href="/terms" className="hover:text-white">
               תקנון ותנאי שימוש
             </Link>

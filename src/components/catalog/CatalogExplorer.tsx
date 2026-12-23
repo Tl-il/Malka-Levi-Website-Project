@@ -132,7 +132,7 @@ export function CatalogExplorer({
               value={brandingFilter}
               onChange={(e) => setBrandingFilter(e.target.value)}
               aria-label="סינון לפי שיטת מיתוג"
-              className="h-11 w-full rounded-lg border border-purple-200 bg-white px-3 text-sm text-[#171321]"
+              className="h-11 w-full rounded-lg border border-purple-200 bg-white pr-3 pl-9 text-sm text-[#171321]"
             >
               <option value="all">כל שיטות המיתוג</option>
               {Object.entries(BRANDING_METHOD_LABELS).map(([key, label]) => (
@@ -152,7 +152,7 @@ export function CatalogExplorer({
               value={audienceFilter}
               onChange={(e) => setAudienceFilter(e.target.value)}
               aria-label="סינון לפי קהל יעד"
-              className="h-11 w-full rounded-lg border border-purple-200 bg-white px-3 text-sm text-[#171321]"
+              className="h-11 w-full rounded-lg border border-purple-200 bg-white pr-3 pl-9 text-sm text-[#171321]"
             >
               <option value="all">כל קהלי היעד</option>
               <option value="עובדים ורווחה">עובדים ורווחה</option>
@@ -171,7 +171,7 @@ export function CatalogExplorer({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as "default" | "name_asc" | "min_qty")}
               aria-label="מיון מוצרים"
-              className="h-11 w-full rounded-lg border border-purple-200 bg-white px-3 text-sm text-[#171321]"
+              className="h-11 w-full rounded-lg border border-purple-200 bg-white pr-3 pl-9 text-sm text-[#171321]"
             >
               <option value="default">מיון: מומלצים</option>
               <option value="name_asc">שם: א-ת</option>

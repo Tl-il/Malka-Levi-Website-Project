@@ -6,9 +6,11 @@ import { CategoriesGrid } from "@/components/home/CategoriesGrid";
 import { AboutContactSection } from "@/components/home/AboutContactSection";
 import { ScrollProgressObserver } from "@/lib/use-scroll-progress";
 import { SITE_CONFIG } from "@/data/site-config";
-import { getSiteSettingsFromNeon, getCategoriesFromNeon } from "@/lib/admin-db";
+import { getSiteSettingsFromNeon, getCategoriesFromNeon, getMergedStorefrontProducts } from "@/lib/admin-db";
 import { getActiveBrandingMethodsFromNeon } from "@/lib/branding-db";
 import { getCmsSql } from "@/lib/cms-db";
+import { PRODUCTS } from "@/data/catalog";
+import type { Product } from "@/types";
 
 export const dynamic = "force-dynamic";
 
@@ -36,17 +38,20 @@ export default async function HomePage() {
   let settings: Awaited<ReturnType<typeof getSiteSettingsFromNeon>> | null = null;
   let dynamicCategories: Array<{ slug: string; nameHe: string; coverImage?: string }> = [];
   let dynamicMethods: Awaited<ReturnType<typeof getActiveBrandingMethodsFromNeon>> = [];
+  let storefrontProducts: Product[] = PRODUCTS;
   let faqs: Array<{ id: string; question: string; answer: string }> = [];
   let trustItems: Array<{ id: string; title: string; subtitle: string; image_url: string }> = [];
 
   try {
-    const [s, cats, methods, sql] = await Promise.all([
+    const [s, cats, methods, mergedProducts, sql] = await Promise.all([
       getSiteSettingsFromNeon(),
       getCategoriesFromNeon(),
       getActiveBrandingMethodsFromNeon(),
+      getMergedStorefrontProducts(),
       getCmsSql(),
     ]);
     settings = s;
+    storefrontProducts = mergedProducts.length > 0 ? mergedProducts : PRODUCTS;
     dynamicCategories = cats
       .filter((c) => c.is_active !== false)
       .map((c) => ({ slug: c.slug, nameHe: c.name_he, coverImage: c.cover_image }));
@@ -75,7 +80,7 @@ export default async function HomePage() {
       />
       <CategoriesGrid dynamicCategories={dynamicCategories} />
       <BrandingMethodsShowcase dynamicMethods={dynamicMethods} />
-      <AudienceMatcherSection />
+      <AudienceMatcherSection products={storefrontProducts} />
       {trustItems.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="grid gap-4 sm:grid-cols-3">

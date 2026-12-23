@@ -109,7 +109,7 @@ export function AccessibilityToolbar() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label="פתיחת תפריט נגישות (Alt+A)"
-        className="fixed bottom-[70px] start-4 z-40 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-white bg-[#4A1D6E] text-white shadow-lg transition-transform hover:scale-105 md:bottom-5 md:start-5"
+        className="ml-a11y-fab fixed bottom-[70px] start-4 z-40 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-white bg-[#4A1D6E] text-white shadow-lg transition-all hover:scale-105 md:bottom-5 md:start-5"
       >
         <Accessibility className="h-6 w-6" aria-hidden="true" />
       </button>

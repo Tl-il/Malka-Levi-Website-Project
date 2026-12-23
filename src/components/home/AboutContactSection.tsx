@@ -154,7 +154,9 @@ export function AboutContactSection({
             </div>
             <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-800">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1F7A4C]" aria-hidden="true" />
-              <span>אספקה ארצית תוך 5-7 ימי עסקים</span>
+              <span>
+                אספקה ארצית תוך <span dir="ltr">5-10</span> ימי עסקים בהתאם למוצר ולשיטת המיתוג
+              </span>
             </div>
             <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-800">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1F7A4C]" aria-hidden="true" />
