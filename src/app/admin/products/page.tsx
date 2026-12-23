@@ -2,8 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { Plus, Search, Pencil, Trash2, Upload, X, Star } from "lucide-react";
-import { PRODUCTS } from "@/data/catalog";
+import { PRODUCTS, BRANDING_METHOD_LABELS } from "@/data/catalog";
 import { LEGACY_CATEGORIES } from "@/data/site-config";
+import type { BrandingMethod } from "@/types";
+
+const ADMIN_BRANDING_OPTIONS = [
+  "חריטת לייזר",
+  "הדפסת משי",
+  "הדפסת טמפון",
+  "הדפסת UV",
+  "הדפסת DTF",
+  "סובלימציה",
+  "רקמה",
+  "הטבעה",
+] as const;
 
 interface CategoryRow {
   id: string;
@@ -505,6 +517,40 @@ export default function AdminProductsPage() {
                     ))}
                   </div>
                 )}
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-[#171321]">
+                  שיטות מיתוג / הדפסה
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {ADMIN_BRANDING_OPTIONS.map((method) => {
+                    const currentMethods = (editing.branding_methods || []).map(
+                      (m) => BRANDING_METHOD_LABELS[m as BrandingMethod] ?? m
+                    );
+                    const isChecked = currentMethods.includes(method);
+                    return (
+                      <button
+                        key={method}
+                        type="button"
+                        aria-pressed={isChecked}
+                        onClick={() => {
+                          const next = isChecked
+                            ? currentMethods.filter((m) => m !== method)
+                            : [...currentMethods, method];
+                          setEditing({ ...editing, branding_methods: next });
+                        }}
+                        className={`min-h-[36px] rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                          isChecked
+                            ? "border-[#4A1D6E] bg-[#4A1D6E] text-white"
+                            : "border-purple-200 bg-white text-slate-700 hover:bg-[#F7F4FA]"
+                        }`}
+                      >
+                        {method}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="rounded-xl border border-purple-100 bg-[#FAFAFC] p-3">

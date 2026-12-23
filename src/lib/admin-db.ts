@@ -398,9 +398,9 @@ export async function getMergedStorefrontProducts() {
             : base?.images || [],
         colors: base?.colors || [],
         colorImages: base?.colorImages,
-        brandingMethods: (p.branding_methods?.length
+        brandingMethods: (Array.isArray(p.branding_methods)
           ? p.branding_methods
-          : base?.brandingMethods || ["screen_print"]) as import("@/types").BrandingMethod[],
+          : base?.brandingMethods || []) as import("@/types").BrandingMethod[],
         minOrderQty: p.min_order_qty || 1,
         leadTimeDaysHe: p.lead_time_he || "7-10 ימי עסקים",
         specs: base?.specs || { אספקה: "כל הארץ" },
