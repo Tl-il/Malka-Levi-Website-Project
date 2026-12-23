@@ -208,6 +208,18 @@ export default function AdminProductsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-purple-100 bg-white p-6 shadow-xs">
         <div>
           <h1 className="text-2xl font-bold text-[#171321]">ניהול מוצרים</h1>
+          {feedback && (
+            <p
+              role="status"
+              className={`mt-2 rounded-xl px-4 py-2 text-sm font-bold ${
+                feedback.type === "ok"
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "bg-red-50 text-red-700"
+              }`}
+            >
+              {feedback.text}
+            </p>
+          )}
           <p className="text-sm text-slate-600">סה״כ {filtered.length} מוצרים מוצגים</p>
         </div>
         <button

@@ -141,6 +141,8 @@ export interface AdminCategoryRecord {
   seo_title: string;
   seo_description: string;
   intro_he: string;
+  cover_image?: string;
+  is_active?: boolean;
   display_order: number;
 }
 
@@ -154,10 +156,14 @@ async function ensureCategoriesTable(sql: NeonQueryFunction<false, false>) {
       seo_title TEXT NOT NULL DEFAULT '',
       seo_description TEXT NOT NULL DEFAULT '',
       intro_he TEXT NOT NULL DEFAULT '',
+      cover_image TEXT NOT NULL DEFAULT '',
+      is_active BOOLEAN NOT NULL DEFAULT true,
       display_order INT NOT NULL DEFAULT 0,
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `;
+  await sql`ALTER TABLE admin_categories ADD COLUMN IF NOT EXISTS cover_image TEXT NOT NULL DEFAULT ''`;
+  await sql`ALTER TABLE admin_categories ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT true`;
 }
 
 export async function getCategoriesFromNeon(): Promise<AdminCategoryRecord[]> {
@@ -188,6 +194,8 @@ export async function upsertCategoryInNeon(input: {
   seo_title?: string;
   seo_description?: string;
   intro_he?: string;
+  cover_image?: string;
+  is_active?: boolean;
   display_order?: number;
 }): Promise<AdminCategoryRecord> {
   const sql = await getSql();
@@ -195,7 +203,7 @@ export async function upsertCategoryInNeon(input: {
   await ensureCategoriesTable(sql);
   const rows = await sql`
     INSERT INTO admin_categories (
-      slug, name_he, h1_he, seo_title, seo_description, intro_he, display_order, updated_at
+      slug, name_he, h1_he, seo_title, seo_description, intro_he, cover_image, is_active, display_order, updated_at
     ) VALUES (
       ${input.slug.trim()},
       ${input.name_he.trim()},
@@ -203,6 +211,8 @@ export async function upsertCategoryInNeon(input: {
       ${input.seo_title || ""},
       ${input.seo_description || ""},
       ${input.intro_he || ""},
+      ${input.cover_image || ""},
+      ${input.is_active !== false},
       ${Number(input.display_order) || 0},
       NOW()
     )
@@ -212,6 +222,8 @@ export async function upsertCategoryInNeon(input: {
       seo_title = EXCLUDED.seo_title,
       seo_description = EXCLUDED.seo_description,
       intro_he = EXCLUDED.intro_he,
+      cover_image = EXCLUDED.cover_image,
+      is_active = EXCLUDED.is_active,
       display_order = EXCLUDED.display_order,
       updated_at = NOW()
     RETURNING *

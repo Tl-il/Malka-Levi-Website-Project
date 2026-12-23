@@ -114,6 +114,9 @@ export function Header() {
             <Link href="/about" className="hover:text-[#4A1D6E] transition-colors">
               אודות
             </Link>
+            <Link href="/blog" className="hover:text-[#4A1D6E] transition-colors">
+              מאמרים
+            </Link>
             <Link href="/contact" className="hover:text-[#4A1D6E] transition-colors">
               צור קשר
             </Link>
