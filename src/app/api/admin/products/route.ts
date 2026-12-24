@@ -50,13 +50,14 @@ export async function PATCH(req: Request) {
   try {
     const body = (await req.json()) as {
       id?: string;
+      sku?: string;
       field?: "is_active" | "is_featured" | "is_hidden" | "sort_order";
       value?: boolean | number;
     };
     if (!body.id || !body.field || body.value === undefined) {
       return NextResponse.json({ error: "חסרים פרטים לעדכון" }, { status: 400 });
     }
-    await toggleProductFieldInNeon(body.id, body.field, body.value);
+    await toggleProductFieldInNeon(body.id, body.field, body.value, body.sku);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("[/api/admin/products PATCH] error:", err);

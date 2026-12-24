@@ -405,7 +405,8 @@ export async function getMergedStorefrontProducts() {
         leadTimeDaysHe: p.lead_time_he || "7-10 ימי עסקים",
         specs: base?.specs || { אספקה: "כל הארץ" },
         audienceTags: base?.audienceTags || ["עובדים ורווחה", "לקוחות וחגים"],
-        isFeatured: Boolean(p.is_featured),
+        isFeatured:
+          typeof p.is_featured === "boolean" ? p.is_featured : Boolean(base?.isFeatured),
         isActive: true,
       };
     });
@@ -545,11 +546,35 @@ export async function upsertProductInNeon(input: {
 export async function toggleProductFieldInNeon(
   id: string,
   field: "is_active" | "is_featured" | "is_hidden" | "sort_order",
-  value: boolean | number
+  value: boolean | number,
+  sku?: string
 ): Promise<void> {
   const sql = await getSql();
   if (!sql) throw new Error("DATABASE_URL לא מוגדר");
   await ensureProductsTable(sql);
+
+  const isUuid = /^[0-9a-f-]{36}$/i.test(id);
+  if (!isUuid && sku) {
+    const staticProd = PRODUCTS.find((p) => p.sku === sku || p.id === id);
+    if (staticProd) {
+      await upsertProductInNeon({
+        sku: staticProd.sku,
+        slug: staticProd.slug,
+        name_he: staticProd.nameHe,
+        category_id: staticProd.categorySlug,
+        short_desc_he: staticProd.shortDescriptionHe,
+        min_order_qty: staticProd.minOrderQty,
+        lead_time_he: staticProd.leadTimeDaysHe,
+        branding_methods: staticProd.brandingMethods,
+        images_json: staticProd.images,
+        is_featured: field === "is_featured" ? Boolean(value) : Boolean(staticProd.isFeatured),
+        is_active: field === "is_active" ? Boolean(value) : staticProd.isActive,
+        is_hidden: field === "is_hidden" ? Boolean(value) : false,
+      });
+      return;
+    }
+  }
+
   if (field === "is_active") {
     await sql`UPDATE admin_products SET is_active = ${Boolean(value)}, updated_at = NOW() WHERE id = ${id}::uuid`;
   } else if (field === "is_featured") {

@@ -47,6 +47,7 @@ export default function AdminProductsPage() {
   const [categories, setCategories] = useState<CategoryRow[]>([]);
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [featuredOnly, setFeaturedOnly] = useState(false);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Partial<ProductRow> | null>(null);
   const [saving, setSaving] = useState(false);
@@ -117,12 +118,17 @@ export default function AdminProductsPage() {
     await fetch("/api/admin/revalidate", { method: "POST" });
   };
 
-  const toggleField = async (id: string, field: "is_active" | "is_featured", current: boolean) => {
+  const toggleField = async (
+    id: string,
+    field: "is_active" | "is_featured",
+    current: boolean,
+    sku?: string
+  ) => {
     setFeedback(null);
     const res = await fetch("/api/admin/products", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, field, value: !current }),
+      body: JSON.stringify({ id, sku, field, value: !current }),
     });
     if (!res.ok) {
       setFeedback({ type: "error", text: "שגיאה בעדכון המוצר ב-Neon." });
@@ -132,6 +138,7 @@ export default function AdminProductsPage() {
       prev.map((p) => (p.id === id ? { ...p, [field]: !current } : p))
     );
     await triggerRevalidate();
+    setFeedback({ type: "ok", text: "המוצר עודכן בהצלחה ב-Neon." });
   };
 
   const handleDelete = async (id: string) => {
@@ -228,10 +235,11 @@ export default function AdminProductsPage() {
 
   const filtered = products.filter((p) => {
     const matchesCat = selectedCategory === "all" || p.category_id === selectedCategory;
+    const matchesFeatured = !featuredOnly || p.is_featured;
     const q = search.trim().toLowerCase();
     const matchesSearch =
       !q || p.name_he.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
-    return matchesCat && matchesSearch;
+    return matchesCat && matchesFeatured && matchesSearch;
   });
 
   return (
@@ -296,11 +304,24 @@ export default function AdminProductsPage() {
         >
           <option value="all">כל הקטגוריות</option>
           {categories.map((c) => (
-            <option key={c.id} value={c.id}>
+            <option key={c.id} value={c.slug}>
               {c.name_he}
             </option>
           ))}
         </select>
+        <button
+          type="button"
+          onClick={() => setFeaturedOnly((v) => !v)}
+          aria-pressed={featuredOnly}
+          className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-4 text-sm font-bold transition-colors ${
+            featuredOnly
+              ? "border-amber-400 bg-amber-50 text-amber-800"
+              : "border-purple-200 bg-white text-slate-700 hover:bg-[#F7F4FA]"
+          }`}
+        >
+          <Star className="h-4 w-4" aria-hidden="true" />
+          <span>מומלצים בלבד</span>
+        </button>
       </div>
 
       {/* Table */}
@@ -340,7 +361,7 @@ export default function AdminProductsPage() {
                   <td className="px-4 py-3">
                     <button
                       type="button"
-                      onClick={() => toggleField(p.id, "is_featured", p.is_featured)}
+                      onClick={() => toggleField(p.id, "is_featured", p.is_featured, p.sku)}
                       aria-label="סימון כמוצר מומלץ"
                       className={`inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg ${
                         p.is_featured ? "text-amber-500" : "text-slate-300 hover:text-slate-500"
@@ -352,7 +373,7 @@ export default function AdminProductsPage() {
                   <td className="px-4 py-3">
                     <button
                       type="button"
-                      onClick={() => toggleField(p.id, "is_active", p.is_active)}
+                      onClick={() => toggleField(p.id, "is_active", p.is_active, p.sku)}
                       className={`rounded-full px-3 py-1 text-xs font-bold ${
                         p.is_active
                           ? "bg-emerald-100 text-emerald-800"
