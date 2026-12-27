@@ -105,21 +105,23 @@ export default async function ProductPage({
   };
 
   const primaryImage = product.images[0]?.url ?? "/images/brand/hero-office.webp";
+  const productUrl = `${SITE_CONFIG.domain}/product/${product.slug}`;
+  const imageUrl = primaryImage.startsWith("http")
+    ? primaryImage
+    : `${SITE_CONFIG.domain}${primaryImage}`;
 
   const productJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "WebPage",
     name: product.nameHe,
-    sku: product.sku,
-    image: primaryImage.startsWith("http")
-      ? primaryImage
-      : `${SITE_CONFIG.domain}${primaryImage}`,
     description: product.shortDescriptionHe,
-    brand: {
-      "@type": "Brand",
-      name: "מלכה לוי",
+    image: imageUrl,
+    url: productUrl,
+    isPartOf: {
+      "@type": "WebSite",
+      name: SITE_CONFIG.businessNameHe,
+      url: SITE_CONFIG.domain,
     },
-    category: cat?.nameHe ?? product.categorySlug,
   };
 
   return (
