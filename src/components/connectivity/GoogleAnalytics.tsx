@@ -50,15 +50,20 @@ export function GoogleAnalytics() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
+          gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+          });
           var savedConsent = null;
           try { savedConsent = localStorage.getItem('ml_cookie_consent_v1'); } catch (e) {}
-          var status = savedConsent === 'granted' ? 'granted' : 'denied';
-          gtag('consent', 'default', {
-            analytics_storage: status,
-            ad_storage: status,
-            ad_user_data: status,
-            ad_personalization: status
-          });
+          if (savedConsent === 'granted') {
+            gtag('consent', 'update', {
+              analytics_storage: 'granted'
+            });
+          }
         `}
       </Script>
       <Script

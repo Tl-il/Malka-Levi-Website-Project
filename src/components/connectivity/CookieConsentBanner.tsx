@@ -30,9 +30,6 @@ export function CookieConsentBanner() {
       if (typeof w.gtag === "function") {
         w.gtag("consent", "update", {
           analytics_storage: accepted ? "granted" : "denied",
-          ad_storage: accepted ? "granted" : "denied",
-          ad_user_data: accepted ? "granted" : "denied",
-          ad_personalization: accepted ? "granted" : "denied",
         });
       }
     } catch {
